@@ -33,12 +33,15 @@ jobs:
 
       - name: Create swap
         run: |
-          sudo rm -f /swapfile
-          sudo fallocate -l 20G /swapfile || sudo dd if=/dev/zero of=/swapfile bs=1M count=20480
-          sudo chmod 600 /swapfile
-          sudo mkswap /swapfile
-          sudo swapon /swapfile
-          free -h
+          echo "swap before:"; swapon --show || true; free -h
+          # GitHub runners already keep a busy /swapfile; use a separate path.
+          SWAP=/mnt/swapfile-erhai
+          sudo rm -f "$SWAP"
+          sudo fallocate -l 16G "$SWAP" || sudo dd if=/dev/zero of="$SWAP" bs=1M count=16384
+          sudo chmod 600 "$SWAP"
+          sudo mkswap "$SWAP" || true
+          sudo swapon "$SWAP" || true
+          echo "swap after:"; swapon --show || true; free -h
 
       - name: Install build dependencies
         run: |
