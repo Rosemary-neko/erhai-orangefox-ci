@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<recovery>
+	<pages>
+		<page name="erhai_ota">
+			<template name="base"/>
+
+			<text style="text_ab_title">
+				<placement x="%col1_x_indent%" y="%ab_bc_y%"/>
+				<text>在线更新</text>
+			</text>
+
+			<text style="text_body2">
+				<placement x="%col1_x_indent%" y="%row1_1a_y%"/>
+				<text>从 ColorOS 官方 OTA 服务获取更新，下载完成后自动安装。</text>
+			</text>
+
+			<text style="caption">
+				<placement x="%col1_x_indent%" y="%row2_1a_y%"/>
+				<text>下载目录：/sdcard/Download/erhai-ota</text>
+			</text>
+
+			<text style="caption">
+				<placement x="%col1_x_indent%" y="%row3_1a_y%"/>
+				<text>日志：/tmp/recovery.log</text>
+			</text>
+
+			<button style="btn_raised_hl">
+				<placement x="%btn_raised_left_x%" y="%row4_1a_y%"/>
+				<text>检查更新并下载</text>
+				<action function="cmd">/system/bin/erhai-ota >/tmp/erhai-ota.out 2>&amp;1 &amp;</action>
+			</button>
+
+			<button style="btn_raised">
+				<placement x="%btn_raised_right_x%" y="%row4_1a_y%" placement="1"/>
+				<text>仅下载（不刷入）</text>
+				<action function="cmd">/system/bin/erhai-ota -no-flash >/tmp/erhai-ota.out 2>&amp;1 &amp;</action>
+			</button>
+
+			<button style="btn_raised">
+				<placement x="%btn_raised_left_x%" y="%row5_1a_y%"/>
+				<text>查看日志</text>
+				<action function="page">erhai_ota_log</action>
+			</button>
+
+			<button style="btn_raised">
+				<placement x="%btn_raised_right_x%" y="%row5_1a_y%" placement="1"/>
+				<text>返回</text>
+				<action function="page">settings</action>
+			</button>
+
+			<template name="gestures"/>
+
+			<action>
+				<touch key="back"/>
+				<action function="page">settings</action>
+			</action>
+		</page>
+
+		<page name="erhai_ota_log">
+			<template name="base"/>
+
+			<text style="text_ab_title">
+				<placement x="%col1_x_indent%" y="%ab_bc_y%"/>
+				<text>更新日志</text>
+			</text>
+
+			<console>
+				<placement x="%col1_x%" y="%ab_bc_y%" w="%screen_w%-96" h="%console_height%"/>
+				<font resource="fixed"/>
+			</console>
+
+			<button style="btn_raised">
+				<placement x="%btn_raised_left_x%" y="%row5_1a_y%"/>
+				<text>返回</text>
+				<action function="page">erhai_ota</action>
+			</button>
+
+			<template name="gestures"/>
+
+			<action>
+				<touch key="back"/>
+				<action function="page">erhai_ota</action>
+			</action>
+		</page>
+	</pages>
+</recovery>

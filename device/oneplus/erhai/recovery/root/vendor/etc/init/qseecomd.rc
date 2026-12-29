@@ -1,0 +1,29 @@
+# Copyright (c) 2019 Qualcomm Technologies, Inc.
+# All Rights Reserved.
+# Confidential and Proprietary - Qualcomm Technologies, Inc.
+
+# NOTE: /mnt/vendor/persist, /vendor/firmware_mnt, and `start vendor.qseecomd`
+# are executed from root /init.recovery.qcom.rc (on fs) in u:r:init:s0 context
+# because /vendor/etc/init/*.rc actions run in enforcing u:r:vendor_init:s0
+# and are denied mkdir/mount under tmpfs /mnt.
+
+service vendor.qseecomd /vendor/bin/qseecomd
+    setenv LD_LIBRARY_PATH /vendor/lib64:/system/lib64
+    socket notify-topology stream 660 system drmrpc
+    class core
+    disabled
+    user root
+    group root drmrpc
+    seclabel u:r:recovery:s0
+
+on property:vendor.car.hiber=hiberExit
+   stop vendor.qseecomd
+   start vendor.qseecomd
+
+service aera-crypto-prepare /system/bin/sh /vendor/bin/aera-crypto-prepare
+    class core
+    disabled
+    oneshot
+    user root
+    group root
+    seclabel u:r:recovery:s0

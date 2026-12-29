@@ -1,0 +1,123 @@
+name: Build OrangeFox for OnePlus Pad 2 Pro (erhai)
+
+on:
+  workflow_dispatch:
+    inputs:
+      fox_branch:
+        description: "OrangeFox branch"
+        default: "16.0"
+        required: true
+      build_targets:
+        description: "make targets"
+        default: "adbd recoveryimage"
+        required: true
+      skip_sync:
+        description: "skip repo sync (debug only)"
+        default: "false"
+        required: false
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    steps:
+      - name: Checkout overlay repo
+        uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+            /opt/hostedtoolcache/CodeQL /usr/local/share/boost "$AGENT_TOOLSDIRECTORY" || true
+          sudo apt-get clean
+          df -h
+
+      - name: Create swap
+        run: |
+          sudo fallocate -l 20G /swapfile || sudo dd if=/dev/zero of=/swapfile bs=1M count=20480
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -h
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison build-essential ccache curl flex g++-multilib gcc-multilib \
+            git gnupg gperf imagemagick lib32ncurses5-dev lib32readline-dev lib32z1-dev liblz4-tool \
+            libncurses5 libncurses5-dev libsdl1.2-dev libssl-dev libxml2 libxml2-utils lzop pngcrush \
+            rsync schedtool squashfs-tools xsltproc zip zlib1g-dev python3 python-is-python3 \
+            golang-go repo
+
+      - name: Configure git
+        run: |
+          git config --global user.name "Rosemary"
+          git config --global user.email "rosemary@localhost"
+          git config --global color.ui false
+
+      - name: Sync OrangeFox ${{ inputs.fox_branch }}
+        if: ${{ inputs.skip_sync != 'true' }}
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/fox"
+          cd "$GITHUB_WORKSPACE/fox"
+          repo init --depth=1 -u https://gitlab.com/OrangeFox/Manifest.git -b "fox_${{ inputs.fox_branch }}"
+          repo sync -c --force-sync --no-clone-bundle --no-tags -j"$(nproc --all)" || \
+            repo sync -c --force-sync --no-clone-bundle --no-tags -j4
+
+      - name: Apply erhai overlay
+        run: |
+          export FOX_SOURCE="$GITHUB_WORKSPACE/fox"
+          bash ci/prepare.sh
+
+      - name: Cross-compile erhai-ota helper (arm64 static)
+        run: |
+          cd tools/erhai-ota
+          CGO_ENABLED=0 GOOS=android GOARCH=arm64 \
+            go build -trimpath -ldflags="-s -w" -o erhai-ota .
+          mkdir -p "$GITHUB_WORKSPACE/fox/device/oneplus/erhai/recovery/root/system/bin"
+          cp erhai-ota "$GITHUB_WORKSPACE/fox/device/oneplus/erhai/recovery/root/system/bin/erhai-ota"
+          chmod 755 "$GITHUB_WORKSPACE/fox/device/oneplus/erhai/recovery/root/system/bin/erhai-ota"
+          file erhai-ota
+
+      - name: Build recovery
+        env:
+          ALLOW_MISSING_DEPENDENCIES: "true"
+          USE_CCACHE: "false"
+          GOMEMLIMIT: "4GiB"
+          GOGC: "50"
+        run: |
+          cd "$GITHUB_WORKSPACE/fox"
+          export FOX_BUILD_DEVICE=erhai
+          set +u
+          source build/envsetup.sh
+          lunch "twrp_erhai-bp2a-eng" || lunch "twrp_erhai-eng"
+          set -u
+          echo "TARGET_PRODUCT=${TARGET_PRODUCT:-unset}"
+          mka ${{ inputs.build_targets }} -j1
+
+      - name: Collect artifacts
+        if: always()
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/artifacts"
+          OUT="$GITHUB_WORKSPACE/fox/out/target/product/erhai"
+          ls -la "$OUT" || true
+          cp -v "$OUT/recovery.img" "$GITHUB_WORKSPACE/artifacts/" 2>/dev/null || true
+          cp -v "$OUT"/OrangeFox-*.zip "$GITHUB_WORKSPACE/artifacts/" 2>/dev/null || true
+          cp -v "$OUT/obj/KERNEL_OBJ/arch/arm64/boot/Image" "$GITHUB_WORKSPACE/artifacts/" 2>/dev/null || true
+          cp -v "$OUT/recovery/root/system/bin/erhai-ota" "$GITHUB_WORKSPACE/artifacts/" 2>/dev/null || true
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: OrangeFox-erhai
+          path: artifacts/*
+          if-no-files-found: warn
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: |
+            /tmp/*.log
+          if-no-files-found: ignore
