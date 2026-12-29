@@ -19,6 +19,13 @@ THEME_DEST="$SRC/bootable/recovery/gui/theme/landscape_hdpi"
 if [ -d "$REPO/theme/landscape_hdpi" ]; then
     rm -rf "$THEME_DEST"
     cp -a "$REPO/theme/landscape_hdpi" "$THEME_DEST"
+    # OrangeFox's Soong glue expects gui/theme/common/<prefix>.xml to exist for
+    # the selected theme prefix ("landscape"). The dizi tree ships one in the
+    # vendor overlay; create it here if the source tree does not have it.
+    PREFIX="${THEME_DEST##*/}"; PREFIX="${PREFIX%%_*}"
+    if [ ! -f "$SRC/bootable/recovery/gui/theme/common/${PREFIX}.xml" ]; then
+        cp -a "$REPO/theme/common/${PREFIX}.xml" "$SRC/bootable/recovery/gui/theme/common/${PREFIX}.xml"
+    fi
 fi
 
 # 3. recovery patches

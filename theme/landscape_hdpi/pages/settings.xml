@@ -19,13 +19,13 @@
 					<action function="page">fox_ota</action>
 				</listitem>
 
-				<listitem name="在线更新 (ColorOS OTA)">
+					<listitem name="在线更新 (ColorOS OTA)">
 
-					<icon res="bs_btn_set_ota"/>
+						<icon res="bs_btn_set_ota"/>
 
-					<action function="page">erhai_ota</action>
+						<action function="page">erhai_ota</action>
 
-				</listitem>
+					</listitem>
 				<listitem name="{@fox_ota_lite}">
 					<condition var1="of_no_miui_features" var2="1"/>
 					<condition var1="of_ab_device" op="!=" var2="1"/>

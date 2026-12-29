@@ -12,8 +12,8 @@
 	<resources>
 		<image name="splash_logo" filename="Splash/logo_rosemary" retainaspect="1" scale="1.0"/>
 		<image name="splash_bg" filename="Splash/user" retainaspect="1"/>
-		<font name="of" filename="InterDisplay-Medium.ttf" size="64"/>
-		<font name="recovery" filename="InterDisplay-Regular.ttf" size="52"/>
+		<font name="of" filename="InterDisplay-Medium.ttf" size="72"/>
+		<font name="recovery" filename="InterDisplay-Regular.ttf" size="59"/>
 	</resources>
 
 	<variables>
@@ -35,22 +35,22 @@
 
 			<image>
 				<image resource="splash_bg"/>
-				<placement x="1680" y="%center_y%" placement="4"/>
+				<placement x="1696" y="%center_y%" placement="4"/>
 			</image>
 
 			<image>
 				<image resource="splash_logo"/>
-				<placement x="1680" y="%center_y%" placement="4"/>
+				<placement x="1696" y="%center_y%" placement="4"/>
 			</image>
 
 			<text style="menu_text">
-				<placement x="1680" y="%of%" placement="4"/>
+				<placement x="1696" y="%of%" placement="4"/>
 				<font resource="of" color="#ffffff"/>
 				<text>OrangeFox</text>
 			</text>
 
 			<text style="menu_text">
-				<placement x="1680" y="%rec%" placement="4"/>
+				<placement x="1696" y="%rec%" placement="4"/>
 				<font resource="recovery" color="#ffffff"/>
 				<text>Recovery</text>
 			</text>
