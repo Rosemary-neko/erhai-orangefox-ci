@@ -135,8 +135,13 @@ OF_ROOT_MODULE_KERNELS := 6.6
 
 # Debug
 TARGET_USES_LOGD := true
+# OrangeFox only installs logd/libsysutils/libnl/init.recovery.logd.rc when
+# TWRP_INCLUDE_LOGCAT (not TW_INCLUDE_LOGCAT) is set.  recovery links
+# libsysutils.so via TW_INCLUDE_CRYPTO, so without this the binary cannot be
+# loaded and the device hangs on the boot logo.
+TWRP_INCLUDE_LOGCAT := true
 TW_INCLUDE_LOGCAT := true
-TARGET_RECOVERY_DEVICE_MODULES += debuggerd strace
+TARGET_RECOVERY_DEVICE_MODULES += debuggerd strace init.recovery.mksh.rc
 RECOVERY_BINARY_SOURCE_FILES += \
     $(TARGET_OUT_EXECUTABLES)/debuggerd \
     $(TARGET_OUT_EXECUTABLES)/strace

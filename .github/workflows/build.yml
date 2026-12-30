@@ -114,6 +114,42 @@ jobs:
           echo "TARGET_PRODUCT=${TARGET_PRODUCT:-unset}"
           mka ${{ inputs.build_targets }} -j1
 
+      - name: Verify recovery ramdisk contents
+        run: |
+          set -euo pipefail
+          R="$GITHUB_WORKSPACE/fox/out/target/product/erhai/recovery/root"
+          fail=0
+          chk() {
+            if [ -e "$R/$1" ]; then echo "OK   $1"; else echo "MISS $1"; fail=1; fi
+          }
+          # recovery links libsysutils via TW_INCLUDE_CRYPTO
+          chk system/lib64/libsysutils.so
+          chk system/bin/recovery
+          chk system/bin/logd
+          chk system/bin/logcat
+          # init.rc imports these unconditionally
+          chk init.recovery.logd.rc
+          chk init.recovery.mksh.rc
+          chk init.recovery.usb.rc
+          chk init.recovery.service.rc
+          chk init.recovery.ldconfig.rc
+          chk init.recovery.qcom.rc
+          # every page referenced by ui.xml must exist
+          for p in main pass install wipe backup restore mount files rmmanager \
+                   advanced reboot settings universal anywhere dialogs customization \
+                   erhai_ota fox dummy recovery; do
+            chk "twres/pages/$p.xml"
+          done
+          chk twres/resources/images.xml
+          chk twres/resources/styles.xml
+          chk twres/resources/vars.xml
+          chk twres/themes/font.xml
+          chk twres/themes/style.xml
+          chk twres/themes/accent.xml
+          chk twres/themes/navbar.xml
+          chk twres/pages/templates/templates.xml
+          exit $fail
+
       - name: Collect artifacts
         if: always()
         run: |

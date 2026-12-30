@@ -15,10 +15,19 @@ mkdir -p "$(dirname "$DEVICE_DEST")"
 cp -a "$REPO/device/oneplus/erhai" "$DEVICE_DEST"
 
 # 2. landscape theme overlay (TW_THEME=landscape_hdpi)
+#
+# The dizi-derived overlay only ships a subset of pages/resources and relies on
+# the stock theme for everything it does not override (main.xml, files.xml,
+# fox.xml, dialogs.xml, templates.xml, resources/images.xml, themes/font.xml,
+# ...).  Copy the stock portrait_hdpi theme as the base first, then overlay our
+# files on top, otherwise ui.xml references pages that do not exist and the
+# recovery UI fails to load.
 THEME_DEST="$SRC/bootable/recovery/gui/theme/landscape_hdpi"
+STOCK_THEME="$SRC/bootable/recovery/gui/theme/portrait_hdpi"
 if [ -d "$REPO/theme/landscape_hdpi" ]; then
     rm -rf "$THEME_DEST"
-    cp -a "$REPO/theme/landscape_hdpi" "$THEME_DEST"
+    cp -a "$STOCK_THEME" "$THEME_DEST"
+    cp -a "$REPO/theme/landscape_hdpi/." "$THEME_DEST/"
     # OrangeFox's Soong glue expects gui/theme/common/<prefix>.xml to exist for
     # the selected theme prefix ("landscape"). The dizi tree ships one in the
     # vendor overlay; create it here if the source tree does not have it.

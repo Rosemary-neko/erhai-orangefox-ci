@@ -657,5 +657,46 @@
 
 		<!-- New top switcher text -->
 		<variable name="switch_text_x" value="110"/>
-	</variables>
+	
+		<!-- Stock (portrait_hdpi) layout variables used by pages this theme
+		     inherits from the stock tree: WiFi, NAS, OTA list, spacing, toasts -->
+		<variable name="scroll_nav_h" value="%nav_panel_y%-%ab_h%"/>
+		<variable name="space_xs" value="8"/>
+		<variable name="space_s"  value="16"/>
+		<variable name="space_m"  value="24"/>
+		<variable name="space_l"  value="40"/>
+		<variable name="space_xl" value="64"/>
+		<variable name="radius_s" value="16"/>
+		<variable name="radius_m" value="32"/>
+		<variable name="radius_l" value="48"/>
+		<variable name="toast_bottom" value="%nav_panel_y%-30"/>
+		<variable name="toast_w" value="%screen_w%-110"/> <!-- ~80px side margins -->
+		<variable name="wifi_card_y" value="420+%cutout_w%"/>
+		<variable name="wifi_switch_icon_y" value="504+%cutout_w%"/>
+		<variable name="wifi_switch_text_y" value="462+%cutout_w%"/>
+		<variable name="wifi_caption_y" value="636+%cutout_w%"/>
+		<variable name="wifi_btn_row_y" value="648+%cutout_w%"/>
+		<variable name="wifi_list_y" value="708+%cutout_w%"/>
+		<variable name="wifi_list_h" value="%screen_min_cut%-1068"/>
+		<variable name="wifi_apps_list_y" value="432+%cutout_w%"/>
+		<variable name="wifi_apps_list_h" value="%screen_min_cut%-852"/>
+		<variable name="fox_update_allow_beta" value="0" persist="1"/>
+		<variable name="fox_update_available_count" value="0"/>
+		<variable name="fox_update_release_selection" value=""/>
+		<variable name="tw_nas_mounted" value="0"/>
+		<variable name="tw_nas_status_text" value="NAS not mounted"/>
+		<variable name="tw_nas_type" value="sftp" persist="1"/>
+		<variable name="tw_nas_host" value="" persist="1"/>
+		<variable name="tw_nas_port" value="22" persist="1"/>
+		<variable name="tw_nas_share" value="Backups" persist="1"/>
+		<variable name="tw_nas_path" value="" persist="1"/>
+		<variable name="tw_nas_user" value="" persist="1"/>
+		<variable name="tw_nas_pass" value="" persist="1"/>
+		<variable name="tw_nas_domain" value="WORKGROUP" persist="1"/>
+		<variable name="tw_nas_cache_mode" value="off" persist="1"/>
+		<variable name="toast_c_info"    value="#F2A85C"/> <!-- pastel orange (default) -->
+		<variable name="toast_c_success" value="#A5D6A7"/> <!-- pastel green -->
+		<variable name="toast_c_warning" value="#FFCC80"/> <!-- pastel amber -->
+		<variable name="toast_c_error"   value="#EF9A9A"/> <!-- pastel red -->
+</variables>
 </recovery>
