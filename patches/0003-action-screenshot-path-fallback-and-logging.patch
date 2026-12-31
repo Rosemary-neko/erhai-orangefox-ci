@@ -1,0 +1,45 @@
+--- a/gui/action.cpp
++++ b/gui/action.cpp
+@@ -1397,14 +1397,29 @@
+ 	uid_t uid = AID_MEDIA_RW;
+ 	gid_t gid = AID_MEDIA_RW;
+ 
+-	strcpy(path, Fox_Home.c_str());
+-	strcat(path, "/screenshots/");
++	// Fox_Home is /sdcard/Fox, but on this device the fuse/exfat mount can be
++	// unavailable (or read-only) while the GUI is running, which made the
++	// power+volume-down screenshot silently fail. Try the Fox folder first,
++	// then the sdcard root, then /tmp, and log each attempt.
++	static const char* const kShotDirs[] = {"/sdcard/", "/data/media/0/", "/tmp/"};
++	char fox_dir[256];
++	snprintf(fox_dir, sizeof(fox_dir), "%s/screenshots/", Fox_Home.c_str());
+ 
++	strcpy(path, fox_dir);
+ 	if (!TWFunc::Create_Dir_Recursive(path, 0775, uid, gid)) {
+-		strcpy(path, "/tmp/");
+-		if (!TWFunc::Create_Dir_Recursive(path, 0775, uid, gid))
++		LOGINFO("screenshot: cannot use '%s', trying fallbacks\n", path);
++		path[0] = '\0';
++		for (size_t i = 0; i < sizeof(kShotDirs) / sizeof(kShotDirs[0]); i++) {
++			if (TWFunc::Create_Dir_Recursive(kShotDirs[i], 0775, uid, gid)) {
++				strcpy(path, kShotDirs[i]);
++				break;
++			}
++			LOGINFO("screenshot: cannot use '%s'\n", kShotDirs[i]);
++		}
++		if (path[0] == '\0')
+ 			return 0;
+ 	}
++	LOGINFO("screenshot: writing to '%s'\n", path);
+ 	//if (android::base::GetProperty("ro.orangefox.substitute_permissions", "") == "1")
+ 	//	setfilecon(path, FOX_MEDIA_RW_DATA_FILE);
+ 
+@@ -1429,6 +1444,8 @@
+ 		gr_flip();
+ 		gui_forceRender();
+ 	} else {
++		LOGERR("screenshot: gr_save_screenshot('%s') failed\n", path);
++		unlink(path);
+ 		gui_err("screenshot_err=Failed to take a screenshot!");
+ 	}
+ 	return 0;

@@ -1,0 +1,18 @@
+--- a/twrp-functions.cpp
++++ b/twrp-functions.cpp
+@@ -3527,7 +3527,14 @@
+ 
+ 	unlink(fox_file.c_str());
+ 	
+-  	DataManager::SetValue("first_start", "1");
++	// Only show the welcome screen on a real fresh install. When the data
++	// partition was just decrypted at boot, the main page must go straight to
++	// the file manager instead of replaying the big OrangeFox logo, which
++	// otherwise looks like recovery restarted itself after the password.
++	if (DataManager::GetIntValue(TW_IS_DECRYPTED) == 1)
++		LOGINFO("DEBUG [Fresh_Fox_Install()] - data is decrypted; skipping the welcome screen\n");
++	else
++		DataManager::SetValue("first_start", "1");
+   	DataManager::SetValue("of_themes_version", build_theme_ver);
+ 
+ 	#ifdef OF_QUICK_BACKUP_LIST

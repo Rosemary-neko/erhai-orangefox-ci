@@ -34,7 +34,7 @@
 			     the bolt sits just left of it at 3165. -->
 			<text style="text_status">
 				<placement x="3130" y="25" placement="1"/>
-				<text>Slot %tw_active_slot% | %property.ro.product.device%</text>
+				<text>槽位 %tw_active_slot% | %property.ro.product.device%</text>
 			</text>
 			<image>
 				<condition var1="charging_now" var2="1"/>

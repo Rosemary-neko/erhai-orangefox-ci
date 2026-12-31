@@ -41,10 +41,16 @@ fi
 if [ -d "$REPO/patches" ]; then
     for p in "$REPO"/patches/*.patch; do
         [ -f "$p" ] || continue
+        name="$(basename "$p")"
         if git -C "$SRC/bootable/recovery" apply --reverse --check "$p" >/dev/null 2>&1; then
-            echo "I: patch already applied: $(basename "$p")"
+            echo "I: patch already applied: $name"
+        elif git -C "$SRC/bootable/recovery" apply "$p" >/dev/null 2>&1; then
+            echo "I: applied: $name"
+        elif (cd "$SRC/bootable/recovery" && patch -p1 --forward --silent < "$p") >/dev/null 2>&1; then
+            echo "I: applied (patch -p1): $name"
         else
-            git -C "$SRC/bootable/recovery" apply "$p" && echo "I: applied: $(basename "$p")"
+            echo "W: patch does not apply cleanly: $name (upstream drift?)" >&2
+            echo "W: continuing without it; check that the matching fix is in theme/ or another patch" >&2
         fi
     done
 fi

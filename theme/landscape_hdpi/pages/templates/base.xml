@@ -1,5 +1,22 @@
 <?xml version="1.0"?>
 <recovery>
+	<!-- Right-hand info pane: rounded cards, accent markers and row icons.
+	     Shapes are static surfaces rendered by the GUI, so they cost nothing
+	     per frame; the accent tint follows the user's theme choice. -->
+	<resources>
+		<shape name="rp_card_a" color="%cards_bg%" radius="36" w="2176" h="300"/>
+		<shape name="rp_card_b" color="%cards_bg%" radius="36" w="2176" h="492"/>
+		<shape name="rp_card_c" color="%cards_bg%" radius="36" w="2176" h="282"/>
+		<shape name="rp_card_d" color="%cards_bg%" radius="36" w="2176" h="846"/>
+		<shape name="rp_mark" color="%accent%" radius="-1" w="8" h="56"/>
+
+		<image name="rp_ic_chip" filename="SVG/Icons/chip.svg" retainaspect="1" scale="4.00" tint="%accent%"/>
+		<image name="rp_ic_ram" filename="SVG/Icons/developer_board.svg" retainaspect="1" scale="4.00" tint="%accent%"/>
+		<image name="rp_ic_disk" filename="SVG/Icons/hard_disk.svg" retainaspect="1" scale="4.00" tint="%accent%"/>
+		<image name="rp_ic_batt" filename="SVG/Icons/battery_android_full.svg" retainaspect="1" scale="4.00" tint="%accent%"/>
+		<image name="rp_ic_bolt" filename="SVG/Icons/bolt.svg" retainaspect="1" scale="2.20" tint="%accent%"/>
+	</resources>
+
 	<templates>
         <!-- Base (body+header), gives full page setup -->
         <template name="base">
@@ -259,29 +276,193 @@
 			<template name="navbar_back_classic"/>
 		</template>
         
-        <!-- Tablet split-pane right side: minimal divider + live console -->
+        <!-- Tablet split-pane right side: divider + device info pane + live log -->
         <template name="tablet_right_pane">
 			<!-- Status bar hairline divider -->
 			<fill color="%linecolor%">
 				<placement x="0" y="96" w="3392" h="2"/>
 			</fill>
 
-			<!-- Split divider -->
+			<!-- Split divider (stops above the navigation bar) -->
 			<fill color="%linecolor%">
-				<placement x="1090" y="98" w="2" h="2302"/>
+				<placement x="1090" y="98" w="2" h="2062"/>
 			</fill>
 
+			<!-- ===== Card A: device overview ===== -->
+			<image>
+				<placement x="1152" y="132"/>
+				<image resource="rp_card_a"/>
+			</image>
+			<image>
+				<placement x="1200" y="180"/>
+				<image resource="rp_mark"/>
+			</image>
+			<text>
+				<placement x="1236" y="168"/>
+				<font resource="subhead" color="%accent%"/>
+				<text>设备概览</text>
+			</text>
+			<text>
+				<placement x="1200" y="248"/>
+				<font resource="title" color="%text%"/>
+				<text>OnePlus Pad 2 Pro</text>
+			</text>
+			<text>
+				<placement x="1200" y="330"/>
+				<font resource="body1" color="%text_secondary%"/>
+				<text>槽位 %tw_active_slot% · OF %tw_version%</text>
+			</text>
+			<text>
+				<placement x="3280" y="252" placement="1"/>
+				<font resource="body1" color="%text_secondary%"/>
+				<text>%tw_time_full%</text>
+			</text>
+
+			<!-- ===== Card B: system status ===== -->
+			<image>
+				<placement x="1152" y="468"/>
+				<image resource="rp_card_b"/>
+			</image>
+			<image>
+				<placement x="1200" y="510"/>
+				<image resource="rp_mark"/>
+			</image>
+			<text>
+				<placement x="1236" y="498"/>
+				<font resource="subhead" color="%accent%"/>
+				<text>系统状态</text>
+			</text>
+
+			<!-- Battery -->
+			<image>
+				<placement x="1200" y="573"/>
+				<image resource="rp_ic_batt"/>
+			</image>
+			<image>
+				<condition var1="charging_now" var2="1"/>
+				<placement x="1290" y="573"/>
+				<image resource="rp_ic_bolt"/>
+			</image>
+			<text>
+				<placement x="1268" y="592"/>
+				<font resource="body1" color="%text_secondary%"/>
+				<text>电量</text>
+			</text>
+			<text>
+				<placement x="3280" y="592" placement="1"/>
+				<font resource="Secondary-title" color="%text%"/>
+				<text>%tw_battery_charge%</text>
+			</text>
+
+			<!-- CPU temperature -->
+			<image>
+				<placement x="1200" y="657"/>
+				<image resource="rp_ic_chip"/>
+			</image>
+			<text>
+				<placement x="1268" y="676"/>
+				<font resource="body1" color="%text_secondary%"/>
+				<text>CPU 温度</text>
+			</text>
+			<text>
+				<placement x="3280" y="676" placement="1"/>
+				<font resource="Secondary-title" color="%text%"/>
+				<text>%tw_cpu_temp% &#xB0;C</text>
+			</text>
+
+			<!-- RAM -->
+			<image>
+				<placement x="1200" y="741"/>
+				<image resource="rp_ic_ram"/>
+			</image>
+			<text>
+				<placement x="1268" y="760"/>
+				<font resource="body1" color="%text_secondary%"/>
+				<text>内存</text>
+			</text>
+			<text>
+				<placement x="3280" y="760" placement="1"/>
+				<font resource="Secondary-title" color="%text%"/>
+				<text>%tw_ram_usage%</text>
+			</text>
+
+			<!-- Storage -->
+			<image>
+				<placement x="1200" y="825"/>
+				<image resource="rp_ic_disk"/>
+			</image>
+			<text>
+				<placement x="1268" y="844"/>
+				<font resource="body1" color="%text_secondary%"/>
+				<text>存储可用</text>
+			</text>
+			<text>
+				<placement x="3280" y="844" placement="1"/>
+				<font resource="Secondary-title" color="%text%"/>
+				<text>%tw_storage_free_size% MB</text>
+			</text>
+
+			<!-- ===== Card C: current operation ===== -->
+			<image>
+				<placement x="1152" y="996"/>
+				<image resource="rp_card_c"/>
+			</image>
+			<image>
+				<placement x="1200" y="1038"/>
+				<image resource="rp_mark"/>
+			</image>
+			<text>
+				<placement x="1236" y="1026"/>
+				<font resource="subhead" color="%accent%"/>
+				<text>当前操作</text>
+			</text>
+			<text>
+				<condition var1="tw_busy" var2="1"/>
+				<placement x="1200" y="1120"/>
+				<font resource="Secondary-title" color="%text%"/>
+				<text>%tw_operation%</text>
+			</text>
+			<text>
+				<condition var1="tw_busy" var2="1"/>
+				<placement x="3280" y="1120" placement="1"/>
+				<font resource="Secondary-title" color="%accent%"/>
+				<text>%ui_progress% %</text>
+			</text>
+			<text>
+				<condition var1="tw_busy" op="!=" var2="1"/>
+				<placement x="1200" y="1120"/>
+				<font resource="Secondary-title" color="%text_secondary%"/>
+				<text>就绪 · 等待操作</text>
+			</text>
+
+			<!-- ===== Card D: live log ===== -->
+			<image>
+				<placement x="1152" y="1314"/>
+				<image resource="rp_card_d"/>
+			</image>
+			<image>
+				<placement x="1200" y="1356"/>
+				<image resource="rp_mark"/>
+			</image>
+			<text>
+				<placement x="1236" y="1344"/>
+				<font resource="subhead" color="%accent%"/>
+				<text>运行日志</text>
+			</text>
+
 			<console>
-				<placement x="1131" y="123" w="2221" h="1842"/>
+				<placement x="1200" y="1404" w="2080" h="708"/>
 				<condition var1="use_fixed_font" var2="0"/>
-				<fastscroll rectcolor="%accent%" w="28" rectw="24" recth="96"/>
+				<color foreground="%text%" background="%cards_bg%"/>
+				<fastscroll rectcolor="%accent%" w="24" rectw="20" recth="88"/>
 			</console>
 
 			<console>
-				<placement x="1131" y="123" w="2221" h="1842"/>
+				<placement x="1200" y="1404" w="2080" h="708"/>
 				<condition var1="use_fixed_font" var2="1"/>
 				<font resource="fixed"/>
-				<fastscroll rectcolor="%accent%" w="28" rectw="24" recth="96"/>
+				<color foreground="%text%" background="%cards_bg%"/>
+				<fastscroll rectcolor="%accent%" w="24" rectw="20" recth="88"/>
 			</console>
 
 			<!-- Swipe down or tap anywhere on the full-width status bar to open Quick Settings -->
@@ -298,6 +479,23 @@
 				<settings side="3" sense="150"/>
 				<action function="overlay">quick_settings</action>
 			</gesture>
+		</template>
+
+		<!-- Slim right side for the full-pane progress pages (body_ct): the page
+		     draws its own centred content, so only the chrome is kept. -->
+		<template name="tablet_right_pane_plain">
+			<fill color="%linecolor%">
+				<placement x="0" y="96" w="3392" h="2"/>
+			</fill>
+			<fill color="%linecolor%">
+				<placement x="1090" y="98" w="2" h="2062"/>
+			</fill>
+			<button>
+				<condition var1="tw_busy" var2="0"/>
+				<placement x="0" y="0" w="3392" h="96"/>
+				<fill color="#00000000"/>
+				<action function="overlay">quick_settings</action>
+			</button>
 		</template>
 
         <!-- Body (navbar+bg) -->
@@ -367,7 +565,7 @@
 			<background color="%background%"/>
 			<template name="keys"/>
 			<template name="statusbarinfo"/>
-			<template name="tablet_right_pane"/>
+			<template name="tablet_right_pane_plain"/>
 			<template name="navbar"/>
 		</template>
         

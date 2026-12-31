@@ -189,7 +189,18 @@ TW_SUPPORT_FINGERPRINT := false
 
 # Other AERA configurations
 TARGET_RECOVERY_QCOM_RTC_FIX := true
-TW_CUSTOM_CPU_TEMP_PATH := /sys/class/thermal/thermal_zone1/temp
+# thermal_zone1 is "aoss-0" on this SoC; the real CPU cluster sensors are
+# cpu-0-0-0 (thermal_zone3) and cpuss-0-* (zone22/23). Point at zone3 and let
+# the data.cpp patch scan for the hottest cpu*/cpuss* zone at runtime.
+TW_CUSTOM_CPU_TEMP_PATH := /sys/class/thermal/thermal_zone3/temp
+
+# The vendor.health-default service is only started by init once the Fox
+# modules are loaded, so the GUI battery thread's waitForService() blocks
+# forever and battery/charging never appear in the status bar. Read the
+# power_supply sysfs nodes directly instead.
+OF_USE_LEGACY_BATTERY_SERVICES := 1
+TW_USE_LEGACY_BATTERY_SERVICES := true
+TW_CUSTOM_BATTERY_PATH := /sys/class/power_supply/battery
 TW_EXCLUDE_APEX := true
 TW_EXCLUDE_DEFAULT_USB_INIT := true
 TW_DEFAULT_LANGUAGE := zh_CN

@@ -1,0 +1,133 @@
+--- a/data.cpp
++++ b/data.cpp
+@@ -20,6 +20,8 @@
+ */
+ 
+ #include <pthread.h>
++#include <dirent.h>
++#include <string.h>
+ #include <time.h>
+ #include <string>
+ #include <sstream>
+@@ -1570,6 +1572,54 @@
+ 		value = tmp;
+ 		return 0;
+ 	}
++	else if (varName == "tw_time_full")
++	{
++		char tmp[96];
++		time_t now = time(0);
++		struct tm *current = localtime(&now);
++		if (current)
++			strftime(tmp, sizeof(tmp), "%I:%M:%S %p  -  %A, %d %B %Y", current);
++		else
++			tmp[0] = '\0';
++		value = tmp;
++		return 0;
++	}
++	else if (varName == "tw_ram_usage")
++	{
++		static char ram_buf[64] = "0.0 / 0.0 GB";
++		static time_t ramSecCheck = 0;
++		struct timeval ramTime;
++
++		gettimeofday(&ramTime, NULL);
++		if (ramTime.tv_sec > ramSecCheck)
++		{
++			FILE* fp = fopen("/proc/meminfo", "r");
++			if (fp)
++			{
++				unsigned long long total_kb = 0, avail_kb = 0, val = 0;
++				char line[128];
++
++				while (fgets(line, sizeof(line), fp))
++				{
++					if (sscanf(line, "MemTotal: %llu kB", &val) == 1)
++						total_kb = val;
++					else if (sscanf(line, "MemAvailable: %llu kB", &val) == 1)
++						avail_kb = val;
++				}
++				fclose(fp);
++
++				if (total_kb > 0)
++				{
++					double total_gb = (double)total_kb / (1024.0 * 1024.0);
++					double used_gb = (double)(total_kb > avail_kb ? total_kb - avail_kb : 0) / (1024.0 * 1024.0);
++					snprintf(ram_buf, sizeof(ram_buf), "%.1f / %.1f GB", used_gb, total_gb);
++				}
++			}
++			ramSecCheck = ramTime.tv_sec + 2;
++		}
++		value = ram_buf;
++		return 0;
++	}
+ 	else if (varName == "tw_cpu_temp")
+ 	{
+ 		int tw_no_cpu_temp;
+@@ -1585,18 +1635,58 @@
+ 		gettimeofday(&curTime, NULL);
+ 		if (curTime.tv_sec > cpuSecCheck)
+ 		{
++			// The zone layout is SoC specific - thermal_zone1 is "aoss-0" on
++			// some Qualcomm parts while the CPU clusters live in cpu-0-*-*/
++			// cpuss-*-* zones. Prefer the hottest cpu*/cpuss* zone, and only
++			// fall back to TW_CUSTOM_CPU_TEMP_PATH when none match.
++			long raw_temp = 0;
++			results.clear();
++
++			DIR* tzdir = opendir("/sys/class/thermal");
++			if (tzdir)
++			{
++				struct dirent* de;
++				while ((de = readdir(tzdir)))
++				{
++					if (strncmp(de->d_name, "thermal_zone", 12) != 0)
++						continue;
++
++					string zone_dir = string("/sys/class/thermal/") + de->d_name;
++					string zone_type, zone_temp;
++
++					if (TWFunc::read_file(zone_dir + "/type", zone_type) != 0)
++						continue;
++					if (zone_type.find("cpu") == string::npos)
++						continue;
++					if (TWFunc::read_file(zone_dir + "/temp", zone_temp) != 0)
++						continue;
++
++					char* zend = nullptr;
++					long ztemp = strtol(zone_temp.c_str(), &zend, 10);
++					if (zend == zone_temp.c_str() || ztemp <= 0 || ztemp > 150000)
++						continue;
++					if (ztemp > raw_temp)
++						raw_temp = ztemp;
++				}
++				closedir(tzdir);
++			}
++
++			if (raw_temp <= 0)
++			{
+ #ifdef TW_CUSTOM_CPU_TEMP_PATH
+-			cpu_temp_file = EXPAND(TW_CUSTOM_CPU_TEMP_PATH);
++				cpu_temp_file = EXPAND(TW_CUSTOM_CPU_TEMP_PATH);
+ #else
+-			cpu_temp_file = "/sys/class/thermal/thermal_zone0/temp";
++				cpu_temp_file = "/sys/class/thermal/thermal_zone0/temp";
+ #endif
+-			if (TWFunc::read_file(cpu_temp_file, results) != 0)
+-				return -1;
++				if (TWFunc::read_file(cpu_temp_file, results) != 0)
++					return -1;
++
++				char* endptr = nullptr;
++				raw_temp = strtol(results.c_str(), &endptr, 10);
++				if (endptr == results.c_str() || *endptr != '\0' || raw_temp <= 0 || raw_temp > 150000)
++					return -1;
++			}
+ 
+-			char* endptr = nullptr;
+-			long raw_temp = strtol(results.c_str(), &endptr, 10);
+-			if (endptr == results.c_str() || *endptr != '\0' || raw_temp <= 0 || raw_temp > 150000)
+-				return -1;
+ 			convert_temp = static_cast<unsigned long>(raw_temp / 1000);
+ 			cpuSecCheck = curTime.tv_sec + 5;
+ 		}

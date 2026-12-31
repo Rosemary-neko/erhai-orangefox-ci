@@ -125,11 +125,15 @@
 				<keylabel key="0:action" text="" resource="enter" alt="enter_num_new"/>
 				<layout resource="keyback_num"/>
 				<layout1>
-					<keysize height="160" width="212"/>
-					<row1 key01="225:" key02="1" key03="2" key04="3" key05="225:"/>
-					<row2 key01="225:" key02="4" key03="5" key04="6" key05="225:"/>
-					<row3 key01="225:" key02="7" key03="8" key04="9" key05="225:"/>
-					<row4 key01="225:" key02="212:c:8" key03="0" key04="214:action" key05="225:"/>
+					<!-- keyback_num.svg is a 1080x645 bitmap of 3x4 keys:
+					     columns x=225/440/655 (200 wide), rows y=8/169/330/491
+					     (142 tall, 161 pitch). Key cells below use exactly that
+					     geometry so the digits sit centred inside each drawn key. -->
+					<keysize height="161" width="200"/>
+					<row1 key01="225:" key02="1" key03="15:" key04="2" key05="15:" key06="3"/>
+					<row2 key01="225:" key02="4" key03="15:" key04="5" key05="15:" key06="6"/>
+					<row3 key01="225:" key02="7" key03="15:" key04="8" key05="15:" key06="9"/>
+					<row4 key01="225:" key02="200:c:8" key03="0" key04="200:action"/>
 				</layout1>
 			</keyboard>
 		</template>
@@ -267,11 +271,15 @@
 				<keylabel key="0:action" text="" resource="enter" alt="enter_num_new"/>
 				<layout resource="keyback_num"/>
 				<layout1>
-					<keysize height="170" width="260"/>
-					<row1 key01="150:" key02="1" key03="2" key04="3" key05="150:"/>
-					<row2 key01="150:" key02="4" key03="5" key04="6" key05="150:"/>
-					<row3 key01="150:" key02="7" key03="8" key04="9" key05="150:"/>
-					<row4 key01="150:" key02="260:c:8" key03="0" key04="260:action" key05="150:"/>
+					<!-- Same 1080x645 keyback_num.svg geometry as keyboardnum, so the
+					     digits line up with the drawn keys instead of drifting off
+					     centre (the old 260x170 cells were both too wide and too
+					     tall for the bitmap). -->
+					<keysize height="161" width="200"/>
+					<row1 key01="225:" key02="1" key03="15:" key04="2" key05="15:" key06="3"/>
+					<row2 key01="225:" key02="4" key03="15:" key04="5" key05="15:" key06="6"/>
+					<row3 key01="225:" key02="7" key03="15:" key04="8" key05="15:" key06="9"/>
+					<row4 key01="225:" key02="200:c:8" key03="0" key04="200:action"/>
 				</layout1>
 			</keyboard>
 		</template>
