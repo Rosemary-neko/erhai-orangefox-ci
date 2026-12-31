@@ -27,7 +27,7 @@
 			<gesture>
 				<condition var1="tw_busy" var2="0"/>
 				<condition var1="real_gestures_enable" var2="1"/>
-				<placement x="0" y="%row_nav_y%" w="%screen_w%" h="55"/>
+				<placement x="0" y="%row_nav_y%" w="%screen_w%" h="%nav_h%"/>
 				<fill color="#00000000"/>
 				<settings side="0" sense="300" />
 				<action function="key">home</action>
@@ -55,7 +55,7 @@
 			<gesture>
 				<condition var1="tw_busy" var2="0"/>
 				<condition var1="real_gestures_enable" var2="1"/>
-				<placement x="0" y="%row_nav_y%" w="%screen_w%" h="55"/>
+				<placement x="0" y="%row_nav_y%" w="%screen_w%" h="%nav_h%"/>
 				<fill color="#00000000"/>
 				<settings side="0" sense="300" />
 				<action function="key">home</action>

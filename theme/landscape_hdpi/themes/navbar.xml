@@ -1,9 +1,20 @@
 <?xml version="1.0"?>
 <recovery>
 	<variables>
+		<!-- Full-screen gesture navigation (no on-screen 3-button bar).
+		     real_gestures_enable=1 hides every navbar button/icon (they all
+		     carry a `real_gestures_enable != 1` condition) and turns on the
+		     gesture strip: swipe up from the bottom = back/home, swipe in
+		     from either side = back, swipe down from the top = console.
+		     The four-item navigation panel at the bottom of the main pages
+		     (files/restore/wipe/menu) is drawn by base_nav_basic and is not
+		     affected, so the menu stays reachable.
+		     navbar_disable/screen_h stay untouched: the theme canvas is the
+		     real 3392x2400 panel, so growing screen_h would push the lists
+		     past the bottom edge. -->
 		<variable name="navbar_disable" value="0"/>
 		<variable name="navbar_disable_add" value="0"/>
 		<variable name="screen_h" value="%screen_original_h%"/>
-		<variable name="real_gestures_enable" value="0"/>
+		<variable name="real_gestures_enable" value="1"/>
 	</variables>
 </recovery>
