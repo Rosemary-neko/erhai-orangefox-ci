@@ -198,6 +198,9 @@ TW_CUSTOM_CPU_TEMP_PATH := /sys/class/thermal/thermal_zone3/temp
 # modules are loaded, so the GUI battery thread's waitForService() blocks
 # forever and battery/charging never appear in the status bar. Read the
 # power_supply sysfs nodes directly instead.
+# Shown on the About page as "Build type"
+FOX_BUILD_TYPE := Unofficial
+
 OF_USE_LEGACY_BATTERY_SERVICES := 1
 TW_USE_LEGACY_BATTERY_SERVICES := true
 TW_CUSTOM_BATTERY_PATH := /sys/class/power_supply/battery

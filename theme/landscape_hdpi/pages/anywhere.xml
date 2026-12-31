@@ -24,7 +24,7 @@
 	</resources>
 	<pages>
 		<page name="lock">
-			<background color="%background%"/>
+			<background color="%background%" enable="%tw_bg_enable%" image="%tw_bg_image%" blur="%tw_bg_blur%" boost="%tw_bg_boost%" veil="%tw_bg_veil%"/>
 			<template name="status_bg"/>
 			<template name="statusbarinfo"/>
 			<template name="keys"/>
@@ -99,7 +99,7 @@
 		</page>
 
 		<page name="console">
-			<background color="%background%"/>
+			<background color="%background%" enable="%tw_bg_enable%" image="%tw_bg_image%" blur="%tw_bg_blur%" boost="%tw_bg_boost%" veil="%tw_bg_veil%"/>
 			<template name="keys"/>
 			<template name="status_bg"/>
 			<template name="statusbarinfo"/>

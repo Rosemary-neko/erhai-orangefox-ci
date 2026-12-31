@@ -3,19 +3,6 @@
 	<!-- Right-hand info pane: rounded cards, accent markers and row icons.
 	     Shapes are static surfaces rendered by the GUI, so they cost nothing
 	     per frame; the accent tint follows the user's theme choice. -->
-	<resources>
-		<shape name="rp_card_a" color="%cards_bg%" radius="36" w="2176" h="300"/>
-		<shape name="rp_card_b" color="%cards_bg%" radius="36" w="2176" h="492"/>
-		<shape name="rp_card_c" color="%cards_bg%" radius="36" w="2176" h="282"/>
-		<shape name="rp_card_d" color="%cards_bg%" radius="36" w="2176" h="846"/>
-		<shape name="rp_mark" color="%accent%" radius="-1" w="8" h="56"/>
-
-		<image name="rp_ic_chip" filename="SVG/Icons/chip.svg" retainaspect="1" scale="4.00" tint="%accent%"/>
-		<image name="rp_ic_ram" filename="SVG/Icons/developer_board.svg" retainaspect="1" scale="4.00" tint="%accent%"/>
-		<image name="rp_ic_disk" filename="SVG/Icons/hard_disk.svg" retainaspect="1" scale="4.00" tint="%accent%"/>
-		<image name="rp_ic_batt" filename="SVG/Icons/battery_android_full.svg" retainaspect="1" scale="4.00" tint="%accent%"/>
-		<image name="rp_ic_bolt" filename="SVG/Icons/bolt.svg" retainaspect="1" scale="2.20" tint="%accent%"/>
-	</resources>
 
 	<templates>
         <!-- Base (body+header), gives full page setup -->
@@ -288,31 +275,46 @@
 				<placement x="1090" y="98" w="2" h="2062"/>
 			</fill>
 
+			<!-- rp_mode: 0 = dashboard cards, 1 = live terminal, 2 = action tiles -->
+			<template name="rp_dash"/>
+			<template name="rp_term"/>
+			<template name="rp_tiles"/>
+			<template name="rp_mon"/>
+			<template name="rp_busy"/>
+        </template>
+
+        <template name="rp_dash">
 			<!-- ===== Card A: device overview ===== -->
 			<image>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="1152" y="132"/>
 				<image resource="rp_card_a"/>
 			</image>
 			<image>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="1200" y="180"/>
 				<image resource="rp_mark"/>
 			</image>
 			<text>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="1236" y="168"/>
 				<font resource="subhead" color="%accent%"/>
 				<text>设备概览</text>
 			</text>
 			<text>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="1200" y="248"/>
 				<font resource="title" color="%text%"/>
 				<text>OnePlus Pad 2 Pro</text>
 			</text>
 			<text>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="1200" y="330"/>
 				<font resource="body1" color="%text_secondary%"/>
 				<text>槽位 %tw_active_slot% · OF %tw_version%</text>
 			</text>
 			<text>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="3280" y="252" placement="1"/>
 				<font resource="body1" color="%text_secondary%"/>
 				<text>%tw_time_full%</text>
@@ -320,14 +322,17 @@
 
 			<!-- ===== Card B: system status ===== -->
 			<image>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="1152" y="468"/>
 				<image resource="rp_card_b"/>
 			</image>
 			<image>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="1200" y="510"/>
 				<image resource="rp_mark"/>
 			</image>
 			<text>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="1236" y="498"/>
 				<font resource="subhead" color="%accent%"/>
 				<text>系统状态</text>
@@ -335,20 +340,24 @@
 
 			<!-- Battery -->
 			<image>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="1200" y="573"/>
 				<image resource="rp_ic_batt"/>
 			</image>
 			<image>
+				<condition var1="rp_mode" var2="0"/>
 				<condition var1="charging_now" var2="1"/>
 				<placement x="1290" y="573"/>
 				<image resource="rp_ic_bolt"/>
 			</image>
 			<text>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="1268" y="592"/>
 				<font resource="body1" color="%text_secondary%"/>
 				<text>电量</text>
 			</text>
 			<text>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="3280" y="592" placement="1"/>
 				<font resource="Secondary-title" color="%text%"/>
 				<text>%tw_battery_charge%</text>
@@ -356,15 +365,18 @@
 
 			<!-- CPU temperature -->
 			<image>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="1200" y="657"/>
 				<image resource="rp_ic_chip"/>
 			</image>
 			<text>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="1268" y="676"/>
 				<font resource="body1" color="%text_secondary%"/>
 				<text>CPU 温度</text>
 			</text>
 			<text>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="3280" y="676" placement="1"/>
 				<font resource="Secondary-title" color="%text%"/>
 				<text>%tw_cpu_temp% &#xB0;C</text>
@@ -372,15 +384,18 @@
 
 			<!-- RAM -->
 			<image>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="1200" y="741"/>
 				<image resource="rp_ic_ram"/>
 			</image>
 			<text>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="1268" y="760"/>
 				<font resource="body1" color="%text_secondary%"/>
 				<text>内存</text>
 			</text>
 			<text>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="3280" y="760" placement="1"/>
 				<font resource="Secondary-title" color="%text%"/>
 				<text>%tw_ram_usage%</text>
@@ -388,15 +403,18 @@
 
 			<!-- Storage -->
 			<image>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="1200" y="825"/>
 				<image resource="rp_ic_disk"/>
 			</image>
 			<text>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="1268" y="844"/>
 				<font resource="body1" color="%text_secondary%"/>
 				<text>存储可用</text>
 			</text>
 			<text>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="3280" y="844" placement="1"/>
 				<font resource="Secondary-title" color="%text%"/>
 				<text>%tw_storage_free_size% MB</text>
@@ -404,31 +422,37 @@
 
 			<!-- ===== Card C: current operation ===== -->
 			<image>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="1152" y="996"/>
 				<image resource="rp_card_c"/>
 			</image>
 			<image>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="1200" y="1038"/>
 				<image resource="rp_mark"/>
 			</image>
 			<text>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="1236" y="1026"/>
 				<font resource="subhead" color="%accent%"/>
 				<text>当前操作</text>
 			</text>
 			<text>
+				<condition var1="rp_mode" var2="0"/>
 				<condition var1="tw_busy" var2="1"/>
 				<placement x="1200" y="1120"/>
 				<font resource="Secondary-title" color="%text%"/>
 				<text>%tw_operation%</text>
 			</text>
 			<text>
+				<condition var1="rp_mode" var2="0"/>
 				<condition var1="tw_busy" var2="1"/>
 				<placement x="3280" y="1120" placement="1"/>
 				<font resource="Secondary-title" color="%accent%"/>
 				<text>%ui_progress% %</text>
 			</text>
 			<text>
+				<condition var1="rp_mode" var2="0"/>
 				<condition var1="tw_busy" op="!=" var2="1"/>
 				<placement x="1200" y="1120"/>
 				<font resource="Secondary-title" color="%text_secondary%"/>
@@ -437,20 +461,24 @@
 
 			<!-- ===== Card D: live log ===== -->
 			<image>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="1152" y="1314"/>
 				<image resource="rp_card_d"/>
 			</image>
 			<image>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="1200" y="1356"/>
 				<image resource="rp_mark"/>
 			</image>
 			<text>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="1236" y="1344"/>
 				<font resource="subhead" color="%accent%"/>
 				<text>运行日志</text>
 			</text>
 
 			<console>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="1200" y="1404" w="2080" h="708"/>
 				<condition var1="use_fixed_font" var2="0"/>
 				<color foreground="%text%" background="%cards_bg%"/>
@@ -458,6 +486,7 @@
 			</console>
 
 			<console>
+				<condition var1="rp_mode" var2="0"/>
 				<placement x="1200" y="1404" w="2080" h="708"/>
 				<condition var1="use_fixed_font" var2="1"/>
 				<font resource="fixed"/>
@@ -467,19 +496,567 @@
 
 			<!-- Swipe down or tap anywhere on the full-width status bar to open Quick Settings -->
 			<button>
+				<condition var1="rp_mode" var2="0"/>
 				<condition var1="tw_busy" var2="0"/>
 				<placement x="0" y="0" w="3392" h="96"/>
 				<fill color="#00000000"/>
 				<action function="overlay">quick_settings</action>
 			</button>
 			<gesture>
+				<condition var1="rp_mode" var2="0"/>
 				<condition var1="tw_busy" var2="0"/>
 				<placement x="0" y="0" w="3392" h="96"/>
 				<fill color="#00000000"/>
 				<settings side="3" sense="150"/>
 				<action function="overlay">quick_settings</action>
 			</gesture>
-		</template>
+        </template>
+
+        <template name="rp_term">
+			<!-- Live log fills the whole right pane -->
+			<image>
+				<condition var1="rp_mode" var2="1"/>
+				<placement x="1152" y="132"/>
+				<image resource="rp_card_full"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="1"/>
+				<placement x="1200" y="180"/>
+				<image resource="rp_mark"/>
+			</image>
+			<text>
+				<condition var1="rp_mode" var2="1"/>
+				<placement x="1236" y="168"/>
+				<font resource="subhead" color="%accent%"/>
+				<text>终端</text>
+			</text>
+			<text>
+				<condition var1="rp_mode" var2="1"/>
+				<placement x="3280" y="168" placement="1"/>
+				<font resource="body1" color="%text_secondary%"/>
+				<text>实时输出 · 可拖动滚动</text>
+			</text>
+			<console>
+				<condition var1="rp_mode" var2="1"/>
+				<placement x="1200" y="248" w="2080" h="1848"/>
+				<color foreground="%text%" background="%cards_bg%"/>
+				<fastscroll rectcolor="%accent%" w="24" rectw="20" recth="88"/>
+			</console>
+        </template>
+
+        <template name="rp_tiles">
+			<!-- 3x3 quick action tiles; optional user photo on top of each card -->
+			<!-- tile 1 -->
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1152" y="132"/>
+				<image resource="rp_tile"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1488" y="246" placement="4"/>
+				<image resource="rp_t_psystem"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1152" y="132"/>
+				<image resource="rp_tile_ph1"/>
+			</image>
+			<text>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1208" y="396"/>
+				<font resource="title" color="%text%"/>
+				<text>重启系统</text>
+			</text>
+			<text>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1208" y="476"/>
+				<font resource="body1" color="%text_secondary%"/>
+				<text>Reboot to System</text>
+			</text>
+			<button>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1152" y="132" w="672" h="420"/>
+				<highlight color="%highlight_color_full%"/>
+				<fill color="%transparent%"/>
+				<action function="set">tw_back=main</action>
+				<action function="set">tw_action_param=system</action>
+				<action function="page">rebootcheck</action>
+			</button>
+			<!-- tile 2 -->
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1872" y="132"/>
+				<image resource="rp_tile"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="2208" y="246" placement="4"/>
+				<image resource="rp_t_restart"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1872" y="132"/>
+				<image resource="rp_tile_ph2"/>
+			</image>
+			<text>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1928" y="396"/>
+				<font resource="title" color="%text%"/>
+				<text>重启 Recovery</text>
+			</text>
+			<text>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1928" y="476"/>
+				<font resource="body1" color="%text_secondary%"/>
+				<text>Reboot to Recovery</text>
+			</text>
+			<button>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1872" y="132" w="672" h="420"/>
+				<highlight color="%highlight_color_full%"/>
+				<fill color="%transparent%"/>
+				<action function="set">tw_back=main</action>
+				<action function="set">tw_action_param=recovery</action>
+				<action function="page">rebootcheck</action>
+			</button>
+			<!-- tile 3 -->
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="2592" y="132"/>
+				<image resource="rp_tile"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="2928" y="246" placement="4"/>
+				<image resource="rp_t_bootldr"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="2592" y="132"/>
+				<image resource="rp_tile_ph3"/>
+			</image>
+			<text>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="2648" y="396"/>
+				<font resource="title" color="%text%"/>
+				<text>重启 Bootloader</text>
+			</text>
+			<text>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="2648" y="476"/>
+				<font resource="body1" color="%text_secondary%"/>
+				<text>Reboot to Bootloader</text>
+			</text>
+			<button>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="2592" y="132" w="672" h="420"/>
+				<highlight color="%highlight_color_full%"/>
+				<fill color="%transparent%"/>
+				<action function="set">tw_back=main</action>
+				<action function="set">tw_action_param=bootloader</action>
+				<action function="page">rebootcheck</action>
+			</button>
+			<!-- tile 4 -->
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1152" y="600"/>
+				<image resource="rp_tile"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1488" y="714" placement="4"/>
+				<image resource="rp_t_shot"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1152" y="600"/>
+				<image resource="rp_tile_ph4"/>
+			</image>
+			<text>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1208" y="864"/>
+				<font resource="title" color="%text%"/>
+				<text>截屏</text>
+			</text>
+			<text>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1208" y="944"/>
+				<font resource="body1" color="%text_secondary%"/>
+				<text>保存到 Fox/screenshots</text>
+			</text>
+			<button>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1152" y="600" w="672" h="420"/>
+				<highlight color="%highlight_color_full%"/>
+				<fill color="%transparent%"/>
+				<action function="screenshot"/>
+			</button>
+			<!-- tile 5 -->
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1872" y="600"/>
+				<image resource="rp_tile"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="2208" y="714" placement="4"/>
+				<image resource="rp_t_style"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1872" y="600"/>
+				<image resource="rp_tile_ph5"/>
+			</image>
+			<text>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1928" y="864"/>
+				<font resource="title" color="%text%"/>
+				<text>重载主题</text>
+			</text>
+			<text>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1928" y="944"/>
+				<font resource="body1" color="%text_secondary%"/>
+				<text>应用当前界面设置</text>
+			</text>
+			<button>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1872" y="600" w="672" h="420"/>
+				<highlight color="%highlight_color_full%"/>
+				<fill color="%transparent%"/>
+				<action function="reload"/>
+			</button>
+			<!-- tile 6 -->
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="2592" y="600"/>
+				<image resource="rp_tile"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="2928" y="714" placement="4"/>
+				<image resource="rp_t_mount"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="2592" y="600"/>
+				<image resource="rp_tile_ph6"/>
+			</image>
+			<text>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="2648" y="864"/>
+				<font resource="title" color="%text%"/>
+				<text>挂载管理</text>
+			</text>
+			<text>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="2648" y="944"/>
+				<font resource="body1" color="%text_secondary%"/>
+				<text>挂载 / 卸载分区</text>
+			</text>
+			<button>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="2592" y="600" w="672" h="420"/>
+				<highlight color="%highlight_color_full%"/>
+				<fill color="%transparent%"/>
+				<action function="page">mount</action>
+			</button>
+			<!-- tile 7 -->
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1152" y="1068"/>
+				<image resource="rp_tile"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1488" y="1182" placement="4"/>
+				<image resource="rp_t_wipe"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1152" y="1068"/>
+				<image resource="rp_tile_ph7"/>
+			</image>
+			<text>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1208" y="1332"/>
+				<font resource="title" color="%text%"/>
+				<text>清除分区</text>
+			</text>
+			<text>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1208" y="1412"/>
+				<font resource="body1" color="%text_secondary%"/>
+				<text>格式化 Data / Cache</text>
+			</text>
+			<button>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1152" y="1068" w="672" h="420"/>
+				<highlight color="%highlight_color_full%"/>
+				<fill color="%transparent%"/>
+				<action function="page">wipe</action>
+			</button>
+			<!-- tile 8 -->
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1872" y="1068"/>
+				<image resource="rp_tile"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="2208" y="1182" placement="4"/>
+				<image resource="rp_t_term"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1872" y="1068"/>
+				<image resource="rp_tile_ph8"/>
+			</image>
+			<text>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1928" y="1332"/>
+				<font resource="title" color="%text%"/>
+				<text>控制台</text>
+			</text>
+			<text>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1928" y="1412"/>
+				<font resource="body1" color="%text_secondary%"/>
+				<text>查看完整运行日志</text>
+			</text>
+			<button>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="1872" y="1068" w="672" h="420"/>
+				<highlight color="%highlight_color_full%"/>
+				<fill color="%transparent%"/>
+				<action function="page">console</action>
+			</button>
+			<!-- tile 9 -->
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="2592" y="1068"/>
+				<image resource="rp_tile"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="2928" y="1182" placement="4"/>
+				<image resource="rp_t_adv"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="2592" y="1068"/>
+				<image resource="rp_tile_ph9"/>
+			</image>
+			<text>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="2648" y="1332"/>
+				<font resource="title" color="%text%"/>
+				<text>高级工具</text>
+			</text>
+			<text>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="2648" y="1412"/>
+				<font resource="body1" color="%text_secondary%"/>
+				<text>终端 / 分区 / 修复</text>
+			</text>
+			<button>
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="2592" y="1068" w="672" h="420"/>
+				<highlight color="%highlight_color_full%"/>
+				<fill color="%transparent%"/>
+				<action function="page">advanced</action>
+			</button>
+        </template>
+
+        <template name="rp_mon">
+			<!-- Hardware page. Uses only values recovery already exposes, so it
+			     is correct on the first boot without any extra sampling code. -->
+			<image>
+				<condition var1="rp_mode" var2="3"/>
+				<placement x="1152" y="132"/>
+				<image resource="rp_card_b"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="3"/>
+				<placement x="1200" y="180"/>
+				<image resource="rp_mark"/>
+			</image>
+			<text>
+				<condition var1="rp_mode" var2="3"/>
+				<placement x="1236" y="168"/>
+				<font resource="subhead" color="%accent%"/>
+				<text>CPU</text>
+			</text>
+			<text>
+				<condition var1="rp_mode" var2="3"/>
+				<placement x="1200" y="240"/>
+				<font resource="title" color="%text%"/>
+				<text>%tw_cpu_temp% °C</text>
+			</text>
+			<text>
+				<condition var1="rp_mode" var2="3"/>
+				<placement x="3280" y="252" placement="1"/>
+				<font resource="body1" color="%text_secondary%"/>
+				<text>%tw_active_slot% · %tw_version%</text>
+			</text>
+			<text>
+				<condition var1="rp_mode" var2="3"/>
+				<placement x="1200" y="340"/>
+				<font resource="body1" color="%text_secondary%"/>
+				<text>温度取自 /sys/class/thermal 中最高的 cpu zone</text>
+			</text>
+			<text>
+				<condition var1="rp_mode" var2="3"/>
+				<placement x="1200" y="404"/>
+				<font resource="body1" color="%text_secondary%"/>
+				<text>设备 %property.ro.product.device%</text>
+			</text>
+			<image>
+				<condition var1="rp_mode" var2="3"/>
+				<placement x="1152" y="672"/>
+				<image resource="rp_card_c"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="3"/>
+				<placement x="1200" y="720"/>
+				<image resource="rp_mark"/>
+			</image>
+			<text>
+				<condition var1="rp_mode" var2="3"/>
+				<placement x="1236" y="702"/>
+				<font resource="subhead" color="%accent%"/>
+				<text>内存</text>
+			</text>
+			<text>
+				<condition var1="rp_mode" var2="3"/>
+				<placement x="1200" y="780"/>
+				<font resource="Secondary-title" color="%text%"/>
+				<text>%tw_ram_usage%</text>
+			</text>
+			<text>
+				<condition var1="rp_mode" var2="3"/>
+				<placement x="3280" y="782" placement="1"/>
+				<font resource="body1" color="%text_secondary%"/>
+				<text>RAM</text>
+			</text>
+			<image>
+				<condition var1="rp_mode" var2="3"/>
+				<placement x="1152" y="996"/>
+				<image resource="rp_card_c"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="3"/>
+				<placement x="1200" y="1044"/>
+				<image resource="rp_mark"/>
+			</image>
+			<text>
+				<condition var1="rp_mode" var2="3"/>
+				<placement x="1236" y="1026"/>
+				<font resource="subhead" color="%accent%"/>
+				<text>存储 / 电池</text>
+			</text>
+			<text>
+				<condition var1="rp_mode" var2="3"/>
+				<placement x="1200" y="1100"/>
+				<font resource="Secondary-title" color="%text%"/>
+				<text>可用 %tw_storage_free_size% MB</text>
+			</text>
+			<text>
+				<condition var1="rp_mode" var2="3"/>
+				<placement x="3280" y="1100" placement="1"/>
+				<font resource="Secondary-title" color="%accent%"/>
+				<text>%tw_battery_charge%</text>
+			</text>
+			<text>
+				<condition var1="rp_mode" var2="3"/>
+				<placement x="1200" y="1186"/>
+				<font resource="body1" color="%text_secondary%"/>
+				<text>/sdcard · /data</text>
+			</text>
+			<image>
+				<condition var1="rp_mode" var2="3"/>
+				<placement x="1152" y="1314"/>
+				<image resource="rp_card_d"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="3"/>
+				<placement x="1200" y="1362"/>
+				<image resource="rp_mark"/>
+			</image>
+			<text>
+				<condition var1="rp_mode" var2="3"/>
+				<placement x="1236" y="1344"/>
+				<font resource="subhead" color="%accent%"/>
+				<text>运行日志</text>
+			</text>
+			<text>
+				<condition var1="rp_mode" var2="3"/>
+				<placement x="3280" y="1348" placement="1"/>
+				<font resource="body1" color="%text_secondary%"/>
+				<text>实时</text>
+			</text>
+			<console>
+				<condition var1="rp_mode" var2="3"/>
+				<placement x="1200" y="1404" w="2080" h="708"/>
+				<font resource="fixed"/>
+				<color foreground="%text%" background="%cards_bg%"/>
+				<fastscroll rectcolor="%accent%" w="24" rectw="20" recth="88"/>
+			</console>
+        </template>
+
+        <template name="rp_busy">
+			<!-- Busy takeover: hides whatever pane is selected and shows progress -->
+			<fill color="%background%">
+				<condition var1="tw_busy" var2="1"/>
+				<placement x="1152" y="132" w="2176" h="2028"/>
+			</fill>
+			<image>
+				<condition var1="tw_busy" var2="1"/>
+				<placement x="1152" y="132"/>
+				<image resource="rp_card_full"/>
+			</image>
+			<image>
+				<condition var1="tw_busy" var2="1"/>
+				<placement x="1200" y="180"/>
+				<image resource="rp_mark"/>
+			</image>
+			<text>
+				<condition var1="tw_busy" var2="1"/>
+				<placement x="1236" y="168"/>
+				<font resource="subhead" color="%accent%"/>
+				<text>正在操作</text>
+			</text>
+			<text>
+				<condition var1="tw_busy" var2="1"/>
+				<placement x="1200" y="240"/>
+				<font resource="title" color="%text%"/>
+				<text>%tw_operation%</text>
+			</text>
+			<text>
+				<condition var1="tw_busy" var2="1"/>
+				<placement x="3280" y="248" placement="1"/>
+				<font resource="title" color="%accent%"/>
+				<text>%ui_progress% %</text>
+			</text>
+			<fill color="%neutral_700%">
+				<condition var1="tw_busy" var2="1"/>
+				<placement x="1200" y="352" w="2000" h="24"/>
+			</fill>
+			<text>
+				<condition var1="tw_busy" var2="1"/>
+				<placement x="1200" y="400"/>
+				<font resource="body1" color="%text_secondary%"/>
+				<text>日志</text>
+			</text>
+			<console>
+				<condition var1="tw_busy" var2="1"/>
+				<placement x="1200" y="456" w="2080" h="1650"/>
+				<font resource="fixed"/>
+				<color foreground="%text%" background="%cards_bg%"/>
+				<fastscroll rectcolor="%accent%" w="24" rectw="20" recth="88"/>
+			</console>
+        </template>
 
 		<!-- Slim right side for the full-pane progress pages (body_ct): the page
 		     draws its own centred content, so only the chrome is kept. -->
@@ -500,20 +1077,20 @@
 
         <!-- Body (navbar+bg) -->
         <template name="body">
-			<background color="%background%"/>
+			<background color="%background%" enable="%tw_bg_enable%" image="%tw_bg_image%" blur="%tw_bg_blur%" boost="%tw_bg_boost%" veil="%tw_bg_veil%"/>
 			<template name="keys"/>
 			<template name="tablet_right_pane"/>
 			<template name="navbar"/>
 		</template>
 		
 		<template name="body_nav">
-			<background color="%background%"/>
+			<background color="%background%" enable="%tw_bg_enable%" image="%tw_bg_image%" blur="%tw_bg_blur%" boost="%tw_bg_boost%" veil="%tw_bg_veil%"/>
 			<template name="keys"/>
 			<template name="tablet_right_pane"/>
 		</template>
 		
 		<template name="body_key">
-			<background color="%background%"/>
+			<background color="%background%" enable="%tw_bg_enable%" image="%tw_bg_image%" blur="%tw_bg_blur%" boost="%tw_bg_boost%" veil="%tw_bg_veil%"/>
 			<template name="keys"/>
 			<template name="keyboardtemplate"/>
 			<template name="tablet_right_pane"/>
@@ -523,7 +1100,7 @@
 		</template>
 		
 		<template name="body_num">
-			<background color="%background%"/>
+			<background color="%background%" enable="%tw_bg_enable%" image="%tw_bg_image%" blur="%tw_bg_blur%" boost="%tw_bg_boost%" veil="%tw_bg_veil%"/>
 			<template name="keys"/>
 			<template name="keyboardnum"/>
 			<template name="tablet_right_pane"/>
@@ -562,7 +1139,7 @@
 		</template>
 
 		<template name="body_ct">
-			<background color="%background%"/>
+			<background color="%background%" enable="%tw_bg_enable%" image="%tw_bg_image%" blur="%tw_bg_blur%" boost="%tw_bg_boost%" veil="%tw_bg_veil%"/>
 			<template name="keys"/>
 			<template name="statusbarinfo"/>
 			<template name="tablet_right_pane_plain"/>

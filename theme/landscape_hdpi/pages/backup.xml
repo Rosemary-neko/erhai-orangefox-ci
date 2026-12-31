@@ -33,7 +33,7 @@
 		</page>
 
 		<page name="backup_prep">
-			<background color="%background%"/>
+			<background color="%background%" enable="%tw_bg_enable%" image="%tw_bg_image%" blur="%tw_bg_blur%" boost="%tw_bg_boost%" veil="%tw_bg_veil%"/>
 			<template name="keys"/>
 			<template name="ab_ex"/>
 			<template name="statusbarinfo"/>

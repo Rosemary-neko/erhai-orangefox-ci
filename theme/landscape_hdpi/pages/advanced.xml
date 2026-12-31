@@ -2,7 +2,7 @@
 <recovery>
 	<styles>
 		<style name="group_list_compact">
-			<background color="%background%"/>
+			<background color="%background%" enable="%tw_bg_enable%" image="%tw_bg_image%" blur="%tw_bg_blur%" boost="%tw_bg_boost%" veil="%tw_bg_veil%"/>
 			<group arrowresource="arrow_r" color="%groupitems_clr%"/>
 			<highlight color="%highlight_color_full%"/>
 			<fastscroll rectcolor="%accent%" w="%fastscroll_w%" rectw="%fastscroll_rectw%" recth="%fastscroll_recth%" />
@@ -797,7 +797,7 @@
 		</page>
 
 		<page name="terminal">
-			<background color="%background%"/>
+			<background color="%background%" enable="%tw_bg_enable%" image="%tw_bg_image%" blur="%tw_bg_blur%" boost="%tw_bg_boost%" veil="%tw_bg_veil%"/>
 			<fill color="%linecolor%">
 				<placement x="0" y="96" w="3392" h="2"/>
 			</fill>

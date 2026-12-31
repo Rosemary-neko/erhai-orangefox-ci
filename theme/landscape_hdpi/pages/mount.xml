@@ -238,7 +238,7 @@
 				<action function="page">decrypt_pin</action>
 			</action>
 
-			<background color="%background%"/>
+			<background color="%background%" enable="%tw_bg_enable%" image="%tw_bg_image%" blur="%tw_bg_blur%" boost="%tw_bg_boost%" veil="%tw_bg_veil%"/>
 			<template name="keys"/>
 			<template name="statusbarinfo"/>
 
@@ -498,7 +498,7 @@
 				<action function="page">decrypt_pattern</action>
 			</action>
 
-			<background color="%background%"/>
+			<background color="%background%" enable="%tw_bg_enable%" image="%tw_bg_image%" blur="%tw_bg_blur%" boost="%tw_bg_boost%" veil="%tw_bg_veil%"/>
 			<template name="keys"/>
 			<template name="statusbarinfo"/>
 
@@ -753,7 +753,7 @@
 		</page>
 
 		<page name="decrypt_pattern">
-			<background color="%background%"/>
+			<background color="%background%" enable="%tw_bg_enable%" image="%tw_bg_image%" blur="%tw_bg_blur%" boost="%tw_bg_boost%" veil="%tw_bg_veil%"/>
 			<template name="keys"/>
 			<template name="statusbarinfo"/>
 

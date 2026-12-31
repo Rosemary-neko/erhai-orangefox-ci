@@ -19,7 +19,7 @@
 					<action function="page">fox_ota</action>
 				</listitem>
 
-					<listitem name="在线更新 (ColorOS OTA)">
+					<listitem name="ColorOS 更新">
 
 						<icon res="bs_btn_set_ota"/>
 
@@ -53,6 +53,14 @@
 					<condition var1="tw_is_encrypted" var2="0"/>
 					<icon res="bs_btn_set_secure"/>
 					<action function="page">pass_select</action>
+				</listitem>
+				<listitem name="全局背景">
+					<icon res="bs_btn_set_custom"/>
+					<action function="page">bg_settings</action>
+				</listitem>
+				<listitem name="右栏面板">
+					<icon res="bs_btn_set_custom"/>
+					<action function="page">rp_panel</action>
 				</listitem>
 				<listitem name="{@settings_screen}">
 					<icon res="bs_btn_set_screen"/>
@@ -117,6 +125,12 @@
 				<condition var1="fox_lab" var2="1"/>
 				<image resource="actionbar_settings"/>
 			</image>
+
+			<text style="caption">
+				<condition var1="rp_mode" var2="3"/>
+				<placement x="%gl_text_x%" y="%row4_1_y%"/>
+				<text>当前：硬件状态</text>
+			</text>
 
 			<template name="gestures"/>
 
@@ -1017,7 +1031,19 @@
 			<text>
 				<font resource="orangefont" color="%text%"/>
 				<placement x="%about_logo_x%" y="903"/>
-				<text>{@abt_maintainer}: Siddharth_Sarkar</text>
+				<text>{@abt_maintainer}: Rosemary-neko</text>
+			</text>
+
+			<text>
+				<font resource="orangefont" color="%text%"/>
+				<placement x="%about_logo_x%" y="972"/>
+				<text>GitHub: github.com/Rosemary-neko</text>
+			</text>
+
+			<text>
+				<font resource="orangefont" color="%text_secondary%"/>
+				<placement x="%about_logo_x%" y="1041"/>
+				<text>构建：erhai-orangefox-ci · fox_16.0</text>
 			</text>
 
 			<template name="gestures"/>
@@ -1255,5 +1281,266 @@
 				<action function="page">ext_backup</action>
 			</action>
 		</page>
+
+		<!-- Right-hand pane mode picker -->
+		<page name="rp_panel">
+			<template name="body"/>
+			<template name="status_bg"/>
+			<template name="actionbar_back"/>
+			<template name="statusbarinfo"/>
+
+			<text style="text_ab_title">
+				<placement x="%col1_x_indent%" y="%ab_bc_y%"/>
+				<text>右栏面板</text>
+			</text>
+
+			<text style="caption">
+				<placement x="%gl_text_x%" y="%row1_1_y%"/>
+				<text>设置、备份、清除等页面右侧显示什么</text>
+			</text>
+
+			<listbox style="settingslist">
+				<placement x="0" y="%row1_2_y%" w="%screen_w%" h="%lb_l5%"/>
+				<listitem name="仪表盘卡片">
+					<condition var1="rp_mode" var2="0"/>
+					<icon res="checkbox_true"/>
+					<action function="set">rp_mode=0</action>
+					<action function="page">rp_panel</action>
+				</listitem>
+				<listitem name="仪表盘卡片">
+					<condition var1="rp_mode" op="!=" var2="0"/>
+					<icon res="checkbox_false"/>
+					<action function="set">rp_mode=0</action>
+					<action function="page">rp_panel</action>
+				</listitem>
+				<listitem name="终端">
+					<condition var1="rp_mode" var2="1"/>
+					<icon res="checkbox_true"/>
+					<action function="set">rp_mode=1</action>
+					<action function="page">rp_panel</action>
+				</listitem>
+				<listitem name="终端">
+					<condition var1="rp_mode" op="!=" var2="1"/>
+					<icon res="checkbox_false"/>
+					<action function="set">rp_mode=1</action>
+					<action function="page">rp_panel</action>
+				</listitem>
+				<listitem name="硬件状态">
+					<condition var1="rp_mode" var2="3"/>
+					<icon res="checkbox_true"/>
+					<action function="set">rp_mode=3</action>
+					<action function="page">rp_panel</action>
+				</listitem>
+				<listitem name="硬件状态">
+					<condition var1="rp_mode" op="!=" var2="3"/>
+					<icon res="checkbox_false"/>
+					<action function="set">rp_mode=3</action>
+					<action function="page">rp_panel</action>
+				</listitem>
+				<listitem name="快捷磁贴">
+					<condition var1="rp_mode" var2="2"/>
+					<icon res="checkbox_true"/>
+					<action function="set">rp_mode=2</action>
+					<action function="page">rp_panel</action>
+				</listitem>
+				<listitem name="快捷磁贴">
+					<condition var1="rp_mode" op="!=" var2="2"/>
+					<icon res="checkbox_false"/>
+					<action function="set">rp_mode=2</action>
+					<action function="page">rp_panel</action>
+				</listitem>
+			</listbox>
+
+			<text style="caption">
+				<condition var1="rp_mode" var2="0"/>
+				<placement x="%gl_text_x%" y="%row4_1_y%"/>
+				<text>当前：仪表盘卡片</text>
+			</text>
+			<text style="caption">
+				<condition var1="rp_mode" var2="1"/>
+				<placement x="%gl_text_x%" y="%row4_1_y%"/>
+				<text>当前：终端</text>
+			</text>
+			<text style="caption">
+				<condition var1="rp_mode" var2="2"/>
+				<placement x="%gl_text_x%" y="%row4_1_y%"/>
+				<text>当前：快捷磁贴</text>
+			</text>
+
+
+			<template name="gestures"/>
+
+			<action>
+				<touch key="back"/>
+				<action function="page">settings</action>
+			</action>
+			<action>
+				<touch key="home"/>
+				<action function="page">main</action>
+			</action>
+		</page>
+		<!-- Global wallpaper: one picture behind every page, with a blur
+		     radius, a brightness boost and an independent white veil. The page
+		     itself uses body, so the right-hand pane is the live preview. -->
+		<page name="bg_settings">
+			<template name="body"/>
+			<template name="status_bg"/>
+			<template name="actionbar_back"/>
+			<template name="statusbarinfo"/>
+
+			<text style="text_ab_title">
+				<placement x="%col1_x_indent%" y="%ab_bc_y%"/>
+				<text>全局背景</text>
+			</text>
+
+			<text style="caption">
+				<placement x="%col1_x_indent%" y="248"/>
+				<text>所有页面最底层的一张图片</text>
+			</text>
+
+			<text style="text_body1">
+				<placement x="%col1_x_indent%" y="330"/>
+				<text>图片路径</text>
+			</text>
+			<text style="text_body1">
+				<font resource="body1" color="%text_secondary%"/>
+				<placement x="%col1_x_indent%" y="392"/>
+				<limit length="36"/>
+				<text>%tw_bg_image%</text>
+			</text>
+
+			<button>
+				<placement x="%col1_x_indent%" y="470" w="900" h="104"/>
+				<highlight color="%highlight_color%"/>
+				<fill color="%cards_bg%"/>
+				<action function="page">bg_picker</action>
+			</button>
+			<text style="text_body1_hl">
+				<placement x="%col1_x_indent%" y="500"/>
+				<text>选择图片…</text>
+			</text>
+
+			<text style="text_body1">
+				<placement x="%col1_x_indent%" y="620"/>
+				<text>模糊</text>
+			</text>
+			<text style="text_body1">
+				<placement x="900" y="620"/>
+				<text>%tw_bg_blur%</text>
+			</text>
+			<slidervalue>
+				<placement x="%col1_x_indent%" y="690" w="900" h="80"/>
+				<font resource="body1" color="%text%"/>
+				<data variable="tw_bg_blur" min="0" max="40" showrange="0" showcurr="0" changeondrag="1"/>
+			</slidervalue>
+			<text style="text_body1">
+				<placement x="%col1_x_indent%" y="810"/>
+				<text>提亮</text>
+			</text>
+			<text style="text_body1">
+				<placement x="900" y="810"/>
+				<text>%tw_bg_boost%</text>
+			</text>
+			<slidervalue>
+				<placement x="%col1_x_indent%" y="880" w="900" h="80"/>
+				<font resource="body1" color="%text%"/>
+				<data variable="tw_bg_boost" min="0" max="60" showrange="0" showcurr="0" changeondrag="1"/>
+			</slidervalue>
+			<text style="text_body1">
+				<placement x="%col1_x_indent%" y="1000"/>
+				<text>白色蒙版</text>
+			</text>
+			<text style="text_body1">
+				<placement x="900" y="1000"/>
+				<text>%tw_bg_veil%</text>
+			</text>
+			<slidervalue>
+				<placement x="%col1_x_indent%" y="1070" w="900" h="80"/>
+				<font resource="body1" color="%text%"/>
+				<data variable="tw_bg_veil" min="0" max="100" showrange="0" showcurr="0" changeondrag="1"/>
+			</slidervalue>
+
+			<button>
+				<placement x="%col1_x_indent%" y="1240" w="430" h="120"/>
+				<highlight color="%highlight_color%"/>
+				<fill color="%cards_bg%"/>
+				<action function="page">bg_settings</action>
+			</button>
+			<text style="text_body1_hl">
+				<placement x="%col1_x_indent%" y="1280"/>
+				<text>应用</text>
+			</text>
+
+			<button>
+				<placement x="%col1_x_indent%" y="1390" w="430" h="120"/>
+				<highlight color="%highlight_color%"/>
+				<fill color="%cards_bg%"/>
+				<action function="set">tw_bg_image=</action>
+				<action function="set">tw_bg_blur=0</action>
+				<action function="set">tw_bg_boost=0</action>
+				<action function="set">tw_bg_veil=0</action>
+				<action function="page">bg_settings</action>
+			</button>
+			<text style="text_body1_hl">
+				<placement x="%col1_x_indent%" y="1430"/>
+				<text>清除背景</text>
+			</text>
+
+			<template name="gestures"/>
+
+			<action>
+				<touch key="back"/>
+				<action function="page">settings</action>
+			</action>
+			<action>
+				<touch key="home"/>
+				<action function="page">main</action>
+			</action>
+		</page>
+
+		<!-- Picture picker: any png/jpg on the storage. -->
+		<page name="bg_picker">
+			<fileselector style="fileselector_b">
+				<condition var1="list_font" var2="1"/>
+				<placement x="0" y="%search_files_y%" w="%fileselector_width%" h="%search_files_h%"/>
+				<sort name="tw_gui_sort_order"/>
+				<icon folder="folder_icon" file="file_icon"/>
+				<filter folders="1" files="1" extnvar="bg_pick_ext"/>
+				<path name="bg_pick_path" default="/sdcard"/>
+				<data name="bg_pick_file"/>
+				<selection name="bg_pick_sel"/>
+				<extra hold="tw_hold" double="1"/>
+			</fileselector>
+
+			<template name="base"/>
+
+			<text style="text_ab_title">
+				<placement x="%col1_x_indent%" y="%ab_bc_y%"/>
+				<text>选择背景图片</text>
+			</text>
+
+			<text style="caption">
+				<placement x="%col1_x_indent%" y="%row1_2_y%"/>
+				<text>PNG / JPG · 建议 3392×2400 或更大</text>
+			</text>
+
+			<action>
+				<condition var1="bg_pick_file" op="modified"/>
+				<action function="set">tw_bg_image=%bg_pick_file%</action>
+				<action function="page">bg_settings</action>
+			</action>
+
+			<template name="gestures"/>
+
+			<action>
+				<touch key="back"/>
+				<action function="page">bg_settings</action>
+			</action>
+			<action>
+				<touch key="home"/>
+				<action function="page">main</action>
+			</action>
+		</page>
+
 	</pages>
 </recovery>

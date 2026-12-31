@@ -3,6 +3,15 @@
 	<variables>
 		<!-- Cutout -->
 		<variable name="center_clock" value="2" persist="1"/> <!-- default clock placement (0 - right; 1 - center; 2 - left) -->
+		<!-- Right-hand pane mode: 0 = dashboard cards, 1 = live terminal, 2 = action tiles -->
+		<variable name="rp_mode" value="0" persist="1"/>
+		<!-- Global wallpaper: absolute path plus the three knobs that the
+		     "background" page in Settings writes. Empty path = plain colour. -->
+		<variable name="tw_bg_enable" value="1" persist="1"/>
+		<variable name="tw_bg_image" value="" persist="1"/>
+		<variable name="tw_bg_blur" value="0" persist="1"/>
+		<variable name="tw_bg_boost" value="0" persist="1"/>
+		<variable name="tw_bg_veil" value="0" persist="1"/>
 		
 		<!-- OrangeFox vars -->
 		<variable name="ota_back_file" value="0"/>

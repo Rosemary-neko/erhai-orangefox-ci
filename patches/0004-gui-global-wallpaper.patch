@@ -1,0 +1,234 @@
+--- a/gui/pages.hpp
++++ b/gui/pages.hpp
+@@ -136,6 +136,20 @@
+ 	ActionObject* mTouchStart;
+ 	COLOR mBackground;
+ 
++	// Optional global wallpaper, configured by
++	//   <background color="..." image="%tw_bg_image%" blur="%tw_bg_blur%"
++	//               boost="%tw_bg_boost%" veil="%tw_bg_veil%"/>
++	// The surface is built on first render (decode + optional box blur) and the
++	// cache in pages.cpp keeps it alive across page switches, so flipping pages
++	// never re-decodes the picture.
++	std::string mBgImage;
++	bool mBgEnabled;
++	int mBgBlur;
++	int mBgBoost;
++	int mBgVeil;
++	bool mBgTried;
++	void* mBgSurface;
++
+ protected:
+ 	bool ProcessNode(xml_node<>* page, std::vector<xml_node<>*> *templates, int depth);
+ 
+--- a/gui/pages.cpp
++++ b/gui/pages.cpp
+@@ -393,10 +393,153 @@
+ 	return 0;
+ }
+ 
++// ---------------------------------------------------------------------------
++// Global wallpaper support.
++//
++// A page may ask for a picture behind its content:
++//   <background color="%background%" image="%tw_bg_image%"
++//               blur="%tw_bg_blur%" boost="%tw_bg_boost%" veil="%tw_bg_veil%"/>
++//
++// * enable - 0 hides the picture (the path and the knobs are kept).
++// * image  - absolute path (typically /sdcard/Fox/background.png). An empty
++//            value (or "none") means "plain colour" and costs nothing.
++// * blur   - 0..40. The picture is blurred on a 1/4 copy and scaled back up,
++//            which is what makes it cheap enough to do on demand.
++// * boost  - 0..60. White wash for raising the brightness of dark pictures.
++// * veil   - 0..100. Independent white translucent layer.
++//
++// Decoded surfaces are cached by "<path>#<blur>" so page switches are free.
++// ---------------------------------------------------------------------------
++
++static std::map<std::string, void*> g_wallpaper_cache;
++static std::mutex g_wallpaper_mutex;
++
++// Box blur, channel-agnostic: it averages the four bytes of every pixel
++// separately, so it does not care whether the surface is RGBA/BGRA/ABGR.
++static void BlurWallpaperSurface(gr_surface surface, int radius)
++{
++	GGLSurface* s = (GGLSurface*)surface;
++	if (!s || !s->data || radius <= 0)
++		return;
++
++	int w = s->width, h = s->height;
++	if (w < 8 || h < 8)
++		return;
++
++	int r = radius > 40 ? 40 : radius;
++	int stride = s->row_bytes;
++	uint8_t* src = (uint8_t*)s->data;
++	uint8_t* tmp = (uint8_t*)malloc((size_t)stride * h);
++	if (!tmp)
++		return;
++
++	const int win = 2 * r + 1;
++
++	// horizontal pass: src -> tmp
++	for (int y = 0; y < h; y++) {
++		uint8_t* line = src + (size_t)y * stride;
++		uint8_t* out = tmp + (size_t)y * stride;
++		for (int c = 0; c < 4; c++) {
++			int sum = 0;
++			for (int k = -r; k <= r; k++) {
++				int xx = k < 0 ? 0 : (k >= w ? w - 1 : k);
++				sum += line[xx * 4 + c];
++			}
++			for (int x = 0; x < w; x++) {
++				out[x * 4 + c] = (uint8_t)(sum / win);
++				int add = x + r + 1; if (add >= w) add = w - 1;
++				int rem = x - r;     if (rem < 0) rem = 0;
++				sum += line[add * 4 + c] - line[rem * 4 + c];
++			}
++		}
++	}
++
++	// vertical pass: tmp -> src
++	for (int x = 0; x < w; x++) {
++		for (int c = 0; c < 4; c++) {
++			int sum = 0;
++			for (int k = -r; k <= r; k++) {
++				int yy = k < 0 ? 0 : (k >= h ? h - 1 : k);
++				sum += tmp[(size_t)yy * stride + x * 4 + c];
++			}
++			for (int y = 0; y < h; y++) {
++				src[(size_t)y * stride + x * 4 + c] = (uint8_t)(sum / win);
++				int add = y + r + 1; if (add >= h) add = h - 1;
++				int rem = y - r;     if (rem < 0) rem = 0;
++				sum += tmp[(size_t)add * stride + x * 4 + c] - tmp[(size_t)rem * stride + x * 4 + c];
++			}
++		}
++	}
++
++	free(tmp);
++}
++
++// Returns a surface at least as large as the screen, or NULL. Cached.
++static gr_surface GetWallpaperSurface(const std::string& path, int blur)
++{
++	if (path.empty() || path == "none")
++		return NULL;
++
++	char keybuf[64];
++	snprintf(keybuf, sizeof(keybuf), "#%d", blur);
++	std::string key = path + keybuf;
++
++	std::lock_guard<std::mutex> lock(g_wallpaper_mutex);
++	std::map<std::string, void*>::iterator it = g_wallpaper_cache.find(key);
++	if (it != g_wallpaper_cache.end())
++		return (gr_surface)it->second;
++
++	gr_surface src = NULL;
++	if (res_create_surface(path.c_str(), &src) != 0 || !src) {
++		LOGINFO("wallpaper: cannot load %s\n", path.c_str());
++		return NULL;
++	}
++
++	int sw = gr_get_width(src), sh = gr_get_height(src);
++	if (sw <= 0 || sh <= 0) {
++		res_free_surface(src);
++		return NULL;
++	}
++
++	const int fbw = gr_fb_width(), fbh = gr_fb_height();
++	float cover = (float)fbw / (float)sw;
++	float cover_h = (float)fbh / (float)sh;
++	if (cover_h > cover)
++		cover = cover_h;
++
++	gr_surface big = NULL;
++	if (res_scale_surface(src, &big, cover, cover) != 0 || !big) {
++		LOGERR("wallpaper: scale failed for %s\n", path.c_str());
++		return NULL;
++	}
++
++	if (blur > 0) {
++		gr_surface small = NULL;
++		if (res_scale_surface(big, &small, 0.25f, 0.25f) != 0 || !small)
++			return NULL;
++		BlurWallpaperSurface(small, blur);
++		gr_surface up = NULL;
++		if (res_scale_surface(small, &up, 4.0f, 4.0f) != 0 || !up)
++			return NULL;
++		big = up;
++	}
++
++	g_wallpaper_cache[key] = (void*)big;
++	LOGINFO("wallpaper: cached %s (blur %d)\n", path.c_str(), blur);
++	return big;
++}
++
+ Page::Page(xml_node<>* page, std::vector<xml_node<>*> *templates) : mFocusedObjectIndex(-1)
+ {
+ 	mTouchStart = NULL;
+ 
++	mBgEnabled = true;
++	mBgBlur = 0;
++	mBgBoost = 0;
++	mBgVeil = 0;
++	mBgTried = false;
++	mBgSurface = NULL;
++
+ 	// We can memset the whole structure, because the alpha channel is ignored
+ 	memset(&mBackground, 0, sizeof(COLOR));
+ 
+@@ -454,6 +597,18 @@
+ 
+ 		if (type == "background") {
+ 			mBackground = LoadAttrColor(child, "color", COLOR(0,0,0,0));
++
++			// Optional global wallpaper (variables are resolved by LoadAttrInt,
++			// the path is resolved here).
++			std::string img = LoadAttrString(child, "image", "");
++			if (!img.empty())
++				DataManager::GetValue(img, img);
++			if (img != "none")
++				mBgImage = img;
++			mBgEnabled = LoadAttrInt(child, "enable", 1) != 0;
++			mBgBlur = LoadAttrInt(child, "blur", 0);
++			mBgBoost = LoadAttrInt(child, "boost", 0);
++			mBgVeil = LoadAttrInt(child, "veil", 0);
+ 			continue;
+ 		}
+ 
+@@ -1003,6 +1158,35 @@
+ 		gr_fill(0, 0, gr_fb_width(), gr_fb_height());
+ 	}
+ 
++	// Optional wallpaper behind everything else.
++	if (!mBgTried) {
++		mBgTried = true;
++		if (!mBgImage.empty())
++			mBgSurface = GetWallpaperSurface(mBgImage, mBgBlur);
++	}
++
++	if (mBgEnabled && mBgSurface) {
++		const int fbw = gr_fb_width(), fbh = gr_fb_height();
++		int iw = gr_get_width(mBgSurface), ih = gr_get_height(mBgSurface);
++		int sx = iw > fbw ? (iw - fbw) / 2 : 0;
++		int sy = ih > fbh ? (ih - fbh) / 2 : 0;
++		gr_blit(mBgSurface, sx, sy, fbw, fbh, 0, 0);
++
++		// Brightness boost / white translucent veil, both over the picture and
++		// under the page content.
++		int alpha = 0;
++		if (mBgBoost > 0)
++			alpha += mBgBoost > 60 ? 60 : mBgBoost;
++		if (mBgVeil > 0)
++			alpha += mBgVeil > 100 ? 100 : mBgVeil;
++		if (alpha > 100)
++			alpha = 100;
++		if (alpha > 0) {
++			gr_color(255, 255, 255, (unsigned char)(alpha * 255 / 100));
++			gr_fill(0, 0, fbw, fbh);
++		}
++	}
++
+ 	// Render remaining objects
+ 	std::vector<RenderObject*>::iterator iter;
+ 	for (iter = mRenders.begin(); iter != mRenders.end(); iter++)
