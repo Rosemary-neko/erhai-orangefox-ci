@@ -2131,7 +2131,7 @@
 
 			<action>
 				<condition var1="tile_pick_file" op="modified"/>
-				<action function="cmd">/system/bin/erhai-tile -src %tile_pick_file% -tile %tile_target% -skin %tile_skin% >/tmp/erhai-tile.log 2>&amp;1</action>
+				<action function="cmd">/system/bin/erhai-tile -src &quot;%tile_pick_file%&quot; -tile %tile_target% -skin %tile_skin% >/tmp/erhai-tile.log 2>&amp;1</action>
 				<action function="set">of_reload_back=tile_settings</action>
 				<action function="reload"/>
 			</action>
