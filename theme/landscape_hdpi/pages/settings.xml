@@ -1479,7 +1479,8 @@
 				<placement x="%col1_x_indent%" y="1240" w="430" h="120"/>
 				<highlight color="%highlight_color%"/>
 				<fill color="%cards_bg%"/>
-				<action function="page">bg_settings</action>
+				<action function="set">of_reload_back=bg_settings</action>
+				<action function="reload"/>
 			</button>
 			<text style="text_body1_hl">
 				<placement x="%col1_x_indent%" y="1280"/>
@@ -1494,7 +1495,8 @@
 				<action function="set">tw_bg_blur=0</action>
 				<action function="set">tw_bg_boost=0</action>
 				<action function="set">tw_bg_veil=0</action>
-				<action function="page">bg_settings</action>
+				<action function="set">of_reload_back=bg_settings</action>
+				<action function="reload"/>
 			</button>
 			<text style="text_body1_hl">
 				<placement x="%col1_x_indent%" y="1430"/>
@@ -1542,7 +1544,8 @@
 			<action>
 				<condition var1="bg_pick_file" op="modified"/>
 				<action function="set">tw_bg_image=%bg_pick_file%</action>
-				<action function="page">bg_settings</action>
+				<action function="set">of_reload_back=bg_settings</action>
+				<action function="reload"/>
 			</action>
 
 			<template name="gestures"/>

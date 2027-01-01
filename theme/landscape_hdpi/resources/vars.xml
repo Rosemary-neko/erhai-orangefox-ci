@@ -15,6 +15,9 @@
 		<!-- Tile pictures: picked from /sdcard, cropped to the tile size by
 		     erhai-tile and always stored as /sdcard/Fox/tiles/tileN.png. -->
 		<variable name="bg_pick_ext" value=".png;.jpg;.jpeg" persist="1"/>
+		<variable name="bg_pick_path" value="/sdcard" persist="1"/>
+		<variable name="bg_pick_file" value="" persist="1"/>
+		<variable name="bg_pick_sel" value="" persist="1"/>
 		<variable name="tile_pick_ext" value=".png;.jpg;.jpeg" persist="1"/>
 		<variable name="tile_pick_path" value="/sdcard" persist="1"/>
 		<variable name="tile_pick_file" value="" persist="1"/>
