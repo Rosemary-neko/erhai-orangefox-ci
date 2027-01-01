@@ -143,6 +143,7 @@ func main() {
 	acc = strings.ReplaceAll(acc, "#COLOR#", dark.hex())
 
 	extra := fmt.Sprintf(`		<variable name="accent" value="%s"/>
+		<variable name="theme_accent" value="Custom"/>
 		<variable name="theme_accent_light" value="%s"/>
 		<variable name="theme_accent_dark" value="%s"/>
 		<variable name="background" value="%s"/>
