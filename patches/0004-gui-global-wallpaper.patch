@@ -61,9 +61,9 @@
 +		return;
 +
 +	int r = radius > 40 ? 40 : radius;
-+	int stride = s->row_bytes;
-+	uint8_t* src = (uint8_t*)s->data;
-+	uint8_t* tmp = (uint8_t*)malloc((size_t)stride * h);
++	int stride = s->stride * 4;   // GGLSurface::stride counts pixels
++	unsigned char* src = (unsigned char*)s->data;
++	unsigned char* tmp = (unsigned char*)malloc((size_t)stride * h);
 +	if (!tmp)
 +		return;
 +
@@ -71,8 +71,8 @@
 +
 +	// horizontal pass: src -> tmp
 +	for (int y = 0; y < h; y++) {
-+		uint8_t* line = src + (size_t)y * stride;
-+		uint8_t* out = tmp + (size_t)y * stride;
++		unsigned char* line = src + (size_t)y * stride;
++		unsigned char* out = tmp + (size_t)y * stride;
 +		for (int c = 0; c < 4; c++) {
 +			int sum = 0;
 +			for (int k = -r; k <= r; k++) {
@@ -80,7 +80,7 @@
 +				sum += line[xx * 4 + c];
 +			}
 +			for (int x = 0; x < w; x++) {
-+				out[x * 4 + c] = (uint8_t)(sum / win);
++				out[x * 4 + c] = (unsigned char)(sum / win);
 +				int add = x + r + 1; if (add >= w) add = w - 1;
 +				int rem = x - r;     if (rem < 0) rem = 0;
 +				sum += line[add * 4 + c] - line[rem * 4 + c];
@@ -97,7 +97,7 @@
 +				sum += tmp[(size_t)yy * stride + x * 4 + c];
 +			}
 +			for (int y = 0; y < h; y++) {
-+				src[(size_t)y * stride + x * 4 + c] = (uint8_t)(sum / win);
++				src[(size_t)y * stride + x * 4 + c] = (unsigned char)(sum / win);
 +				int add = y + r + 1; if (add >= h) add = h - 1;
 +				int rem = y - r;     if (rem < 0) rem = 0;
 +				sum += tmp[(size_t)add * stride + x * 4 + c] - tmp[(size_t)rem * stride + x * 4 + c];
