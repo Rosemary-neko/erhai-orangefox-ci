@@ -12,12 +12,24 @@
 
 		<template name="gestures_basic">
 			<template name="gestures_line"/>
+			<!-- Status bar split: swipe down on the LEFT half opens the
+			     OrangeFox terminal overlay, on the RIGHT half opens the
+			     Quick Settings panel. Order matters: Page::NotifyTouch walks
+			     the action list in reverse, so the last entry wins a touch;
+			     the left zone is listed last because both share the bar. -->
+			<gesture>
+				<condition var1="tw_busy" var2="0"/>
+				<placement x="1696" y="0" w="1696" h="96"/>
+				<fill color="#00000000"/>
+				<settings side="3" sense="150" />
+				<action function="overlay">quick_settings</action>
+			</gesture>
 			<gesture>
 				<condition var1="tw_busy" var2="0"/>
 				<condition var1="gst_console" var2="1"/>
-				<placement x="0" y="0" w="%screen_w%" h="%status_h%"/>
+				<placement x="0" y="0" w="1696" h="96"/>
 				<fill color="#00000000"/>
-				<settings side="3" sense="300" />
+				<settings side="3" sense="150" />
 				<action function="overlay">console</action>
 			</gesture>
 		</template>

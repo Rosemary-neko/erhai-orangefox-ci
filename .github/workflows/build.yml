@@ -83,6 +83,16 @@ jobs:
           chmod 755 "$GITHUB_WORKSPACE/fox/device/oneplus/erhai/recovery/root/system/bin/erhai-tile"
           file erhai-tile
 
+      - name: Cross-compile erhai-accent helper (arm64 static)
+        run: |
+          cd tools/erhai-accent
+          CGO_ENABLED=0 GOOS=android GOARCH=arm64 \
+            go build -trimpath -ldflags="-s -w" -o erhai-accent .
+          mkdir -p "$GITHUB_WORKSPACE/fox/device/oneplus/erhai/recovery/root/system/bin"
+          cp erhai-accent "$GITHUB_WORKSPACE/fox/device/oneplus/erhai/recovery/root/system/bin/erhai-accent"
+          chmod 755 "$GITHUB_WORKSPACE/fox/device/oneplus/erhai/recovery/root/system/bin/erhai-accent"
+          file erhai-accent
+
       # .repo holds ~25-35 GB of git metadata for fox_16.0; the build does not
       # need it once the device tree and patches are in place.
       - name: Prune .repo and sync metadata
@@ -160,6 +170,7 @@ jobs:
           chk twres/pages/templates/templates.xml
           chk system/bin/erhai-ota
           chk system/bin/erhai-tile
+          chk system/bin/erhai-accent
           exit $fail
 
       - name: Collect artifacts
@@ -172,6 +183,7 @@ jobs:
           cp -v "$OUT"/OrangeFox-*.zip "$GITHUB_WORKSPACE/artifacts/" 2>/dev/null || true
           cp -v "$OUT/recovery/root/system/bin/erhai-ota" "$GITHUB_WORKSPACE/artifacts/" 2>/dev/null || true
           cp -v "$OUT/recovery/root/system/bin/erhai-tile" "$GITHUB_WORKSPACE/artifacts/" 2>/dev/null || true
+          cp -v "$OUT/recovery/root/system/bin/erhai-accent" "$GITHUB_WORKSPACE/artifacts/" 2>/dev/null || true
 
       - name: Upload artifacts
         if: always()

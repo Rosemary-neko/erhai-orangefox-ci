@@ -1414,81 +1414,81 @@
 			</toggle>
 
 			<text style="text_body1">
-				<placement x="%col1_x_indent%" y="330"/>
+				<placement x="%col1_x_indent%" y="450"/>
 				<text>图片路径</text>
 			</text>
 			<text style="text_body1">
 				<font resource="body1" color="%text_secondary%"/>
-				<placement x="%col1_x_indent%" y="392"/>
+				<placement x="%col1_x_indent%" y="512"/>
 				<limit length="36"/>
 				<text>%tw_bg_image%</text>
 			</text>
 
 			<button>
-				<placement x="%col1_x_indent%" y="470" w="900" h="104"/>
+				<placement x="%col1_x_indent%" y="590" w="900" h="104"/>
 				<highlight color="%highlight_color%"/>
 				<fill color="%cards_bg%"/>
 				<action function="page">bg_picker</action>
 			</button>
 			<text style="text_body1_hl">
-				<placement x="%col1_x_indent%" y="500"/>
+				<placement x="%col1_x_indent%" y="620"/>
 				<text>选择图片…</text>
 			</text>
 
 			<text style="text_body1">
-				<placement x="%col1_x_indent%" y="620"/>
+				<placement x="%col1_x_indent%" y="740"/>
 				<text>模糊</text>
 			</text>
 			<text style="text_body1">
-				<placement x="900" y="620"/>
+				<placement x="900" y="740"/>
 				<text>%tw_bg_blur%</text>
 			</text>
 			<slidervalue>
-				<placement x="%col1_x_indent%" y="690" w="900" h="80"/>
+				<placement x="%col1_x_indent%" y="810" w="900" h="80"/>
 				<font resource="body1" color="%text%"/>
 				<data variable="tw_bg_blur" min="0" max="40" showrange="0" showcurr="0" changeondrag="1"/>
 			</slidervalue>
 			<text style="text_body1">
-				<placement x="%col1_x_indent%" y="810"/>
+				<placement x="%col1_x_indent%" y="930"/>
 				<text>提亮</text>
 			</text>
 			<text style="text_body1">
-				<placement x="900" y="810"/>
+				<placement x="900" y="930"/>
 				<text>%tw_bg_boost%</text>
 			</text>
 			<slidervalue>
-				<placement x="%col1_x_indent%" y="880" w="900" h="80"/>
+				<placement x="%col1_x_indent%" y="1000" w="900" h="80"/>
 				<font resource="body1" color="%text%"/>
 				<data variable="tw_bg_boost" min="0" max="60" showrange="0" showcurr="0" changeondrag="1"/>
 			</slidervalue>
 			<text style="text_body1">
-				<placement x="%col1_x_indent%" y="1000"/>
+				<placement x="%col1_x_indent%" y="1120"/>
 				<text>白色蒙版</text>
 			</text>
 			<text style="text_body1">
-				<placement x="900" y="1000"/>
+				<placement x="900" y="1120"/>
 				<text>%tw_bg_veil%</text>
 			</text>
 			<slidervalue>
-				<placement x="%col1_x_indent%" y="1070" w="900" h="80"/>
+				<placement x="%col1_x_indent%" y="1190" w="900" h="80"/>
 				<font resource="body1" color="%text%"/>
 				<data variable="tw_bg_veil" min="0" max="100" showrange="0" showcurr="0" changeondrag="1"/>
 			</slidervalue>
 
 			<button>
-				<placement x="%col1_x_indent%" y="1240" w="430" h="120"/>
+				<placement x="%col1_x_indent%" y="1360" w="430" h="120"/>
 				<highlight color="%highlight_color%"/>
 				<fill color="%cards_bg%"/>
 				<action function="set">of_reload_back=bg_settings</action>
 				<action function="reload"/>
 			</button>
 			<text style="text_body1_hl">
-				<placement x="%col1_x_indent%" y="1280"/>
+				<placement x="%col1_x_indent%" y="1400"/>
 				<text>应用</text>
 			</text>
 
 			<button>
-				<placement x="%col1_x_indent%" y="1390" w="430" h="120"/>
+				<placement x="%col1_x_indent%" y="1510" w="430" h="120"/>
 				<highlight color="%highlight_color%"/>
 				<fill color="%cards_bg%"/>
 				<action function="set">tw_bg_image=</action>
@@ -1499,7 +1499,7 @@
 				<action function="reload"/>
 			</button>
 			<text style="text_body1_hl">
-				<placement x="%col1_x_indent%" y="1430"/>
+				<placement x="%col1_x_indent%" y="1550"/>
 				<text>清除背景</text>
 			</text>
 
@@ -1585,29 +1585,41 @@
 				<placement x="%col1_x_indent%" y="348"/>
 				<text>X %tile_x1% · Y %tile_y1%</text>
 			</text>
-			<button style="btn_raised">
+			<button>
 				<placement x="48" y="400" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>X−</text>
 				<action function="compute">tile_x1-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="216" y="400" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>X+</text>
 				<action function="compute">tile_x1+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="420" y="400" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>Y−</text>
 				<action function="compute">tile_y1-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="588" y="400" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>Y+</text>
 				<action function="compute">tile_y1+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
@@ -1622,29 +1634,41 @@
 				<placement x="%col1_x_indent%" y="548"/>
 				<text>X %tile_x2% · Y %tile_y2%</text>
 			</text>
-			<button style="btn_raised">
+			<button>
 				<placement x="48" y="600" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>X−</text>
 				<action function="compute">tile_x2-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="216" y="600" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>X+</text>
 				<action function="compute">tile_x2+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="420" y="600" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>Y−</text>
 				<action function="compute">tile_y2-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="588" y="600" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>Y+</text>
 				<action function="compute">tile_y2+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
@@ -1659,29 +1683,41 @@
 				<placement x="%col1_x_indent%" y="748"/>
 				<text>X %tile_x3% · Y %tile_y3%</text>
 			</text>
-			<button style="btn_raised">
+			<button>
 				<placement x="48" y="800" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>X−</text>
 				<action function="compute">tile_x3-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="216" y="800" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>X+</text>
 				<action function="compute">tile_x3+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="420" y="800" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>Y−</text>
 				<action function="compute">tile_y3-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="588" y="800" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>Y+</text>
 				<action function="compute">tile_y3+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
@@ -1696,29 +1732,41 @@
 				<placement x="%col1_x_indent%" y="948"/>
 				<text>X %tile_x4% · Y %tile_y4%</text>
 			</text>
-			<button style="btn_raised">
+			<button>
 				<placement x="48" y="1000" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>X−</text>
 				<action function="compute">tile_x4-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="216" y="1000" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>X+</text>
 				<action function="compute">tile_x4+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="420" y="1000" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>Y−</text>
 				<action function="compute">tile_y4-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="588" y="1000" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>Y+</text>
 				<action function="compute">tile_y4+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
@@ -1733,29 +1781,41 @@
 				<placement x="%col1_x_indent%" y="1148"/>
 				<text>X %tile_x5% · Y %tile_y5%</text>
 			</text>
-			<button style="btn_raised">
+			<button>
 				<placement x="48" y="1200" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>X−</text>
 				<action function="compute">tile_x5-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="216" y="1200" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>X+</text>
 				<action function="compute">tile_x5+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="420" y="1200" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>Y−</text>
 				<action function="compute">tile_y5-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="588" y="1200" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>Y+</text>
 				<action function="compute">tile_y5+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
@@ -1770,29 +1830,41 @@
 				<placement x="%col1_x_indent%" y="1348"/>
 				<text>X %tile_x6% · Y %tile_y6%</text>
 			</text>
-			<button style="btn_raised">
+			<button>
 				<placement x="48" y="1400" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>X−</text>
 				<action function="compute">tile_x6-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="216" y="1400" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>X+</text>
 				<action function="compute">tile_x6+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="420" y="1400" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>Y−</text>
 				<action function="compute">tile_y6-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="588" y="1400" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>Y+</text>
 				<action function="compute">tile_y6+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
@@ -1807,29 +1879,41 @@
 				<placement x="%col1_x_indent%" y="1548"/>
 				<text>X %tile_x7% · Y %tile_y7%</text>
 			</text>
-			<button style="btn_raised">
+			<button>
 				<placement x="48" y="1600" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>X−</text>
 				<action function="compute">tile_x7-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="216" y="1600" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>X+</text>
 				<action function="compute">tile_x7+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="420" y="1600" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>Y−</text>
 				<action function="compute">tile_y7-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="588" y="1600" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>Y+</text>
 				<action function="compute">tile_y7+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
@@ -1844,29 +1928,41 @@
 				<placement x="%col1_x_indent%" y="1748"/>
 				<text>X %tile_x8% · Y %tile_y8%</text>
 			</text>
-			<button style="btn_raised">
+			<button>
 				<placement x="48" y="1800" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>X−</text>
 				<action function="compute">tile_x8-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="216" y="1800" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>X+</text>
 				<action function="compute">tile_x8+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="420" y="1800" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>Y−</text>
 				<action function="compute">tile_y8-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="588" y="1800" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>Y+</text>
 				<action function="compute">tile_y8+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
@@ -1881,37 +1977,52 @@
 				<placement x="%col1_x_indent%" y="1948"/>
 				<text>X %tile_x9% · Y %tile_y9%</text>
 			</text>
-			<button style="btn_raised">
+			<button>
 				<placement x="48" y="2000" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>X−</text>
 				<action function="compute">tile_x9-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="216" y="2000" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>X+</text>
 				<action function="compute">tile_x9+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="420" y="2000" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>Y−</text>
 				<action function="compute">tile_y9-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="588" y="2000" w="150" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>Y+</text>
 				<action function="compute">tile_y9+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 
-			<button style="btn_raised">
+			<button>
 				<placement x="%col1_x_indent%" y="2140" w="430" h="96"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>返回设置</text>
 				<action function="page">settings</action>
 			</button>
@@ -1934,6 +2045,14 @@
 			<template name="actionbar_back"/>
 			<template name="statusbarinfo"/>
 
+
+			<action>
+				<condition var1="tile_need_build" var2="1"/>
+				<condition var1="tw_action_thread_running" op="!=" var2="1"/>
+				<action function="set">tile_need_build=0</action>
+				<action function="cmd">/system/bin/erhai-tile -src &quot;%tile_pick_file%&quot; -tile %tile_target% -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+			</action>
+
 			<text style="text_ab_title">
 				<placement x="%col1_x_indent%" y="%ab_bc_y%"/>
 				<text>磁贴图片</text>
@@ -1953,27 +2072,33 @@
 				<text>当前：%tile_skin%</text>
 			</text>
 
-			<button style="btn_raised_hl">
+			<button>
 				<placement x="%col1_x_indent%" y="440" w="300" h="96"/>
+				<fill color="%accent%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<highlight color="%highlight_color%"/>
 				<text>纯色</text>
 				<action function="set">tile_skin=0</action>
-				<action function="cmd">/system/bin/erhai-tile -rebuild -skin 0 >/tmp/erhai-tile.log 2>&amp;1</action>
 				<action function="set">of_reload_back=tile_settings</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="546" y="440" w="300" h="96"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>上图下文</text>
 				<action function="set">tile_skin=1</action>
-				<action function="cmd">/system/bin/erhai-tile -rebuild -skin 1 >/tmp/erhai-tile.log 2>&amp;1</action>
 				<action function="set">of_reload_back=tile_settings</action>
 				<action function="reload"/>
 			</button>
-			<button style="btn_raised">
+			<button>
 				<placement x="876" y="440" w="300" h="96"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>整张图片</text>
 				<action function="set">tile_skin=2</action>
-				<action function="cmd">/system/bin/erhai-tile -rebuild -skin 2 >/tmp/erhai-tile.log 2>&amp;1</action>
 				<action function="set">of_reload_back=tile_settings</action>
 				<action function="reload"/>
 			</button>
@@ -1982,8 +2107,11 @@
 				<placement x="%col1_x_indent%" y="590"/>
 				<text>磁贴 1 · 重启系统（宽）</text>
 			</text>
-			<button style="btn_raised">
+			<button>
 				<placement x="720" y="570" w="300" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>选择图片</text>
 				<action function="set">tile_target=1</action>
 				<action function="set">tile_pick_file=</action>
@@ -1994,8 +2122,11 @@
 				<placement x="%col1_x_indent%" y="690"/>
 				<text>磁贴 2 · 重启 Recovery（方）</text>
 			</text>
-			<button style="btn_raised">
+			<button>
 				<placement x="720" y="670" w="300" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>选择图片</text>
 				<action function="set">tile_target=2</action>
 				<action function="set">tile_pick_file=</action>
@@ -2006,8 +2137,11 @@
 				<placement x="%col1_x_indent%" y="790"/>
 				<text>磁贴 3 · 重启 Bootloader（方）</text>
 			</text>
-			<button style="btn_raised">
+			<button>
 				<placement x="720" y="770" w="300" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>选择图片</text>
 				<action function="set">tile_target=3</action>
 				<action function="set">tile_pick_file=</action>
@@ -2018,8 +2152,11 @@
 				<placement x="%col1_x_indent%" y="890"/>
 				<text>磁贴 4 · 截屏（方）</text>
 			</text>
-			<button style="btn_raised">
+			<button>
 				<placement x="720" y="870" w="300" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>选择图片</text>
 				<action function="set">tile_target=4</action>
 				<action function="set">tile_pick_file=</action>
@@ -2030,8 +2167,11 @@
 				<placement x="%col1_x_indent%" y="990"/>
 				<text>磁贴 5 · 重载主题（方）</text>
 			</text>
-			<button style="btn_raised">
+			<button>
 				<placement x="720" y="970" w="300" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>选择图片</text>
 				<action function="set">tile_target=5</action>
 				<action function="set">tile_pick_file=</action>
@@ -2042,8 +2182,11 @@
 				<placement x="%col1_x_indent%" y="1090"/>
 				<text>磁贴 6 · 控制台（宽）</text>
 			</text>
-			<button style="btn_raised">
+			<button>
 				<placement x="720" y="1070" w="300" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>选择图片</text>
 				<action function="set">tile_target=6</action>
 				<action function="set">tile_pick_file=</action>
@@ -2054,8 +2197,11 @@
 				<placement x="%col1_x_indent%" y="1190"/>
 				<text>磁贴 7 · 挂载管理（宽）</text>
 			</text>
-			<button style="btn_raised">
+			<button>
 				<placement x="720" y="1170" w="300" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>选择图片</text>
 				<action function="set">tile_target=7</action>
 				<action function="set">tile_pick_file=</action>
@@ -2066,8 +2212,11 @@
 				<placement x="%col1_x_indent%" y="1290"/>
 				<text>磁贴 8 · 清除分区（方）</text>
 			</text>
-			<button style="btn_raised">
+			<button>
 				<placement x="720" y="1270" w="300" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>选择图片</text>
 				<action function="set">tile_target=8</action>
 				<action function="set">tile_pick_file=</action>
@@ -2078,16 +2227,22 @@
 				<placement x="%col1_x_indent%" y="1390"/>
 				<text>磁贴 9 · 高级工具（方）</text>
 			</text>
-			<button style="btn_raised">
+			<button>
 				<placement x="720" y="1370" w="300" h="80"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>选择图片</text>
 				<action function="set">tile_target=9</action>
 				<action function="set">tile_pick_file=</action>
 				<action function="page">tile_picker</action>
 			</button>
 
-			<button style="btn_raised">
+			<button>
 				<placement x="%col1_x_indent%" y="1500" w="430" h="100"/>
+				<fill color="%cards_bg%"/>
+				<font resource="Secondary" color="%text%"/>
+				<highlight color="%highlight_color%"/>
 				<text>返回设置</text>
 				<action function="page">settings</action>
 			</button>
@@ -2131,9 +2286,8 @@
 
 			<action>
 				<condition var1="tile_pick_file" op="modified"/>
-				<action function="cmd">/system/bin/erhai-tile -src &quot;%tile_pick_file%&quot; -tile %tile_target% -skin %tile_skin% >/tmp/erhai-tile.log 2>&amp;1</action>
-				<action function="set">of_reload_back=tile_settings</action>
-				<action function="reload"/>
+				<action function="set">tile_need_build=1</action>
+				<action function="page">tile_settings</action>
 			</action>
 
 			<template name="gestures"/>

@@ -242,12 +242,12 @@
 			<template name="keys"/>
 			<template name="statusbarinfo"/>
 
-			<image>
+						<image>
 				<image resource="actionbar_encr_ena"/>
 				<placement x="1696" y="343" placement="4"/>
 			</image>
 
-			<text style="text_ab_subtitle">
+<text style="text_ab_subtitle">
 				<placement x="1696" y="469" placement="4"/>
 				<text>{@decrypt}</text>
 			</text>
@@ -502,12 +502,12 @@
 			<template name="keys"/>
 			<template name="statusbarinfo"/>
 
-			<image>
+						<image>
 				<image resource="actionbar_encr_ena"/>
 				<placement x="1696" y="343" placement="4"/>
 			</image>
 
-			<text style="text_ab_subtitle">
+<text style="text_ab_subtitle">
 				<placement x="1696" y="469" placement="4"/>
 				<text>{@decrypt}</text>
 			</text>
@@ -757,12 +757,12 @@
 			<template name="keys"/>
 			<template name="statusbarinfo"/>
 
-			<image>
+						<image>
 				<image resource="actionbar_encr_ena"/>
 				<placement x="1696" y="343" placement="4"/>
 			</image>
 
-			<text style="text_ab_subtitle">
+<text style="text_ab_subtitle">
 				<placement x="1696" y="469" placement="4"/>
 				<text>{@decrypt}</text>
 			</text>
@@ -1018,11 +1018,6 @@
 			<template name="body_ct"/>
 			<template name="progress_bar"/>
 
-			<image>
-				<image resource="actionbar_encr_ena"/>
-				<placement x="%center_x%" y="%centered_title_1%" placement="4"/>
-			</image>
-
 			<text style="text_ab_subtitle">
 				<placement x="%center_x%" y="%centered_title_2%" placement="4"/>
 				<text>{@decrypt_data_trying}</text>
@@ -1077,11 +1072,6 @@
 
 		<page name="reapply_settings">
 			<template name="body_ct"/>
-
-			<image>
-				<image resource="actionbar_encr_dis"/>
-				<placement x="%center_x%" y="%centered_title_1%" placement="4"/>
-			</image>
 
 			<text style="text_ab_subtitle">
 				<placement x="%center_x%" y="%centered_title_2%" placement="4"/>

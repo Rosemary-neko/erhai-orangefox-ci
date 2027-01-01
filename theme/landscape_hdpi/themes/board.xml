@@ -1,52 +1,52 @@
 <?xml version="1.0"?>
 <recovery>
-	<!-- Right-pane / tile resources. Kept out of themes/style.xml so that
-	     switching the UI style (Dark / Light / Cream ...) never drops them.
-	     Every colour here is a style variable, so the shapes follow the
-	     active style and accent automatically. -->
+	<!-- Right-pane / tile resources. Every colour is a style/accent variable so
+	     the cards and icons follow the active theme and custom accent. -->
 	<resources>
-		<shape name="rp_card_a" color="#171A20E0" radius="36" w="2176" h="300"/>
-		<shape name="rp_card_b" color="#171A20E0" radius="36" w="2176" h="492"/>
-		<shape name="rp_card_c" color="#171A20E0" radius="36" w="2176" h="282"/>
-		<shape name="rp_card_d" color="#171A20E0" radius="36" w="2176" h="846"/>
-		<shape name="rp_mark" color="#72A1BF" radius="-1" w="8" h="56"/>
+		<shape name="rp_card_a" color="%cards_bg%" radius="36" w="2176" h="300"/>
+		<shape name="rp_card_b" color="%cards_bg%" radius="36" w="2176" h="492"/>
+		<shape name="rp_card_c" color="%cards_bg%" radius="36" w="2176" h="282"/>
+		<shape name="rp_card_d" color="%cards_bg%" radius="36" w="2176" h="846"/>
+		<shape name="rp_mark" color="%accent%" radius="-1" w="8" h="56"/>
 
-		<image name="rp_ic_chip" filename="SVG/Icons/chip.svg" retainaspect="1" scale="2.20" tint="#72A1BF"/>
-		<image name="rp_ic_ram" filename="SVG/Icons/developer_board.svg" retainaspect="1" scale="2.20" tint="#72A1BF"/>
-		<image name="rp_ic_disk" filename="SVG/Icons/hard_disk.svg" retainaspect="1" scale="2.20" tint="#72A1BF"/>
-		<image name="rp_ic_batt" filename="SVG/Icons/battery_android_full.svg" retainaspect="1" scale="2.20" tint="#72A1BF"/>
-		<image name="rp_ic_bolt" filename="SVG/Icons/bolt.svg" retainaspect="1" scale="1.40" tint="#72A1BF"/>
-		<shape name="rp_card_full" color="#171A20E0" radius="36" w="2176" h="2028"/>
-		<shape name="rp_tile" color="#171A20E0" radius="32" w="672" h="420"/>
-		<shape name="rp_tile_w" color="#171A20E0" radius="32" w="1184" h="448"/>
-		<shape name="rp_tile_s" color="#171A20E0" radius="32" w="448" h="448"/>
+		<image name="rp_ic_chip" filename="SVG/Custom/rp_chip.svg" retainaspect="1" scale="2.20" tint="%accent%"/>
+		<image name="rp_ic_ram" filename="SVG/Custom/rp_ram.svg" retainaspect="1" scale="2.20" tint="%accent%"/>
+		<image name="rp_ic_disk" filename="SVG/Custom/rp_disk.svg" retainaspect="1" scale="2.20" tint="%accent%"/>
+		<image name="rp_ic_batt" filename="SVG/Custom/rp_battery.svg" retainaspect="1" scale="2.20" tint="%accent%"/>
+		<image name="rp_ic_bolt" filename="SVG/Custom/rp_bolt.svg" retainaspect="1" scale="1.40" tint="%accent%"/>
+		<shape name="rp_card_full" color="%cards_bg%" radius="36" w="2176" h="2028"/>
+		<shape name="rp_tile" color="%cards_bg%" radius="32" w="672" h="420"/>
+		<shape name="rp_tile_w" color="%cards_bg%" radius="32" w="1184" h="448"/>
+		<shape name="rp_tile_s" color="%cards_bg%" radius="32" w="448" h="448"/>
 
-		<image name="rp_t_psystem" filename="SVG/Icons/power_off.svg" retainaspect="1" scale="2.20" tint="#72A1BF"/>
-		<image name="rp_t_restart" filename="SVG/Icons/restart.svg" retainaspect="1" scale="2.20" tint="#72A1BF"/>
-		<image name="rp_t_bootldr" filename="SVG/Icons/reboot_bootloader.svg" retainaspect="1" scale="2.20" tint="#72A1BF"/>
-		<image name="rp_t_shot" filename="SVG/Icons/photo.svg" retainaspect="1" scale="2.20" tint="#72A1BF"/>
-		<image name="rp_t_style" filename="SVG/Icons/style.svg" retainaspect="1" scale="2.20" tint="#72A1BF"/>
-		<image name="rp_t_mount" filename="SVG/Icons/partitions.svg" retainaspect="1" scale="2.20" tint="#72A1BF"/>
-		<image name="rp_t_wipe" filename="SVG/Icons/delete.svg" retainaspect="1" scale="2.20" tint="#72A1BF"/>
-		<image name="rp_t_term" filename="SVG/Icons/terminal.svg" retainaspect="1" scale="2.20" tint="#72A1BF"/>
-		<image name="rp_t_adv" filename="SVG/Icons/wrench.svg" retainaspect="1" scale="2.20" tint="#72A1BF"/>
-		<!-- user photo for tile 1: any PNG at this path, 672x228 (or same aspect); missing file just leaves the icon visible -->
+		<image name="rp_t_psystem" filename="SVG/Custom/rp_system.svg" retainaspect="1" scale="2.20" tint="%accent%"/>
+		<image name="rp_t_restart" filename="SVG/Custom/rp_recovery.svg" retainaspect="1" scale="2.20" tint="%accent%"/>
+		<image name="rp_t_bootldr" filename="SVG/Custom/rp_bootloader.svg" retainaspect="1" scale="2.20" tint="%accent%"/>
+		<image name="rp_t_shot" filename="SVG/Custom/rp_screenshot.svg" retainaspect="1" scale="2.20" tint="%accent%"/>
+		<image name="rp_t_style" filename="SVG/Custom/rp_theme.svg" retainaspect="1" scale="2.20" tint="%accent%"/>
+		<image name="rp_t_mount" filename="SVG/Custom/rp_mount.svg" retainaspect="1" scale="2.20" tint="%accent%"/>
+		<image name="rp_t_wipe" filename="SVG/Custom/rp_wipe.svg" retainaspect="1" scale="2.20" tint="%accent%"/>
+		<image name="rp_t_term" filename="SVG/Custom/rp_console.svg" retainaspect="1" scale="2.20" tint="%accent%"/>
+		<image name="rp_t_adv" filename="SVG/Custom/rp_advanced.svg" retainaspect="1" scale="2.20" tint="%accent%"/>
+		<!-- user photos for tiles 1..9: tileN.png = full bleed (skin 2),
+		     tileN_s.png = top strip (skin 1); erhai-tile writes both -->
 		<image name="rp_tile_ph1" filename="/sdcard/Fox/tiles/tile1.png"/>
-		<!-- user photo for tile 2: any PNG at this path, 672x228 (or same aspect); missing file just leaves the icon visible -->
 		<image name="rp_tile_ph2" filename="/sdcard/Fox/tiles/tile2.png"/>
-		<!-- user photo for tile 3: any PNG at this path, 672x228 (or same aspect); missing file just leaves the icon visible -->
 		<image name="rp_tile_ph3" filename="/sdcard/Fox/tiles/tile3.png"/>
-		<!-- user photo for tile 4: any PNG at this path, 672x228 (or same aspect); missing file just leaves the icon visible -->
 		<image name="rp_tile_ph4" filename="/sdcard/Fox/tiles/tile4.png"/>
-		<!-- user photo for tile 5: any PNG at this path, 672x228 (or same aspect); missing file just leaves the icon visible -->
 		<image name="rp_tile_ph5" filename="/sdcard/Fox/tiles/tile5.png"/>
-		<!-- user photo for tile 6: any PNG at this path, 672x228 (or same aspect); missing file just leaves the icon visible -->
 		<image name="rp_tile_ph6" filename="/sdcard/Fox/tiles/tile6.png"/>
-		<!-- user photo for tile 7: any PNG at this path, 672x228 (or same aspect); missing file just leaves the icon visible -->
 		<image name="rp_tile_ph7" filename="/sdcard/Fox/tiles/tile7.png"/>
-		<!-- user photo for tile 8: any PNG at this path, 672x228 (or same aspect); missing file just leaves the icon visible -->
 		<image name="rp_tile_ph8" filename="/sdcard/Fox/tiles/tile8.png"/>
-		<!-- user photo for tile 9: any PNG at this path, 672x228 (or same aspect); missing file just leaves the icon visible -->
 		<image name="rp_tile_ph9" filename="/sdcard/Fox/tiles/tile9.png"/>
+		<image name="rp_tile_sp1" filename="/sdcard/Fox/tiles/tile1_s.png"/>
+		<image name="rp_tile_sp2" filename="/sdcard/Fox/tiles/tile2_s.png"/>
+		<image name="rp_tile_sp3" filename="/sdcard/Fox/tiles/tile3_s.png"/>
+		<image name="rp_tile_sp4" filename="/sdcard/Fox/tiles/tile4_s.png"/>
+		<image name="rp_tile_sp5" filename="/sdcard/Fox/tiles/tile5_s.png"/>
+		<image name="rp_tile_sp6" filename="/sdcard/Fox/tiles/tile6_s.png"/>
+		<image name="rp_tile_sp7" filename="/sdcard/Fox/tiles/tile7_s.png"/>
+		<image name="rp_tile_sp8" filename="/sdcard/Fox/tiles/tile8_s.png"/>
+		<image name="rp_tile_sp9" filename="/sdcard/Fox/tiles/tile9_s.png"/>
 	</resources>
 </recovery>

@@ -10,8 +10,12 @@
 // /sdcard/Fox/tiles/tileN.png. The source path is remembered in tileN.src so
 // that -rebuild can regenerate every tile after the skin changes.
 //
-// Skins: 0 = solid colour (picture removed), 1 = picture strip on top
-// (tile width x 224), 2 = full-bleed picture (tile width x tile height).
+// Skins: 0 = solid colour (pictures removed), 1 = picture strip on top
+// (tile width x 288), 2 = full-bleed picture (tile width x tile height).
+// From a single source it always writes both variants: tileN.png (full bleed,
+// the historical name so already-picked tiles keep working) and tileN_s.png
+// (top strip), so the theme can switch skins with a plain variable change and
+// no command has to run while the UI reloads.
 package main
 
 import (
@@ -76,9 +80,10 @@ func buildOne(src, dst string, tile, skin, w, h int) error {
 		return errors.New("skin must be 0, 1 or 2")
 	}
 	if skin == 0 {
-		// solid colour: drop any existing picture
+		// solid colour: drop every picture variant
 		os.Remove(dst)
 		if tile >= 1 && tile <= 9 {
+			os.Remove(fmt.Sprintf("%s/tile%d_s.png", tileDir, tile))
 			os.WriteFile(fmt.Sprintf("%s/tile%d.src", tileDir, tile), []byte(src), 0644)
 		}
 		return nil
@@ -99,12 +104,18 @@ func buildOne(src, dst string, tile, skin, w, h int) error {
 		return err
 	}
 
-	var out image.Image
-	if skin == 1 {
-		// Picture strip on top of the tile: the PNG has the tile's full size so
-		// the rounded card corners stay intact; rows below the strip are
-		// transparent, letting the card background and captions show through.
-		stripH := 224
+	// Full-bleed variant (skin 2): whole tile, rounded on all four corners.
+	full := coverCrop(img, w, h)
+	roundCorners(full, 32, true, true)
+	if err := writePNG(dst, full); err != nil {
+		return err
+	}
+
+	// Top-strip variant (skin 1): the PNG has the tile's full size so the
+	// rounded card corners stay intact; rows below the strip are transparent,
+	// letting the card background and captions show through.
+	if tile >= 1 && tile <= 9 {
+		stripH := 288
 		if stripH > h {
 			stripH = h
 		}
@@ -112,14 +123,16 @@ func buildOne(src, dst string, tile, skin, w, h int) error {
 		canvas := image.NewRGBA(image.Rect(0, 0, w, h))
 		draw.Draw(canvas, image.Rect(0, 0, w, stripH), strip, image.Point{}, draw.Src)
 		roundCorners(canvas, 32, true, false)
-		out = canvas
-	} else {
-		// Full-bleed picture: whole tile, rounded on all four corners.
-		full := coverCrop(img, w, h)
-		roundCorners(full, 32, true, true)
-		out = full
+		if err := writePNG(fmt.Sprintf("%s/tile%d_s.png", tileDir, tile), canvas); err != nil {
+			return err
+		}
+		os.WriteFile(fmt.Sprintf("%s/tile%d.src", tileDir, tile), []byte(src), 0644)
 	}
+	fmt.Printf("erhai-tile: %s -> %s (%dx%d, both skins)\n", src, dst, w, h)
+	return nil
+}
 
+func writePNG(dst string, img image.Image) error {
 	if err := os.MkdirAll(filepath.Dir(dst), 0755); err != nil {
 		return err
 	}
@@ -128,7 +141,7 @@ func buildOne(src, dst string, tile, skin, w, h int) error {
 	if err != nil {
 		return err
 	}
-	if err := png.Encode(of, out); err != nil {
+	if err := png.Encode(of, img); err != nil {
 		of.Close()
 		os.Remove(tmp)
 		return err
@@ -137,14 +150,7 @@ func buildOne(src, dst string, tile, skin, w, h int) error {
 		os.Remove(tmp)
 		return err
 	}
-	if err := os.Rename(tmp, dst); err != nil {
-		return err
-	}
-	if tile >= 1 && tile <= 9 {
-		os.WriteFile(fmt.Sprintf("%s/tile%d.src", tileDir, tile), []byte(src), 0644)
-	}
-	fmt.Printf("erhai-tile: %s -> %s (%dx%d)\n", src, dst, w, h)
-	return nil
+	return os.Rename(tmp, dst)
 }
 
 func rebuildAll(skin int, dst string) error {
@@ -169,6 +175,12 @@ func rebuildAll(skin int, dst string) error {
 				firstErr = err
 			}
 		}
+	}
+	// One-shot migration marker: the theme asks for this rebuild once (until
+	// the marker exists) so already picked tiles get their second variant.
+	if firstErr == nil {
+		_ = os.MkdirAll(tileDir, 0755)
+		_ = os.WriteFile(filepath.Join(tileDir, ".variants2"), []byte("1\n"), 0644)
 	}
 	return firstErr
 }

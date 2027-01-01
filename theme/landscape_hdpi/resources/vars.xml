@@ -25,6 +25,7 @@
 		<variable name="tile_target" value="1" persist="1"/>
 		<!-- 0 = solid colour, 1 = picture strip on top, 2 = full-bleed picture -->
 		<variable name="tile_skin" value="1" persist="1"/>
+		<variable name="tile_need_build" value="0"/>
 		<!-- Tile position (top-left) in the 3392x2400 canvas. Adjustable from
 		     Settings > 磁贴排版 (moves in 32px steps, then reloads the theme). -->
 		<variable name="tile_x1" value="1152" persist="1"/>
@@ -640,7 +641,8 @@
 		
 		<!-- Gesture -->
 		<variable name="gst_keyboard_y" value="%keyboard_y%-%ab_h%"/>
-		<variable name="gst_line_y" value="%screen_h%-123"/>
+		<variable name="custom_color" value="#72A1BF"/>
+		<variable name="gst_line_y" value="%screen_h%-44"/>
 		
 		<!-- Rows -->
 		<variable name="row0_y" value="240+%cutout_w%"/>

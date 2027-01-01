@@ -10,6 +10,17 @@
 			<template name="body"/>
 			<template name="ab"/>
 			<template name="statusbarinfo"/>
+			<!-- One-shot migration: older builds wrote only tileN.png per tile.
+			     When the marker /sdcard/Fox/tiles/.variants2 is missing, rebuild
+			     both picture variants (full + top strip); erhai-tile writes the
+			     marker so this runs once. Kept out of any button batch so the
+			     action thread is never busy twice. -->
+			<action>
+				<condition var1="fileexists" op="!=" var2="/sdcard/Fox/tiles/.variants2"/>
+				<condition var1="tw_action_thread_running" op="!=" var2="1"/>
+				<condition var1="fileexists" var2="/sdcard/Fox/tiles"/>
+				<action function="cmd">/system/bin/erhai-tile -rebuild -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+			</action>
 		</template>
 
         <template name="tabs">
@@ -341,7 +352,7 @@
 			<!-- Battery -->
 			<image>
 				<condition var1="rp_mode" var2="0"/>
-				<placement x="1200" y="573"/>
+				<placement x="1200" y="592"/>
 				<image resource="rp_ic_batt"/>
 			</image>
 			<text>
@@ -360,7 +371,7 @@
 			<!-- CPU temperature -->
 			<image>
 				<condition var1="rp_mode" var2="0"/>
-				<placement x="1200" y="657"/>
+				<placement x="1200" y="676"/>
 				<image resource="rp_ic_chip"/>
 			</image>
 			<text>
@@ -379,7 +390,7 @@
 			<!-- RAM -->
 			<image>
 				<condition var1="rp_mode" var2="0"/>
-				<placement x="1200" y="741"/>
+				<placement x="1200" y="760"/>
 				<image resource="rp_ic_ram"/>
 			</image>
 			<text>
@@ -398,7 +409,7 @@
 			<!-- Storage -->
 			<image>
 				<condition var1="rp_mode" var2="0"/>
-				<placement x="1200" y="825"/>
+				<placement x="1200" y="844"/>
 				<image resource="rp_ic_disk"/>
 			</image>
 			<text>
@@ -488,22 +499,6 @@
 				<fastscroll rectcolor="%accent%" w="24" rectw="20" recth="88"/>
 			</console>
 
-			<!-- Swipe down or tap anywhere on the full-width status bar to open Quick Settings -->
-			<button>
-				<condition var1="rp_mode" var2="0"/>
-				<condition var1="tw_busy" var2="0"/>
-				<placement x="0" y="0" w="3392" h="96"/>
-				<fill color="#00000000"/>
-				<action function="overlay">quick_settings</action>
-			</button>
-			<gesture>
-				<condition var1="rp_mode" var2="0"/>
-				<condition var1="tw_busy" var2="0"/>
-				<placement x="0" y="0" w="3392" h="96"/>
-				<fill color="#00000000"/>
-				<settings side="3" sense="150"/>
-				<action function="overlay">quick_settings</action>
-			</gesture>
         </template>
 
         <template name="rp_term">
@@ -551,21 +546,21 @@
 			</image>
 			<image>
 				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" op="!=" var2="0"/>
+				<condition var1="tile_skin" var2="2"/>
 				<placement x="%tile_x1%" y="%tile_y1%"/>
 				<image resource="rp_tile_ph1"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<condition var1="tile_skin" var2="1"/>
+				<placement x="%tile_x1%" y="%tile_y1%"/>
+				<image resource="rp_tile_sp1"/>
 			</image>
 			<fill color="#00000099">
 				<condition var1="rp_mode" var2="2"/>
 				<condition var1="tile_skin" var2="2"/>
-				<placement x="%tile_x1%" y="%tile_y1%+288" w="1184" h="160"/>
+				<placement x="%tile_x1%" y="%tile_y1%+308" w="1184" h="140"/>
 			</fill>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="1"/>
-				<placement placement="4" x="%tile_x1%+592" y="%tile_y1%+112"/>
-				<image resource="rp_t_psystem"/>
-			</image>
 			<image>
 				<condition var1="rp_mode" var2="2"/>
 				<condition var1="tile_skin" var2="0"/>
@@ -601,21 +596,21 @@
 			</image>
 			<image>
 				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" op="!=" var2="0"/>
+				<condition var1="tile_skin" var2="2"/>
 				<placement x="%tile_x2%" y="%tile_y2%"/>
 				<image resource="rp_tile_ph2"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<condition var1="tile_skin" var2="1"/>
+				<placement x="%tile_x2%" y="%tile_y2%"/>
+				<image resource="rp_tile_sp2"/>
 			</image>
 			<fill color="#00000099">
 				<condition var1="rp_mode" var2="2"/>
 				<condition var1="tile_skin" var2="2"/>
-				<placement x="%tile_x2%" y="%tile_y2%+288" w="448" h="160"/>
+				<placement x="%tile_x2%" y="%tile_y2%+308" w="448" h="140"/>
 			</fill>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="1"/>
-				<placement placement="4" x="%tile_x2%+224" y="%tile_y2%+112"/>
-				<image resource="rp_t_restart"/>
-			</image>
 			<image>
 				<condition var1="rp_mode" var2="2"/>
 				<condition var1="tile_skin" var2="0"/>
@@ -651,21 +646,21 @@
 			</image>
 			<image>
 				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" op="!=" var2="0"/>
+				<condition var1="tile_skin" var2="2"/>
 				<placement x="%tile_x3%" y="%tile_y3%"/>
 				<image resource="rp_tile_ph3"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<condition var1="tile_skin" var2="1"/>
+				<placement x="%tile_x3%" y="%tile_y3%"/>
+				<image resource="rp_tile_sp3"/>
 			</image>
 			<fill color="#00000099">
 				<condition var1="rp_mode" var2="2"/>
 				<condition var1="tile_skin" var2="2"/>
-				<placement x="%tile_x3%" y="%tile_y3%+288" w="448" h="160"/>
+				<placement x="%tile_x3%" y="%tile_y3%+308" w="448" h="140"/>
 			</fill>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="1"/>
-				<placement placement="4" x="%tile_x3%+224" y="%tile_y3%+112"/>
-				<image resource="rp_t_bootldr"/>
-			</image>
 			<image>
 				<condition var1="rp_mode" var2="2"/>
 				<condition var1="tile_skin" var2="0"/>
@@ -701,21 +696,21 @@
 			</image>
 			<image>
 				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" op="!=" var2="0"/>
+				<condition var1="tile_skin" var2="2"/>
 				<placement x="%tile_x4%" y="%tile_y4%"/>
 				<image resource="rp_tile_ph4"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<condition var1="tile_skin" var2="1"/>
+				<placement x="%tile_x4%" y="%tile_y4%"/>
+				<image resource="rp_tile_sp4"/>
 			</image>
 			<fill color="#00000099">
 				<condition var1="rp_mode" var2="2"/>
 				<condition var1="tile_skin" var2="2"/>
-				<placement x="%tile_x4%" y="%tile_y4%+288" w="448" h="160"/>
+				<placement x="%tile_x4%" y="%tile_y4%+308" w="448" h="140"/>
 			</fill>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="1"/>
-				<placement placement="4" x="%tile_x4%+224" y="%tile_y4%+112"/>
-				<image resource="rp_t_shot"/>
-			</image>
 			<image>
 				<condition var1="rp_mode" var2="2"/>
 				<condition var1="tile_skin" var2="0"/>
@@ -749,21 +744,21 @@
 			</image>
 			<image>
 				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" op="!=" var2="0"/>
+				<condition var1="tile_skin" var2="2"/>
 				<placement x="%tile_x5%" y="%tile_y5%"/>
 				<image resource="rp_tile_ph5"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<condition var1="tile_skin" var2="1"/>
+				<placement x="%tile_x5%" y="%tile_y5%"/>
+				<image resource="rp_tile_sp5"/>
 			</image>
 			<fill color="#00000099">
 				<condition var1="rp_mode" var2="2"/>
 				<condition var1="tile_skin" var2="2"/>
-				<placement x="%tile_x5%" y="%tile_y5%+288" w="448" h="160"/>
+				<placement x="%tile_x5%" y="%tile_y5%+308" w="448" h="140"/>
 			</fill>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="1"/>
-				<placement placement="4" x="%tile_x5%+224" y="%tile_y5%+112"/>
-				<image resource="rp_t_style"/>
-			</image>
 			<image>
 				<condition var1="rp_mode" var2="2"/>
 				<condition var1="tile_skin" var2="0"/>
@@ -797,21 +792,21 @@
 			</image>
 			<image>
 				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" op="!=" var2="0"/>
+				<condition var1="tile_skin" var2="2"/>
 				<placement x="%tile_x6%" y="%tile_y6%"/>
 				<image resource="rp_tile_ph6"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<condition var1="tile_skin" var2="1"/>
+				<placement x="%tile_x6%" y="%tile_y6%"/>
+				<image resource="rp_tile_sp6"/>
 			</image>
 			<fill color="#00000099">
 				<condition var1="rp_mode" var2="2"/>
 				<condition var1="tile_skin" var2="2"/>
-				<placement x="%tile_x6%" y="%tile_y6%+288" w="1184" h="160"/>
+				<placement x="%tile_x6%" y="%tile_y6%+308" w="1184" h="140"/>
 			</fill>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="1"/>
-				<placement placement="4" x="%tile_x6%+592" y="%tile_y6%+112"/>
-				<image resource="rp_t_term"/>
-			</image>
 			<image>
 				<condition var1="rp_mode" var2="2"/>
 				<condition var1="tile_skin" var2="0"/>
@@ -845,21 +840,21 @@
 			</image>
 			<image>
 				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" op="!=" var2="0"/>
+				<condition var1="tile_skin" var2="2"/>
 				<placement x="%tile_x7%" y="%tile_y7%"/>
 				<image resource="rp_tile_ph7"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<condition var1="tile_skin" var2="1"/>
+				<placement x="%tile_x7%" y="%tile_y7%"/>
+				<image resource="rp_tile_sp7"/>
 			</image>
 			<fill color="#00000099">
 				<condition var1="rp_mode" var2="2"/>
 				<condition var1="tile_skin" var2="2"/>
-				<placement x="%tile_x7%" y="%tile_y7%+288" w="1184" h="160"/>
+				<placement x="%tile_x7%" y="%tile_y7%+308" w="1184" h="140"/>
 			</fill>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="1"/>
-				<placement placement="4" x="%tile_x7%+592" y="%tile_y7%+112"/>
-				<image resource="rp_t_mount"/>
-			</image>
 			<image>
 				<condition var1="rp_mode" var2="2"/>
 				<condition var1="tile_skin" var2="0"/>
@@ -893,21 +888,21 @@
 			</image>
 			<image>
 				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" op="!=" var2="0"/>
+				<condition var1="tile_skin" var2="2"/>
 				<placement x="%tile_x8%" y="%tile_y8%"/>
 				<image resource="rp_tile_ph8"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<condition var1="tile_skin" var2="1"/>
+				<placement x="%tile_x8%" y="%tile_y8%"/>
+				<image resource="rp_tile_sp8"/>
 			</image>
 			<fill color="#00000099">
 				<condition var1="rp_mode" var2="2"/>
 				<condition var1="tile_skin" var2="2"/>
-				<placement x="%tile_x8%" y="%tile_y8%+288" w="448" h="160"/>
+				<placement x="%tile_x8%" y="%tile_y8%+308" w="448" h="140"/>
 			</fill>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="1"/>
-				<placement placement="4" x="%tile_x8%+224" y="%tile_y8%+112"/>
-				<image resource="rp_t_wipe"/>
-			</image>
 			<image>
 				<condition var1="rp_mode" var2="2"/>
 				<condition var1="tile_skin" var2="0"/>
@@ -941,21 +936,21 @@
 			</image>
 			<image>
 				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" op="!=" var2="0"/>
+				<condition var1="tile_skin" var2="2"/>
 				<placement x="%tile_x9%" y="%tile_y9%"/>
 				<image resource="rp_tile_ph9"/>
+			</image>
+			<image>
+				<condition var1="rp_mode" var2="2"/>
+				<condition var1="tile_skin" var2="1"/>
+				<placement x="%tile_x9%" y="%tile_y9%"/>
+				<image resource="rp_tile_sp9"/>
 			</image>
 			<fill color="#00000099">
 				<condition var1="rp_mode" var2="2"/>
 				<condition var1="tile_skin" var2="2"/>
-				<placement x="%tile_x9%" y="%tile_y9%+288" w="448" h="160"/>
+				<placement x="%tile_x9%" y="%tile_y9%+308" w="448" h="140"/>
 			</fill>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="1"/>
-				<placement placement="4" x="%tile_x9%+224" y="%tile_y9%+112"/>
-				<image resource="rp_t_adv"/>
-			</image>
 			<image>
 				<condition var1="rp_mode" var2="2"/>
 				<condition var1="tile_skin" var2="0"/>
@@ -1392,6 +1387,19 @@
 		</template>
 
         <template name="action_page_console_big">
+			<console>
+				<placement x="1200" y="248" w="2080" h="1848"/>
+				<condition var1="use_fixed_font" var2="0"/>
+				<color foreground="%text%" background="%cards_bg%"/>
+				<fastscroll rectcolor="%accent%" w="24" rectw="20" recth="88"/>
+			</console>
+			<console>
+				<placement x="1200" y="248" w="2080" h="1848"/>
+				<condition var1="use_fixed_font" var2="1"/>
+				<font resource="fixed"/>
+				<color foreground="%text%" background="%cards_bg%"/>
+				<fastscroll rectcolor="%accent%" w="24" rectw="20" recth="88"/>
+			</console>
 		</template>
 	</templates>
 </recovery>

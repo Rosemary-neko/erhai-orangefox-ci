@@ -27,8 +27,8 @@
 		<image name="unlock_icon" filename="Default/FullscreenIcons/unlock_icon" retainaspect="1"/>
 
 		<!-- Keyboard -->
-		<image name="keyback" filename="SVG/Keyboard/key_butts_dark.svg"/>
-		<image name="keyback_num" filename="SVG/Keyboard/key_num_dark.svg"/>
+		<image name="keyback" filename="SVG/Keyboard/key_butts_gray.svg"/>
+		<image name="keyback_num" filename="SVG/Keyboard/key_num_gray.svg"/>
 
 		<!-- Progress -->
 		<animation name="progress" filename="Default/Progress/indeterminate"/>

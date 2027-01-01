@@ -52,6 +52,10 @@
 					<icon res="style"/>
 					<action function="page">ext_custom_theme</action>
 				</listitem>
+				<listitem name="自定义颜色 (十六进制)">
+					<icon res="style"/>
+					<action function="page">ext_custom_color</action>
+				</listitem>
 				<listitem name="{@settings_ui_status}">
 					<icon res="statusbar"/>
 					<action function="page">ext_custom_status</action>
@@ -1288,6 +1292,70 @@
 		</page>
 
 
+
+		<!-- Custom accent colour by hex code. The helper writes
+		     /sdcard/Fox/.theme/accent.xml with the colour, its light/dark
+		     pair and accent-tinted surfaces, then the theme reloads. -->
+		<page name="ext_custom_color">
+			<template name="base_key"/>
+			<action>
+				<action function="set">of_reload_back=ext_custom_color</action>
+			</action>
+
+			<text style="text_ab_title">
+				<placement x="%col1_x_indent%" y="%ab_bc_y%"/>
+				<text>自定义颜色</text>
+			</text>
+
+			<text style="caption">
+				<placement x="%col1_x_indent%" y="248"/>
+				<text>输入十六进制色号，如 #72A1BF</text>
+			</text>
+
+			<input>
+				<placement x="%col1_x_indent%" y="320" w="900" h="120"/>
+				<text>%custom_color%</text>
+				<data name="custom_color"/>
+				<restrict minlen="6" maxlen="7" allow="#0123456789ABCDEFabcdef"/>
+			</input>
+
+			<fill color="%custom_color%">
+				<placement x="%col1_x_indent%" y="500" w="300" h="120"/>
+			</fill>
+
+			<button>
+				<placement x="%col1_x_indent%" y="680" w="430" h="120"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>应用颜色</text>
+				<action function="cmd">/system/bin/erhai-accent -hex &quot;%custom_color%&quot; &gt;/tmp/erhai-accent.log 2&gt;&amp;1</action>
+				<action function="set">theme_accent_tmp=Custom</action>
+				<action function="set">of_reload_back=ext_custom_color</action>
+				<action function="reload"/>
+			</button>
+
+			<button>
+				<placement x="%col1_x_indent%" y="840" w="430" h="120"/>
+				<fill color="%cards_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>返回设置</text>
+				<action function="page">ext_custom</action>
+			</button>
+
+			<template name="gestures_key"/>
+
+			<action>
+				<touch key="back"/>
+				<action function="page">ext_custom</action>
+			</action>
+			<action>
+				<touch key="home"/>
+				<action function="page">main</action>
+			</action>
+		</page>
+
 		<!-- Splash -->
 
 
@@ -1370,26 +1438,30 @@
 					fi;
 				
 					#Accent
-					if [[ '%update_accent%' = '1' ]] || [[ '%update_style%' = '1' ]]; then
-						if [[ '%theme_style_act_tmp%' = 'Default' ]]; then
-							cat "/twres/themes/sed/accent.xml" | sed -e "
-							s/#ACCENT_NAME#/%theme_accent_tmp%/g;
-							s/#COLOR#/%theme_accent_dark_tmp%/g;
-							s/#COLOR_LIGHT#/%theme_accent_light_tmp%/g;
-							s/#COLOR_DARK#/%theme_accent_dark_tmp%/g
-							" > %fox_theme_path%/accent.xml;
-							chcon -R "%fox_media_rw_data_file%" "%fox_theme_path%/accent.xml";
-							chown -R "%fox_media_rw%" "%fox_theme_path%/accent.xml";
-						else
-							cat "/twres/themes/sed/accent.xml" | sed -e "
-							s/#ACCENT_NAME#/%theme_accent_tmp%/g;
-							s/#COLOR#/%theme_accent_light_tmp%/g;
-							s/#COLOR_LIGHT#/%theme_accent_light_tmp%/g;
-							s/#COLOR_DARK#/%theme_accent_dark_tmp%/g
-							" > %fox_theme_path%/accent.xml;
-							chcon -R "%fox_media_rw_data_file%" "%fox_theme_path%/accent.xml";
-							chown -R "%fox_media_rw%" "%fox_theme_path%/accent.xml";
+					if [[ '%theme_accent_tmp%' = 'Custom' ]]; then
+						/system/bin/erhai-accent -hex "%custom_color%" &gt;/tmp/erhai-accent.log 2&gt;&amp;1;
+					else
+						if [[ '%update_accent%' = '1' ]] || [[ '%update_style%' = '1' ]]; then
+							if [[ '%theme_style_act_tmp%' = 'Default' ]]; then
+								cat "/twres/themes/sed/accent.xml" | sed -e "
+								s/#ACCENT_NAME#/%theme_accent_tmp%/g;
+								s/#COLOR#/%theme_accent_dark_tmp%/g;
+								s/#COLOR_LIGHT#/%theme_accent_light_tmp%/g;
+								s/#COLOR_DARK#/%theme_accent_dark_tmp%/g
+								" &gt; %fox_theme_path%/accent.xml;
+							else
+								cat "/twres/themes/sed/accent.xml" | sed -e "
+								s/#ACCENT_NAME#/%theme_accent_tmp%/g;
+								s/#COLOR#/%theme_accent_light_tmp%/g;
+								s/#COLOR_LIGHT#/%theme_accent_light_tmp%/g;
+								s/#COLOR_DARK#/%theme_accent_dark_tmp%/g
+								" &gt; %fox_theme_path%/accent.xml;
+							fi;
 						fi;
+					fi;
+					if [ -f "%fox_theme_path%/accent.xml" ]; then
+						chcon -R "%fox_media_rw_data_file%" "%fox_theme_path%/accent.xml";
+						chown -R "%fox_media_rw%" "%fox_theme_path%/accent.xml";
 					fi;
 				</action>
 				<action function="reload"/>

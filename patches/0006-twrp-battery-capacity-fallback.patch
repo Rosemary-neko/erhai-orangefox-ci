@@ -1,45 +1,77 @@
 --- a/twrp.cpp
 +++ b/twrp.cpp
-@@ -20,6 +20,7 @@
- */
+@@ -21,6 +21,7 @@
  
  #include <stdio.h>
-+#include <dirent.h>
  #include <stdlib.h>
++#include <dirent.h>
  #include <string>
  #include <sys/stat.h>
-@@ -564,6 +565,34 @@
- 				lastVal = atoi(cap_s);
+ #include <sys/types.h>
+@@ -565,6 +566,66 @@
  				if (lastVal > 100)	lastVal = 101;
  				if (lastVal < 0)	lastVal = 0;
-+			} else if (lastVal < 0) {
-+				// The board's power_supply nodes are provided by oplus_chg and may
-+				// appear under a different name (or later than this thread starts).
-+				// Walk the directory once and take the first node that exposes a
-+				// capacity file, so the battery readout is never a negative value.
+ 			}
++			// oplus_chg_v2 on erhai often publishes capacity=0 (or no capacity at
++			// all) for the first seconds after the health service starts. Treat
++			// 0 as "no reading yet": walk /sys/class/power_supply for a usable
++			// value, and only fall back to 0 when nothing else reports one.
++			if (lastVal <= 0) {
++				static const char *kSupplyDirs[] = {"/sys/class/power_supply", "/sys/class/power_supply/battery"};
++				(void)kSupplyDirs;
 +				DIR *psdir = opendir("/sys/class/power_supply");
 +				if (psdir) {
 +					struct dirent *de;
++					int best = -1;
 +					while ((de = readdir(psdir)) != NULL) {
 +						if (de->d_name[0] == '.') continue;
-+						string probe = string("/sys/class/power_supply/") + de->d_name + "/capacity";
-+						FILE *f = fopen(probe.c_str(), "rt");
-+						if (!f) continue;
-+						char buf[8] = {0};
-+						if (fgets(buf, sizeof(buf), f)) {
-+							int v = atoi(buf);
++						// prefer nodes whose name mentions battery/bms
++						bool preferred = strstr(de->d_name, "batt") != NULL || strstr(de->d_name, "bms") != NULL;
++						static const char *kFiles[] = {"capacity", "capacity_level", "charge_counter", "charge_full", "energy_counter", "energy_full"};
++						for (size_t fi = 0; fi < sizeof(kFiles) / sizeof(kFiles[0]); fi++) {
++							string probe = string("/sys/class/power_supply/") + de->d_name + "/" + kFiles[fi];
++							FILE *f = fopen(probe.c_str(), "rt");
++							if (!f) continue;
++							char buf[32] = {0};
++							bool ok = fgets(buf, sizeof(buf), f) != NULL;
++							fclose(f);
++							if (!ok) continue;
++							int v = -1;
++							if (strcmp(kFiles[fi], "capacity_level") == 0) {
++								if (strncmp(buf, "Full", 4) == 0) v = 100;
++								else if (strncmp(buf, "Good", 4) == 0) v = 80;
++								else if (strncmp(buf, "Normal", 6) == 0) v = 50;
++								else if (strncmp(buf, "Unknown", 7) == 0) v = 0;
++							} else if (strcmp(kFiles[fi], "charge_counter") == 0 || strcmp(kFiles[fi], "energy_counter") == 0) {
++								// counters are in uAh/uWh: convert with the matching full value
++								const char *fullname = (kFiles[fi][0] == 'c') ? "/sys/class/power_supply/" : "/sys/class/power_supply/";
++								string fullpath = string(fullname) + de->d_name + "/" + ((kFiles[fi][0] == 'c') ? "charge_full" : "energy_full");
++								FILE *ff = fopen(fullpath.c_str(), "rt");
++								if (ff) {
++									char fbuf[32] = {0};
++									long long counter = atoll(buf);
++									long long full = 0;
++									if (fgets(fbuf, sizeof(fbuf), ff)) full = atoll(fbuf);
++									fclose(ff);
++									if (full > 0 && counter >= 0) v = (int)(counter * 100 / full);
++								}
++							} else {
++								v = atoi(buf);
++							}
 +							if (v >= 0 && v <= 100) {
-+								lastVal = v;
-+								fclose(f);
-+								break;
++								if (preferred || best < 0) best = v;
++								if (preferred) break;
 +							}
 +						}
-+						fclose(f);
++						if (best > 0) break;
 +					}
 +					closedir(psdir);
++					if (best >= 0) {
++						lastVal = best;
++						LOGINFO("battery: capacity fallback read %d%% from /sys/class/power_supply\n", best);
++					}
 +				}
-+				if (lastVal < 0)
-+					lastVal = 0;
- 			}
++			}
  #ifdef TW_CUSTOM_BATTERY_PATH
  			string status_file = EXPAND(TW_CUSTOM_BATTERY_PATH);
+ 			status_file += "/status";
