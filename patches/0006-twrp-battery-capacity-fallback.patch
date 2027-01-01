@@ -1,0 +1,45 @@
+--- a/twrp.cpp
++++ b/twrp.cpp
+@@ -20,6 +20,7 @@
+ */
+ 
+ #include <stdio.h>
++#include <dirent.h>
+ #include <stdlib.h>
+ #include <string>
+ #include <sys/stat.h>
+@@ -564,6 +565,34 @@
+ 				lastVal = atoi(cap_s);
+ 				if (lastVal > 100)	lastVal = 101;
+ 				if (lastVal < 0)	lastVal = 0;
++			} else if (lastVal < 0) {
++				// The board's power_supply nodes are provided by oplus_chg and may
++				// appear under a different name (or later than this thread starts).
++				// Walk the directory once and take the first node that exposes a
++				// capacity file, so the battery readout is never a negative value.
++				DIR *psdir = opendir("/sys/class/power_supply");
++				if (psdir) {
++					struct dirent *de;
++					while ((de = readdir(psdir)) != NULL) {
++						if (de->d_name[0] == '.') continue;
++						string probe = string("/sys/class/power_supply/") + de->d_name + "/capacity";
++						FILE *f = fopen(probe.c_str(), "rt");
++						if (!f) continue;
++						char buf[8] = {0};
++						if (fgets(buf, sizeof(buf), f)) {
++							int v = atoi(buf);
++							if (v >= 0 && v <= 100) {
++								lastVal = v;
++								fclose(f);
++								break;
++							}
++						}
++						fclose(f);
++					}
++					closedir(psdir);
++				}
++				if (lastVal < 0)
++					lastVal = 0;
+ 			}
+ #ifdef TW_CUSTOM_BATTERY_PATH
+ 			string status_file = EXPAND(TW_CUSTOM_BATTERY_PATH);

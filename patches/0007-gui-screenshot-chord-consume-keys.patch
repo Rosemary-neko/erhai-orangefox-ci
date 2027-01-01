@@ -1,0 +1,46 @@
+--- a/gui/gui.cpp
++++ b/gui/gui.cpp
+@@ -485,6 +485,14 @@
+ 		else
+ 			kb->KeyUp(KEY_BACK);
+ 	} else if (ev.value != 0) {
++		// Auto-repeat event (value 2): just let the hold handler run. Feeding
++		// repeats into KeyDown reset the hold timer and re-fired single-key
++		// actions, which is why the power+volume-down screenshot chord was
++		// unreliable on this device.
++		if (ev.value == 2) {
++			processHoldAndRepeat();
++			return true;
++		}
+ 		// This is a key press
+ #ifdef TW_USE_KEY_CODE_TOUCH_SYNC
+ 		if (ev.code == TW_USE_KEY_CODE_TOUCH_SYNC) {
+@@ -494,10 +502,24 @@
+ 		}
+ #endif
+ 		if (kb->KeyDown(ev.code) >= 0) {
+-			// Key repeat is enabled for this key
+-			key_status = KS_KEY_PRESSED;
+-			touch_status = TS_NONE;
+-			gettimeofday(&touchStart, NULL);
++			// Power + Volume-Down = screenshot. Fire on the second key-down so
++			// it does not depend on the hold timer, and consume both releases
++			// so the single POWER action (reboot overlay) never runs.
++			if (kb->AreKeysPressed(KEY_VOLUMEDOWN, KEY_POWER)) {
++				LOGEVENT("screenshot chord: POWER + VOLUMEDOWN\n");
++				GUIAction::screenshotImpl("");
++				DataManager::Vibrate("tw_button_vibrate");
++				g_suppress_power_toggle_until_ms = nowMs() + 1000;
++				kb->ConsumeKeyRelease(KEY_POWER);
++				kb->ConsumeKeyRelease(KEY_VOLUMEDOWN);
++				key_status = KS_NONE;
++				touch_status = TS_NONE;
++			} else {
++				// Key repeat is enabled for this key
++				key_status = KS_KEY_PRESSED;
++				touch_status = TS_NONE;
++				gettimeofday(&touchStart, NULL);
++			}
+ 		} else {
+ 			key_status = KS_NONE;
+ 			touch_status = TS_NONE;

@@ -1,0 +1,30 @@
+--- a/gui/pages.cpp
++++ b/gui/pages.cpp
+@@ -206,9 +206,24 @@
+ int LoadAttrInt(xml_node<>* element, const char* attrname, int defaultvalue)
+ {
+ 	string value = LoadAttrString(element, attrname);
+-	// resolve variables
+-	DataManager::GetValue(value, value);
+-	return value.empty() ? defaultvalue : atoi(value.c_str());
++	if (value.empty())
++		return defaultvalue;
++	// Strings that mention a %var% reference are expanded with gui_parse_text
++	// so expressions like "%tile_x1%+44" work; plain names still go through
++	// DataManager::GetValue so magic values keep their existing meaning.
++	if (value.find('%') != string::npos)
++		value = gui_parse_text(value);
++	else
++		DataManager::GetValue(value, value);
++	if (value.empty())
++		return defaultvalue;
++	size_t op = value.find_first_of("+-");
++	if (op != string::npos && op > 0) {
++		int a = atoi(value.substr(0, op).c_str());
++		int b = atoi(value.substr(op + 1).c_str());
++		return value[op] == '+' ? a + b : a - b;
++	}
++	return atoi(value.c_str());
+ }
+ 
+ // A bare "NN%" literal (not a %var% reference) means a percentage of the

@@ -73,6 +73,16 @@ jobs:
           chmod 755 "$GITHUB_WORKSPACE/fox/device/oneplus/erhai/recovery/root/system/bin/erhai-ota"
           file erhai-ota
 
+      - name: Cross-compile erhai-tile helper (arm64 static)
+        run: |
+          cd tools/erhai-tile
+          CGO_ENABLED=0 GOOS=android GOARCH=arm64 \
+            go build -trimpath -ldflags="-s -w" -o erhai-tile .
+          mkdir -p "$GITHUB_WORKSPACE/fox/device/oneplus/erhai/recovery/root/system/bin"
+          cp erhai-tile "$GITHUB_WORKSPACE/fox/device/oneplus/erhai/recovery/root/system/bin/erhai-tile"
+          chmod 755 "$GITHUB_WORKSPACE/fox/device/oneplus/erhai/recovery/root/system/bin/erhai-tile"
+          file erhai-tile
+
       # .repo holds ~25-35 GB of git metadata for fox_16.0; the build does not
       # need it once the device tree and patches are in place.
       - name: Prune .repo and sync metadata
@@ -148,6 +158,8 @@ jobs:
           chk twres/themes/accent.xml
           chk twres/themes/navbar.xml
           chk twres/pages/templates/templates.xml
+          chk system/bin/erhai-ota
+          chk system/bin/erhai-tile
           exit $fail
 
       - name: Collect artifacts
@@ -159,6 +171,7 @@ jobs:
           cp -v "$OUT/recovery.img" "$GITHUB_WORKSPACE/artifacts/" 2>/dev/null || true
           cp -v "$OUT"/OrangeFox-*.zip "$GITHUB_WORKSPACE/artifacts/" 2>/dev/null || true
           cp -v "$OUT/recovery/root/system/bin/erhai-ota" "$GITHUB_WORKSPACE/artifacts/" 2>/dev/null || true
+          cp -v "$OUT/recovery/root/system/bin/erhai-tile" "$GITHUB_WORKSPACE/artifacts/" 2>/dev/null || true
 
       - name: Upload artifacts
         if: always()

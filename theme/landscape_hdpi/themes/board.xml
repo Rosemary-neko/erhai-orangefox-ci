@@ -18,6 +18,8 @@
 		<image name="rp_ic_bolt" filename="SVG/Icons/bolt.svg" retainaspect="1" scale="1.40" tint="#72A1BF"/>
 		<shape name="rp_card_full" color="#171A20E0" radius="36" w="2176" h="2028"/>
 		<shape name="rp_tile" color="#171A20E0" radius="32" w="672" h="420"/>
+		<shape name="rp_tile_w" color="#171A20E0" radius="32" w="1184" h="448"/>
+		<shape name="rp_tile_s" color="#171A20E0" radius="32" w="448" h="448"/>
 
 		<image name="rp_t_psystem" filename="SVG/Icons/power_off.svg" retainaspect="1" scale="2.20" tint="#72A1BF"/>
 		<image name="rp_t_restart" filename="SVG/Icons/restart.svg" retainaspect="1" scale="2.20" tint="#72A1BF"/>

@@ -1,0 +1,183 @@
+--- a/gui/resources.hpp
++++ b/gui/resources.hpp
+@@ -104,6 +104,15 @@
+ 	ImageResource(xml_node<>* node);
+ 	virtual ~ImageResource();
+ 
++	// Deferred loading for pictures that come from the user storage.
++	// A <image filename="/sdcard/...png"> resource is parsed long before
++	// /sdcard is mounted, so reading it eagerly always fails on cold boot.
++	// Such resources keep their path and are decoded on first use instead.
++	bool IsDeferredFile() const { return !mFilePath.empty(); }
++
++	// Decode the deferred picture now (returns true when a surface exists).
++	bool LoadDeferred();
++
+ public:
+ 	gr_surface GetResource() { return mSurface; }
+ 	int GetWidth() { return gr_get_width(mSurface); }
+@@ -111,6 +120,13 @@
+ 
+ protected:
+ 	gr_surface mSurface;
++	std::string mFilePath;
++	float mScale = 1.0f;
++	COLOR mTint;
++	bool mHasTint = false;
++	bool mRetainAspect = false;
++	long long mFileMtime = 0;
++	long long mNextProbeMs = 0;
+ };
+ 
+ class AnimationResource : public Resource
+--- a/gui/resources.cpp
++++ b/gui/resources.cpp
+@@ -23,6 +23,8 @@
+ #include <stdlib.h>
+ #include <string.h>
+ #include <unistd.h>
++#include <sys/stat.h>
++#include <time.h>
+ 
+ #include <string>
+ #include <sstream>
+@@ -232,6 +234,9 @@
+ 	gr_surface temp_surface = nullptr;
+ 
+ 	mSurface = NULL;
++	mScale = 1.0f;
++	mHasTint = false;
++	mRetainAspect = false;
+ 	if (!node) {
+ 		LOGERR("ImageResource node is NULL\n");
+ 		return;
+@@ -246,11 +251,28 @@
+ 
+ 	bool retain_aspect = (node->first_attribute("retainaspect") != NULL);
+ 	float scale = LoadAttrFloat(node, "scale", 1.0);
++
++	// Pictures stored on the user storage (/sdcard, /data/media/0, ...) are not
++	// readable yet when the theme is parsed (the data partition has not been
++	// mounted/decrypted at that point), so remember the path and let GUIImage
++	// decode it on first render instead of failing here forever.
++	if (!file.empty() && file[0] == '/') {
++		mFilePath = file;
++		mScale = scale;
++		mTint = COLOR(255, 255, 255, 255);
++		mHasTint = false;
++		mRetainAspect = retain_aspect;
++		LOGINFO("Resource: deferring external image %s until first use\n", file.c_str());
++		return;
++	}
++
+ 	// the value does not matter, if retainaspect is present, we assume that we want to retain it
+ 	LoadImage(pZip, file, &temp_surface, scale);
+ 
+ 	bool found_color_attr = false;
+ 	COLOR color = LoadAttrColor(node, "tint", &found_color_attr);
++	mHasTint = found_color_attr;
++	mTint = color;
+ 
+ 	if (found_color_attr && temp_surface) {
+ 		GGLSurface *surface = (GGLSurface*)temp_surface;
+@@ -468,6 +490,66 @@
+ }
+ // [/f/d]
+ 
++bool ImageResource::LoadDeferred()
++{
++	if (mFilePath.empty())
++		return mSurface != NULL;
++
++	long long now_ms = (long long)time(NULL) * 1000LL;
++
++	if (mSurface) {
++		// The user may have replaced the picture (the tile picker writes a new
++		// tileN.png): refresh when the file's mtime changed. Only stat once a
++		// second so this stays cheap when called from every frame.
++		if (now_ms < mNextProbeMs)
++			return true;
++		mNextProbeMs = now_ms + 1000;
++		struct stat st;
++		if (stat(mFilePath.c_str(), &st) == 0 && (long long)st.st_mtime != mFileMtime) {
++			res_free_surface(mSurface);
++			mSurface = NULL;
++		} else {
++			return true;
++		}
++	}
++
++	// Throttle the retry while the file is still missing (storage mounting).
++	if (now_ms < mNextProbeMs)
++		return false;
++	mNextProbeMs = now_ms + 3000;
++
++	gr_surface temp_surface = NULL;
++	LoadImage(NULL, mFilePath, &temp_surface, mScale);
++	if (!temp_surface) {
++		static std::string last_failed;
++		if (last_failed != mFilePath) {
++			LOGINFO("Resource: external image %s not readable yet\n", mFilePath.c_str());
++			last_failed = mFilePath;
++		}
++		return false;
++	}
++
++	if (mHasTint) {
++		GGLSurface *surface = (GGLSurface*)temp_surface;
++		int size = surface->width * surface->height;
++		uint32_t *data = (uint32_t *)surface->data;
++		const uint32_t tint_rgb = (mTint.blue << 16) | (mTint.green << 8) | mTint.red;
++		for (int i = 0; i < size; i++) {
++			uint8_t alpha = (*(data + i) >> 24) & 0xFF;
++			if (alpha > 0)
++				*(data + i) = (alpha << 24) | tint_rgb;
++		}
++	}
++
++	struct stat st;
++	if (stat(mFilePath.c_str(), &st) == 0)
++		mFileMtime = (long long)st.st_mtime;
++	CheckAndScaleImage(temp_surface, &mSurface, mRetainAspect);
++	LOGINFO("Resource: external image %s loaded (%dx%d)\n", mFilePath.c_str(),
++			(int)gr_get_width(mSurface), (int)gr_get_height(mSurface));
++	return mSurface != NULL;
++}
++
+ ImageResource::~ImageResource()
+ {
+ 	if (mSurface)
+@@ -644,7 +726,10 @@
+ 		else if (type == "image")
+ 		{
+ 			ImageResource* res = new ImageResource(child, pZip);
+-			if (res && res->GetResource())
++			// A deferring resource has no surface yet (the file lives on user
++			// storage which is not mounted while the theme is parsed); it must
++			// stay registered so GUIImage can decode it on first render.
++			if (res && (res->GetResource() || res->IsDeferredFile()))
+ 				mImages.push_back(res);
+ 			else {
+ 				error = true;
+--- a/gui/image.cpp
++++ b/gui/image.cpp
+@@ -87,6 +87,19 @@
+ 	if (!isConditionTrue())
+ 		return 0;
+ 
++	// External pictures are decoded lazily: the theme is parsed before /data is
++	// mounted, so /sdcard/Fox/tiles/*.png cannot be read at load time. Try again
++	// here; while the file is still missing draw nothing and report success so
++	// the UI does not log a render failure every frame.
++	if (mImage && mImage->IsDeferredFile()) {
++		// Deferred pictures are decoded (and refreshed when the file changes)
++		// here, on first render and after the user replaces the picture.
++		if (!mImage->LoadDeferred())
++			return 0;
++		mRenderW = mImage->GetWidth();
++		mRenderH = mImage->GetHeight();
++	}
++
+ 	if (isHighlighted && mHighlightImage && mHighlightImage->GetResource()) {
+ 		gr_blit(mHighlightImage->GetResource(), 0, 0, mRenderW, mRenderH, mRenderX, mRenderY);
+ 		return 0;

@@ -12,6 +12,37 @@
 		<variable name="tw_bg_blur" value="0" persist="1"/>
 		<variable name="tw_bg_boost" value="0" persist="1"/>
 		<variable name="tw_bg_veil" value="0" persist="1"/>
+		<!-- Tile pictures: picked from /sdcard, cropped to the tile size by
+		     erhai-tile and always stored as /sdcard/Fox/tiles/tileN.png. -->
+		<variable name="bg_pick_ext" value=".png;.jpg;.jpeg" persist="1"/>
+		<variable name="tile_pick_ext" value=".png;.jpg;.jpeg" persist="1"/>
+		<variable name="tile_pick_path" value="/sdcard" persist="1"/>
+		<variable name="tile_pick_file" value="" persist="1"/>
+		<variable name="tile_pick_sel" value="" persist="1"/>
+		<variable name="tile_target" value="1" persist="1"/>
+		<!-- 0 = solid colour, 1 = picture strip on top, 2 = full-bleed picture -->
+		<variable name="tile_skin" value="1" persist="1"/>
+		<!-- Tile position (top-left) in the 3392x2400 canvas. Adjustable from
+		     Settings > 磁贴排版 (moves in 32px steps, then reloads the theme). -->
+		<variable name="tile_x1" value="1152" persist="1"/>
+		<variable name="tile_x2" value="2368" persist="1"/>
+		<variable name="tile_x3" value="2864" persist="1"/>
+		<variable name="tile_x4" value="1152" persist="1"/>
+		<variable name="tile_x5" value="1632" persist="1"/>
+		<variable name="tile_x6" value="2112" persist="1"/>
+		<variable name="tile_x7" value="1152" persist="1"/>
+		<variable name="tile_x8" value="2368" persist="1"/>
+		<variable name="tile_x9" value="2864" persist="1"/>
+		<variable name="tile_y1" value="132" persist="1"/>
+		<variable name="tile_y2" value="132" persist="1"/>
+		<variable name="tile_y3" value="132" persist="1"/>
+		<variable name="tile_y4" value="612" persist="1"/>
+		<variable name="tile_y5" value="612" persist="1"/>
+		<variable name="tile_y6" value="612" persist="1"/>
+		<variable name="tile_y7" value="1092" persist="1"/>
+		<variable name="tile_y8" value="1092" persist="1"/>
+		<variable name="tile_y9" value="1092" persist="1"/>
+		<!-- 0 = wide 1184x448, 1 = square 448x448 -->
 		
 		<!-- OrangeFox vars -->
 		<variable name="ota_back_file" value="0"/>
