@@ -344,15 +344,9 @@
 				<placement x="1200" y="573"/>
 				<image resource="rp_ic_batt"/>
 			</image>
-			<image>
-				<condition var1="rp_mode" var2="0"/>
-				<condition var1="charging_now" var2="1"/>
-				<placement x="1290" y="573"/>
-				<image resource="rp_ic_bolt"/>
-			</image>
 			<text>
 				<condition var1="rp_mode" var2="0"/>
-				<placement x="1268" y="592"/>
+				<placement x="1272" y="590"/>
 				<font resource="body1" color="%text_secondary%"/>
 				<text>电量</text>
 			</text>

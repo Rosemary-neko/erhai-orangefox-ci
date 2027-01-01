@@ -126,11 +126,6 @@
 				<image resource="actionbar_settings"/>
 			</image>
 
-			<text style="caption">
-				<condition var1="rp_mode" var2="3"/>
-				<placement x="%gl_text_x%" y="%row4_1_y%"/>
-				<text>当前：硬件状态</text>
-			</text>
 
 			<template name="gestures"/>
 
@@ -1351,6 +1346,11 @@
 				</listitem>
 			</listbox>
 
+			<text style="caption">
+				<condition var1="rp_mode" var2="3"/>
+				<placement x="%gl_text_x%" y="%row4_1_y%"/>
+				<text>当前：硬件状态</text>
+			</text>
 			<text style="caption">
 				<condition var1="rp_mode" var2="0"/>
 				<placement x="%gl_text_x%" y="%row4_1_y%"/>
