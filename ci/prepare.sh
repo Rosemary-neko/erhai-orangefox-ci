@@ -37,6 +37,28 @@ if [ -d "$REPO/theme/landscape_hdpi" ]; then
     fi
 fi
 
+# 2b. theme fonts
+#
+# Tsukushi A Maru (筑紫A丸) ships as the default UI font. Soong's copyTheme()
+# copies gui/theme/common/fonts/ verbatim into $OUT/recovery/root/twres/fonts/,
+# so dropping the TTFs here is enough for them to end up next to Roboto etc.
+mkdir -p "$SRC/bootable/recovery/gui/theme/common/fonts"
+cp -a "$REPO/theme/fonts/." "$SRC/bootable/recovery/gui/theme/common/fonts/"
+
+# 2c. zh_CN language override
+#
+# The stock extra-languages/languages/zh_CN.xml pins all 28 UI font resources
+# to wqy-microhei.ttf with <resource type="fontoverride">. ResourceManager
+# applies those overrides after the theme's font.xml, so in Chinese every font
+# pick in Customise > Fonts was silently replaced by wqy-microhei. Our copy
+# keeps only the two overrides that must stay pinned (the console and the
+# about page) and leaves the rest of the UI to themes/font.xml.
+if [ -f "$REPO/theme/languages/zh_CN.xml" ]; then
+    mkdir -p "$SRC/bootable/recovery/gui/theme/extra-languages/languages"
+    cp -a "$REPO/theme/languages/zh_CN.xml" \
+        "$SRC/bootable/recovery/gui/theme/extra-languages/languages/zh_CN.xml"
+fi
+
 # 3. recovery patches
 if [ -d "$REPO/patches" ]; then
     for p in "$REPO"/patches/*.patch; do

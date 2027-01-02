@@ -6,7 +6,7 @@
 				<condition var1="key_numbar" op="!=" var2="1"/>
 				<condition var1="tw_hide_kb" var2="0"/>
 				<placement x="0" y="%keyboard_terminal_y%" w="%screen_w%" h="110"/>
-				<background color="%keyboard_bg%"/>
+				<background color="%keyboard_terminal_bg%"/>
 				<key-alphanumeric color="%keyboard_bg%" font="keylabel-bold" textcolor="%text%"/>
 				<key-other color="%keyboard_bg%" font="keylabel-bold" textcolor="%text_light%"/>
 				<longpress font="keylabel-bold" textcolor="%text_light%" x="12" y="0"/>
@@ -28,7 +28,7 @@
 				<condition var1="key_numbar" var2="1"/>
 				<condition var1="tw_hide_kb" var2="0"/>
 				<placement x="0" y="%keyboard_term_num_y%" w="%screen_w%" h="110"/>
-				<background color="%keyboard_bg%"/>
+				<background color="%keyboard_terminal_bg%"/>
 				<key-alphanumeric color="%keyboard_bg%" font="keylabel-bold" textcolor="%text%"/>
 				<key-other color="%keyboard_bg%" font="keylabel-bold" textcolor="%text_light%"/>
 				<longpress font="keylabel-bold" textcolor="%text_light%" x="12" y="0"/>
@@ -144,7 +144,7 @@
 				<condition var1="key_numbar" op="!=" var2="1"/>
 				<condition var1="tw_hide_kb" var2="0"/>
 				<placement x="0" y="%keyboard_terminal_y%" w="3392" h="110"/>
-				<background color="%keyboard_bg%"/>
+				<background color="%keyboard_terminal_bg%"/>
 				<key-alphanumeric color="%keyboard_bg%" font="keylabel-bold" textcolor="%text%"/>
 				<key-other color="%keyboard_bg%" font="keylabel-bold" textcolor="%text_light%"/>
 				<longpress font="keylabel-bold" textcolor="%text_light%" x="12" y="0"/>
@@ -166,7 +166,7 @@
 				<condition var1="key_numbar" var2="1"/>
 				<condition var1="tw_hide_kb" var2="0"/>
 				<placement x="0" y="%keyboard_term_num_y%" w="3392" h="110"/>
-				<background color="%keyboard_bg%"/>
+				<background color="%keyboard_terminal_bg%"/>
 				<key-alphanumeric color="%keyboard_bg%" font="keylabel-bold" textcolor="%text%"/>
 				<key-other color="%keyboard_bg%" font="keylabel-bold" textcolor="%text_light%"/>
 				<longpress font="keylabel-bold" textcolor="%text_light%" x="12" y="0"/>
@@ -192,7 +192,7 @@
 				<condition var1="key_numbar" var2="1"/>
 				<condition var1="tw_hide_kb" var2="0"/>
 				<placement x="0" y="%keyboard_num_y%" w="3392" h="133"/>
-				<background color="%keyboard_bg%"/>
+				<background color="%keyboard_terminal_bg%"/>
 				<key-alphanumeric color="%keyboard_bg%" font="keylabel" textcolor="%text%"/>
 				<highlight color="%keyboard_hl%"/>
 				<layout1>
@@ -203,8 +203,15 @@
 
 			<keyboard>
 				<condition var1="tw_hide_kb" var2="0"/>
-				<placement x="0" y="%keyboard_y%" w="3392"/>
-				<background color="%keyboard_bg%"/>
+				<!-- h must be given: LoadPlacement leaves mRenderH at 0 when
+				     it is omitted, and GUIKeyboard then fills a 0px-high
+				     background and HitTestKey rejects every touch
+				     (IsInRegion needs y < mRenderY + mActionH), so the
+				     terminal keys would be neither painted nor tappable.
+				     644 = the tallest layout, four rows of 161 (layout1 is
+				     4 x 160 = 640). -->
+				<placement x="0" y="%keyboard_y%" w="3392" h="644"/>
+				<background color="%keyboard_terminal_bg%"/>
 				<key-alphanumeric color="%keyboard_bg%" font="keylabel" textcolor="%text%"/>
 				<key-other color="%keyboard_bg%" font="keylabel-bold" textcolor="%text_light%"/>
 				<longpress font="keylabel-longpress" textcolor="%text_light%" x="18" y="14"/>
@@ -251,7 +258,7 @@
 				</layout4>
 			</keyboard>
 
-			<fill color="%keyboard_bg%">
+			<fill color="%keyboard_terminal_bg%">
 				<condition var1="tw_hide_kb" var2="0"/>
 				<placement x="0" y="%row_nav_y%" w="3392" h="%nav_h%"/>
 			</fill>

@@ -1,0 +1,22 @@
+--- a/gui/text.cpp
++++ b/gui/text.cpp
+@@ -101,6 +101,19 @@
+ 		}
+ 	}
+ 
++	// Optional maxwidth="NNN" attribute: an explicit cap on the rendered text
++	// width in canvas pixels (%var% is expanded by LoadAttrInt). When set,
++	// gr_textEx_scaleW shrinks the font size until the text fits that width
++	// instead of running over the layout. autofit="1" forces the shrinking on
++	// (even for a <noscaling/> text). The placement w is deliberately not used
++	// as a cap so existing pages keep their behaviour; when neither attribute
++	// is present nothing changes.
++	int attrMaxWidth = LoadAttrInt(node, "maxwidth", 0);
++	if (attrMaxWidth > 0)
++		maxWidth = (unsigned)attrMaxWidth;
++	if (LoadAttrInt(node, "autofit", 0) != 0 && maxWidth > 0)
++		scaleWidth = true;
++
+ 	// Simple way to check for static state
+ 	mLastValue = gui_parse_text(mText);
+ 	if (mLastValue != mText)   mIsStatic = 0;

@@ -46,8 +46,20 @@
 		<variable name="tile_y7" value="1092" persist="1"/>
 		<variable name="tile_y8" value="1092" persist="1"/>
 		<variable name="tile_y9" value="1092" persist="1"/>
-		<!-- 0 = wide 1184x448, 1 = square 448x448 -->
-		
+		<!-- Tile card size per tile, same meaning as the erhai-tile -size
+		     switch and mirrored in /sdcard/Fox/tiles/tileN.size:
+		     0 = square 448x448, 1 = wide 1184x448, 2 = tall 448x720.
+		     Defaults reproduce the original mixed layout. -->
+		<variable name="tile_size1" value="1" persist="1"/>
+		<variable name="tile_size2" value="0" persist="1"/>
+		<variable name="tile_size3" value="0" persist="1"/>
+		<variable name="tile_size4" value="0" persist="1"/>
+		<variable name="tile_size5" value="0" persist="1"/>
+		<variable name="tile_size6" value="1" persist="1"/>
+		<variable name="tile_size7" value="1" persist="1"/>
+		<variable name="tile_size8" value="0" persist="1"/>
+		<variable name="tile_size9" value="0" persist="1"/>
+
 		<!-- OrangeFox vars -->
 		<variable name="ota_back_file" value="0"/>
 		<variable name="update_fonts" value="0"/>
@@ -545,6 +557,11 @@
 		<variable name="keyboard_terminal_y" value="%screen_h%-884"/>
 		<variable name="keyboard_num_y" value="%screen_h%-900"/>
 		<variable name="keyboard_term_num_y" value="%screen_h%-992"/>
+		<!-- Terminal keyboards follow the terminal background instead of the
+		     app-wide keyboard colour, so the terminal pane and its keys never
+		     show a mismatched strip under a custom accent / non-Gray style.
+		     Resolved after accent.xml, so it tracks the active accent. -->
+		<variable name="keyboard_terminal_bg" value="%background%"/>
 		
 		<!-- Input fields -->
 		<variable name="input_encr_width" value="696"/>
@@ -642,7 +659,8 @@
 		<!-- Gesture -->
 		<variable name="gst_keyboard_y" value="%keyboard_y%-%ab_h%"/>
 		<variable name="custom_color" value="#72A1BF" persist="1"/>
-		<variable name="gst_line_y" value="%screen_h%-44"/>
+		<!-- 20px from the bottom edge (was 44 -> line hovered too high) -->
+		<variable name="gst_line_y" value="%screen_h%-20"/>
 		
 		<!-- Rows -->
 		<variable name="row0_y" value="240+%cutout_w%"/>

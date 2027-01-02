@@ -1018,12 +1018,15 @@
 			<template name="body_ct"/>
 			<template name="progress_bar"/>
 
+			<image>
+				<image resource="actionbar_encr_ena"/>
+				<placement x="1696" y="343" placement="4"/>
+			</image>
+
 			<text style="text_ab_subtitle">
 				<placement x="%center_x%" y="%centered_title_2%" placement="4"/>
 				<text>{@decrypt_data_trying}</text>
 			</text>
-
-			<template name="action_page_console_big"/>
 
 			<action>
 				<action function="decrypt"/>
@@ -1073,12 +1076,15 @@
 		<page name="reapply_settings">
 			<template name="body_ct"/>
 
+			<image>
+				<image resource="actionbar_encr_dis"/>
+				<placement x="%center_x%" y="%centered_title_1%" placement="4"/>
+			</image>
+
 			<text style="text_ab_subtitle">
 				<placement x="%center_x%" y="%centered_title_2%" placement="4"/>
 				<text>{@data_decrypted_reload}</text>
 			</text>
-
-			<template name="action_page_console_big"/>
 		</page>
 
 		<page name="decrypt_users">

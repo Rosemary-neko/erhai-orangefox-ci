@@ -534,448 +534,1963 @@
         </template>
 
         <template name="rp_tiles">
-			<!-- Mixed 3x3 tile layout. Every position comes from tile_xN/tile_yN so
-			     the tile editor can move a card and reload the theme. Skin
-			     (tile_skin): 0 = solid colour, 1 = picture strip on top, 2 = full-bleed
-			     picture. User pictures: /sdcard/Fox/tiles/tileN.png (erhai-tile). -->
-			<!-- tile 1 -->
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x1%" y="%tile_y1%"/>
-				<image resource="rp_tile_w"/>
-			</image>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="2"/>
-				<placement x="%tile_x1%" y="%tile_y1%"/>
-				<image resource="rp_tile_ph1"/>
-			</image>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="1"/>
-				<placement x="%tile_x1%" y="%tile_y1%"/>
-				<image resource="rp_tile_sp1"/>
-			</image>
-			<fill color="#00000099">
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="2"/>
-				<placement x="%tile_x1%" y="%tile_y1%+308" w="1184" h="140"/>
-			</fill>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="0"/>
-				<placement placement="4" x="%tile_x1%+592" y="%tile_y1%+224"/>
-				<image resource="rp_t_psystem"/>
-			</image>
-			<text>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x1%+44" y="%tile_y1%+316"/>
-				<font resource="title" color="%text%"/>
-				<text>重启系统</text>
-			</text>
-			<text>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x1%+44" y="%tile_y1%+384"/>
-				<font resource="body1" color="%text_secondary%"/>
-				<text>Reboot to System</text>
-			</text>
-			<button>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x1%" y="%tile_y1%" w="1184" h="448"/>
-				<highlight color="%highlight_color_full%"/>
-				<fill color="%transparent%"/>
-				<action function="set">tw_back=main</action>
-				<action function="set">tw_action_param=system</action>
-				<action function="page">rebootcheck</action>
-			</button>
-			<!-- tile 2 -->
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x2%" y="%tile_y2%"/>
-				<image resource="rp_tile_s"/>
-			</image>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="2"/>
-				<placement x="%tile_x2%" y="%tile_y2%"/>
-				<image resource="rp_tile_ph2"/>
-			</image>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="1"/>
-				<placement x="%tile_x2%" y="%tile_y2%"/>
-				<image resource="rp_tile_sp2"/>
-			</image>
-			<fill color="#00000099">
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="2"/>
-				<placement x="%tile_x2%" y="%tile_y2%+308" w="448" h="140"/>
-			</fill>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="0"/>
-				<placement placement="4" x="%tile_x2%+224" y="%tile_y2%+224"/>
-				<image resource="rp_t_restart"/>
-			</image>
-			<text>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x2%+44" y="%tile_y2%+316"/>
-				<font resource="title" color="%text%"/>
-				<text>重启 Recovery</text>
-			</text>
-			<text>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x2%+44" y="%tile_y2%+384"/>
-				<font resource="body1" color="%text_secondary%"/>
-				<text>Reboot to Recovery</text>
-			</text>
-			<button>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x2%" y="%tile_y2%" w="448" h="448"/>
-				<highlight color="%highlight_color_full%"/>
-				<fill color="%transparent%"/>
-				<action function="set">tw_back=main</action>
-				<action function="set">tw_action_param=recovery</action>
-				<action function="page">rebootcheck</action>
-			</button>
-			<!-- tile 3 -->
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x3%" y="%tile_y3%"/>
-				<image resource="rp_tile_s"/>
-			</image>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="2"/>
-				<placement x="%tile_x3%" y="%tile_y3%"/>
-				<image resource="rp_tile_ph3"/>
-			</image>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="1"/>
-				<placement x="%tile_x3%" y="%tile_y3%"/>
-				<image resource="rp_tile_sp3"/>
-			</image>
-			<fill color="#00000099">
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="2"/>
-				<placement x="%tile_x3%" y="%tile_y3%+308" w="448" h="140"/>
-			</fill>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="0"/>
-				<placement placement="4" x="%tile_x3%+224" y="%tile_y3%+224"/>
-				<image resource="rp_t_bootldr"/>
-			</image>
-			<text>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x3%+44" y="%tile_y3%+316"/>
-				<font resource="title" color="%text%"/>
-				<text>重启 Bootloader</text>
-			</text>
-			<text>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x3%+44" y="%tile_y3%+384"/>
-				<font resource="body1" color="%text_secondary%"/>
-				<text>Reboot to Bootloader</text>
-			</text>
-			<button>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x3%" y="%tile_y3%" w="448" h="448"/>
-				<highlight color="%highlight_color_full%"/>
-				<fill color="%transparent%"/>
-				<action function="set">tw_back=main</action>
-				<action function="set">tw_action_param=bootloader</action>
-				<action function="page">rebootcheck</action>
-			</button>
-			<!-- tile 4 -->
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x4%" y="%tile_y4%"/>
-				<image resource="rp_tile_s"/>
-			</image>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="2"/>
-				<placement x="%tile_x4%" y="%tile_y4%"/>
-				<image resource="rp_tile_ph4"/>
-			</image>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="1"/>
-				<placement x="%tile_x4%" y="%tile_y4%"/>
-				<image resource="rp_tile_sp4"/>
-			</image>
-			<fill color="#00000099">
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="2"/>
-				<placement x="%tile_x4%" y="%tile_y4%+308" w="448" h="140"/>
-			</fill>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="0"/>
-				<placement placement="4" x="%tile_x4%+224" y="%tile_y4%+224"/>
-				<image resource="rp_t_shot"/>
-			</image>
-			<text>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x4%+44" y="%tile_y4%+316"/>
-				<font resource="title" color="%text%"/>
-				<text>截屏</text>
-			</text>
-			<text>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x4%+44" y="%tile_y4%+384"/>
-				<font resource="body1" color="%text_secondary%"/>
-				<text>保存到 Fox/screenshots</text>
-			</text>
-			<button>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x4%" y="%tile_y4%" w="448" h="448"/>
-				<highlight color="%highlight_color_full%"/>
-				<fill color="%transparent%"/>
-				<action function="screenshot"/>
-			</button>
-			<!-- tile 5 -->
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x5%" y="%tile_y5%"/>
-				<image resource="rp_tile_s"/>
-			</image>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="2"/>
-				<placement x="%tile_x5%" y="%tile_y5%"/>
-				<image resource="rp_tile_ph5"/>
-			</image>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="1"/>
-				<placement x="%tile_x5%" y="%tile_y5%"/>
-				<image resource="rp_tile_sp5"/>
-			</image>
-			<fill color="#00000099">
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="2"/>
-				<placement x="%tile_x5%" y="%tile_y5%+308" w="448" h="140"/>
-			</fill>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="0"/>
-				<placement placement="4" x="%tile_x5%+224" y="%tile_y5%+224"/>
-				<image resource="rp_t_style"/>
-			</image>
-			<text>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x5%+44" y="%tile_y5%+316"/>
-				<font resource="title" color="%text%"/>
-				<text>重载主题</text>
-			</text>
-			<text>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x5%+44" y="%tile_y5%+384"/>
-				<font resource="body1" color="%text_secondary%"/>
-				<text>应用当前界面设置</text>
-			</text>
-			<button>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x5%" y="%tile_y5%" w="448" h="448"/>
-				<highlight color="%highlight_color_full%"/>
-				<fill color="%transparent%"/>
-				<action function="reload"/>
-			</button>
-			<!-- tile 6 -->
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x6%" y="%tile_y6%"/>
-				<image resource="rp_tile_w"/>
-			</image>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="2"/>
-				<placement x="%tile_x6%" y="%tile_y6%"/>
-				<image resource="rp_tile_ph6"/>
-			</image>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="1"/>
-				<placement x="%tile_x6%" y="%tile_y6%"/>
-				<image resource="rp_tile_sp6"/>
-			</image>
-			<fill color="#00000099">
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="2"/>
-				<placement x="%tile_x6%" y="%tile_y6%+308" w="1184" h="140"/>
-			</fill>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="0"/>
-				<placement placement="4" x="%tile_x6%+592" y="%tile_y6%+224"/>
-				<image resource="rp_t_term"/>
-			</image>
-			<text>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x6%+44" y="%tile_y6%+316"/>
-				<font resource="title" color="%text%"/>
-				<text>控制台</text>
-			</text>
-			<text>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x6%+44" y="%tile_y6%+384"/>
-				<font resource="body1" color="%text_secondary%"/>
-				<text>查看完整运行日志</text>
-			</text>
-			<button>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x6%" y="%tile_y6%" w="1184" h="448"/>
-				<highlight color="%highlight_color_full%"/>
-				<fill color="%transparent%"/>
-				<action function="page">console</action>
-			</button>
-			<!-- tile 7 -->
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x7%" y="%tile_y7%"/>
-				<image resource="rp_tile_w"/>
-			</image>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="2"/>
-				<placement x="%tile_x7%" y="%tile_y7%"/>
-				<image resource="rp_tile_ph7"/>
-			</image>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="1"/>
-				<placement x="%tile_x7%" y="%tile_y7%"/>
-				<image resource="rp_tile_sp7"/>
-			</image>
-			<fill color="#00000099">
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="2"/>
-				<placement x="%tile_x7%" y="%tile_y7%+308" w="1184" h="140"/>
-			</fill>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="0"/>
-				<placement placement="4" x="%tile_x7%+592" y="%tile_y7%+224"/>
-				<image resource="rp_t_mount"/>
-			</image>
-			<text>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x7%+44" y="%tile_y7%+316"/>
-				<font resource="title" color="%text%"/>
-				<text>挂载管理</text>
-			</text>
-			<text>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x7%+44" y="%tile_y7%+384"/>
-				<font resource="body1" color="%text_secondary%"/>
-				<text>挂载 / 卸载分区</text>
-			</text>
-			<button>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x7%" y="%tile_y7%" w="1184" h="448"/>
-				<highlight color="%highlight_color_full%"/>
-				<fill color="%transparent%"/>
-				<action function="page">mount</action>
-			</button>
-			<!-- tile 8 -->
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x8%" y="%tile_y8%"/>
-				<image resource="rp_tile_s"/>
-			</image>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="2"/>
-				<placement x="%tile_x8%" y="%tile_y8%"/>
-				<image resource="rp_tile_ph8"/>
-			</image>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="1"/>
-				<placement x="%tile_x8%" y="%tile_y8%"/>
-				<image resource="rp_tile_sp8"/>
-			</image>
-			<fill color="#00000099">
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="2"/>
-				<placement x="%tile_x8%" y="%tile_y8%+308" w="448" h="140"/>
-			</fill>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="0"/>
-				<placement placement="4" x="%tile_x8%+224" y="%tile_y8%+224"/>
-				<image resource="rp_t_wipe"/>
-			</image>
-			<text>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x8%+44" y="%tile_y8%+316"/>
-				<font resource="title" color="%text%"/>
-				<text>清除分区</text>
-			</text>
-			<text>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x8%+44" y="%tile_y8%+384"/>
-				<font resource="body1" color="%text_secondary%"/>
-				<text>格式化 Data / Cache</text>
-			</text>
-			<button>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x8%" y="%tile_y8%" w="448" h="448"/>
-				<highlight color="%highlight_color_full%"/>
-				<fill color="%transparent%"/>
-				<action function="page">wipe</action>
-			</button>
-			<!-- tile 9 -->
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x9%" y="%tile_y9%"/>
-				<image resource="rp_tile_s"/>
-			</image>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="2"/>
-				<placement x="%tile_x9%" y="%tile_y9%"/>
-				<image resource="rp_tile_ph9"/>
-			</image>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="1"/>
-				<placement x="%tile_x9%" y="%tile_y9%"/>
-				<image resource="rp_tile_sp9"/>
-			</image>
-			<fill color="#00000099">
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="2"/>
-				<placement x="%tile_x9%" y="%tile_y9%+308" w="448" h="140"/>
-			</fill>
-			<image>
-				<condition var1="rp_mode" var2="2"/>
-				<condition var1="tile_skin" var2="0"/>
-				<placement placement="4" x="%tile_x9%+224" y="%tile_y9%+224"/>
-				<image resource="rp_t_adv"/>
-			</image>
-			<text>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x9%+44" y="%tile_y9%+316"/>
-				<font resource="title" color="%text%"/>
-				<text>高级工具</text>
-			</text>
-			<text>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x9%+44" y="%tile_y9%+384"/>
-				<font resource="body1" color="%text_secondary%"/>
-				<text>终端 / 分区 / 修复</text>
-			</text>
-			<button>
-				<condition var1="rp_mode" var2="2"/>
-				<placement x="%tile_x9%" y="%tile_y9%" w="448" h="448"/>
-				<highlight color="%highlight_color_full%"/>
-				<fill color="%transparent%"/>
-				<action function="page">advanced</action>
-			</button>
+	<!-- Action tiles. Every position comes from tile_xN/tile_yN, the
+	     card shape from tile_sizeN (0 = square 448x448, 1 = wide
+	     1184x448, 2 = tall 448x720) and the skin from tile_skin
+	     (0 = solid colour, 1 = picture strip on top, 2 = full-bleed picture).
+	     Both are edited in Settings > 磁贴排版 / 磁贴图片. User pictures:
+	     /sdcard/Fox/tiles/tileN.png (+ tileN_s.png strip), written by
+	     erhai-tile at the matching tile size. -->
+	<action>
+		<condition var1="fileexists" op="!=" var2="/sdcard/Fox/tiles/.tilesize1"/>
+		<condition var1="tw_action_thread_running" op="!=" var2="1"/>
+		<condition var1="fileexists" var2="/sdcard/Fox/tiles"/>
+		<action function="cmd">/system/bin/erhai-tile -rebuild -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+	</action>
+	<!-- tile 1 · 重启系统 -->
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size1" var2="0"/>
+		<placement x="%tile_x1%" y="%tile_y1%"/>
+		<image resource="rp_tile_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size1" var2="1"/>
+		<placement x="%tile_x1%" y="%tile_y1%"/>
+		<image resource="rp_tile_w"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size1" var2="2"/>
+		<placement x="%tile_x1%" y="%tile_y1%"/>
+		<image resource="rp_tile_t"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x1%" y="%tile_y1%"/>
+		<image resource="rp_tile_ph1"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="1"/>
+		<placement x="%tile_x1%" y="%tile_y1%"/>
+		<image resource="rp_tile_sp1"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<condition var1="tile_size1" var2="0"/>
+		<placement x="%tile_x1%" y="%tile_y1%+308"/>
+		<image resource="rp_tile_mask_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<condition var1="tile_size1" var2="1"/>
+		<placement x="%tile_x1%" y="%tile_y1%+308"/>
+		<image resource="rp_tile_mask_w"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<condition var1="tile_size1" var2="2"/>
+		<placement x="%tile_x1%" y="%tile_y1%+580"/>
+		<image resource="rp_tile_mask_t"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size1" var2="0"/>
+		<placement placement="4" x="%tile_x1%+224" y="%tile_y1%+160"/>
+		<image resource="rp_badge_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size1" var2="0"/>
+		<placement placement="4" x="%tile_x1%+224" y="%tile_y1%+160"/>
+		<image resource="rp_t_psystem"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size1" var2="1"/>
+		<placement placement="4" x="%tile_x1%+592" y="%tile_y1%+160"/>
+		<image resource="rp_badge_w"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size1" var2="1"/>
+		<placement placement="4" x="%tile_x1%+592" y="%tile_y1%+160"/>
+		<image resource="rp_t_psystem"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size1" var2="2"/>
+		<placement placement="4" x="%tile_x1%+224" y="%tile_y1%+276"/>
+		<image resource="rp_badge_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size1" var2="2"/>
+		<placement placement="4" x="%tile_x1%+224" y="%tile_y1%+276"/>
+		<image resource="rp_t_psystem"/>
+	</image>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size1" var2="0"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x1%+44" y="%tile_y1%+316"/>
+		<font resource="menu" color="#FFFFFF"/>
+		<text>重启系统</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size1" var2="0"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x1%+44" y="%tile_y1%+316"/>
+		<font resource="menu" color="%text%"/>
+		<text>重启系统</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size1" var2="0"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x1%+44" y="%tile_y1%+384"/>
+		<font resource="caption" color="#E9EDF2"/>
+		<text>Reboot to System</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size1" var2="0"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x1%+44" y="%tile_y1%+384"/>
+		<font resource="caption" color="%text_secondary%"/>
+		<text>Reboot to System</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size1" var2="1"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x1%+44" y="%tile_y1%+316"/>
+		<font resource="menu" color="#FFFFFF"/>
+		<text>重启系统</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size1" var2="1"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x1%+44" y="%tile_y1%+316"/>
+		<font resource="menu" color="%text%"/>
+		<text>重启系统</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size1" var2="1"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x1%+44" y="%tile_y1%+384"/>
+		<font resource="caption" color="#E9EDF2"/>
+		<text>Reboot to System</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size1" var2="1"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x1%+44" y="%tile_y1%+384"/>
+		<font resource="caption" color="%text_secondary%"/>
+		<text>Reboot to System</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size1" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x1%+44" y="%tile_y1%+588"/>
+		<font resource="menu" color="#FFFFFF"/>
+		<text>重启系统</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size1" var2="2"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x1%+44" y="%tile_y1%+588"/>
+		<font resource="menu" color="%text%"/>
+		<text>重启系统</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size1" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x1%+44" y="%tile_y1%+656"/>
+		<font resource="caption" color="#E9EDF2"/>
+		<text>Reboot to System</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size1" var2="2"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x1%+44" y="%tile_y1%+656"/>
+		<font resource="caption" color="%text_secondary%"/>
+		<text>Reboot to System</text>
+	</text>
+	<button>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size1" var2="0"/>
+		<placement x="%tile_x1%" y="%tile_y1%" w="448" h="448"/>
+		<highlight color="%highlight_color_full%"/>
+		<fill color="%transparent%"/>
+		<action function="set">tw_back=main</action>
+		<action function="set">tw_action_param=system</action>
+		<action function="page">rebootcheck</action>
+	</button>
+	<button>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size1" var2="1"/>
+		<placement x="%tile_x1%" y="%tile_y1%" w="1184" h="448"/>
+		<highlight color="%highlight_color_full%"/>
+		<fill color="%transparent%"/>
+		<action function="set">tw_back=main</action>
+		<action function="set">tw_action_param=system</action>
+		<action function="page">rebootcheck</action>
+	</button>
+	<button>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size1" var2="2"/>
+		<placement x="%tile_x1%" y="%tile_y1%" w="448" h="720"/>
+		<highlight color="%highlight_color_full%"/>
+		<fill color="%transparent%"/>
+		<action function="set">tw_back=main</action>
+		<action function="set">tw_action_param=system</action>
+		<action function="page">rebootcheck</action>
+	</button>
+	<!-- tile 2 · 重启 Recovery -->
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size2" var2="0"/>
+		<placement x="%tile_x2%" y="%tile_y2%"/>
+		<image resource="rp_tile_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size2" var2="1"/>
+		<placement x="%tile_x2%" y="%tile_y2%"/>
+		<image resource="rp_tile_w"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size2" var2="2"/>
+		<placement x="%tile_x2%" y="%tile_y2%"/>
+		<image resource="rp_tile_t"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x2%" y="%tile_y2%"/>
+		<image resource="rp_tile_ph2"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="1"/>
+		<placement x="%tile_x2%" y="%tile_y2%"/>
+		<image resource="rp_tile_sp2"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<condition var1="tile_size2" var2="0"/>
+		<placement x="%tile_x2%" y="%tile_y2%+308"/>
+		<image resource="rp_tile_mask_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<condition var1="tile_size2" var2="1"/>
+		<placement x="%tile_x2%" y="%tile_y2%+308"/>
+		<image resource="rp_tile_mask_w"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<condition var1="tile_size2" var2="2"/>
+		<placement x="%tile_x2%" y="%tile_y2%+580"/>
+		<image resource="rp_tile_mask_t"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size2" var2="0"/>
+		<placement placement="4" x="%tile_x2%+224" y="%tile_y2%+160"/>
+		<image resource="rp_badge_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size2" var2="0"/>
+		<placement placement="4" x="%tile_x2%+224" y="%tile_y2%+160"/>
+		<image resource="rp_t_restart"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size2" var2="1"/>
+		<placement placement="4" x="%tile_x2%+592" y="%tile_y2%+160"/>
+		<image resource="rp_badge_w"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size2" var2="1"/>
+		<placement placement="4" x="%tile_x2%+592" y="%tile_y2%+160"/>
+		<image resource="rp_t_restart"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size2" var2="2"/>
+		<placement placement="4" x="%tile_x2%+224" y="%tile_y2%+276"/>
+		<image resource="rp_badge_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size2" var2="2"/>
+		<placement placement="4" x="%tile_x2%+224" y="%tile_y2%+276"/>
+		<image resource="rp_t_restart"/>
+	</image>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size2" var2="0"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x2%+44" y="%tile_y2%+316"/>
+		<font resource="menu" color="#FFFFFF"/>
+		<text>重启 Recovery</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size2" var2="0"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x2%+44" y="%tile_y2%+316"/>
+		<font resource="menu" color="%text%"/>
+		<text>重启 Recovery</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size2" var2="0"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x2%+44" y="%tile_y2%+384"/>
+		<font resource="caption" color="#E9EDF2"/>
+		<text>Reboot to Recovery</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size2" var2="0"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x2%+44" y="%tile_y2%+384"/>
+		<font resource="caption" color="%text_secondary%"/>
+		<text>Reboot to Recovery</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size2" var2="1"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x2%+44" y="%tile_y2%+316"/>
+		<font resource="menu" color="#FFFFFF"/>
+		<text>重启 Recovery</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size2" var2="1"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x2%+44" y="%tile_y2%+316"/>
+		<font resource="menu" color="%text%"/>
+		<text>重启 Recovery</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size2" var2="1"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x2%+44" y="%tile_y2%+384"/>
+		<font resource="caption" color="#E9EDF2"/>
+		<text>Reboot to Recovery</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size2" var2="1"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x2%+44" y="%tile_y2%+384"/>
+		<font resource="caption" color="%text_secondary%"/>
+		<text>Reboot to Recovery</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size2" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x2%+44" y="%tile_y2%+588"/>
+		<font resource="menu" color="#FFFFFF"/>
+		<text>重启 Recovery</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size2" var2="2"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x2%+44" y="%tile_y2%+588"/>
+		<font resource="menu" color="%text%"/>
+		<text>重启 Recovery</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size2" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x2%+44" y="%tile_y2%+656"/>
+		<font resource="caption" color="#E9EDF2"/>
+		<text>Reboot to Recovery</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size2" var2="2"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x2%+44" y="%tile_y2%+656"/>
+		<font resource="caption" color="%text_secondary%"/>
+		<text>Reboot to Recovery</text>
+	</text>
+	<button>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size2" var2="0"/>
+		<placement x="%tile_x2%" y="%tile_y2%" w="448" h="448"/>
+		<highlight color="%highlight_color_full%"/>
+		<fill color="%transparent%"/>
+		<action function="set">tw_back=main</action>
+		<action function="set">tw_action_param=recovery</action>
+		<action function="page">rebootcheck</action>
+	</button>
+	<button>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size2" var2="1"/>
+		<placement x="%tile_x2%" y="%tile_y2%" w="1184" h="448"/>
+		<highlight color="%highlight_color_full%"/>
+		<fill color="%transparent%"/>
+		<action function="set">tw_back=main</action>
+		<action function="set">tw_action_param=recovery</action>
+		<action function="page">rebootcheck</action>
+	</button>
+	<button>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size2" var2="2"/>
+		<placement x="%tile_x2%" y="%tile_y2%" w="448" h="720"/>
+		<highlight color="%highlight_color_full%"/>
+		<fill color="%transparent%"/>
+		<action function="set">tw_back=main</action>
+		<action function="set">tw_action_param=recovery</action>
+		<action function="page">rebootcheck</action>
+	</button>
+	<!-- tile 3 · 重启 Bootloader -->
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size3" var2="0"/>
+		<placement x="%tile_x3%" y="%tile_y3%"/>
+		<image resource="rp_tile_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size3" var2="1"/>
+		<placement x="%tile_x3%" y="%tile_y3%"/>
+		<image resource="rp_tile_w"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size3" var2="2"/>
+		<placement x="%tile_x3%" y="%tile_y3%"/>
+		<image resource="rp_tile_t"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x3%" y="%tile_y3%"/>
+		<image resource="rp_tile_ph3"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="1"/>
+		<placement x="%tile_x3%" y="%tile_y3%"/>
+		<image resource="rp_tile_sp3"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<condition var1="tile_size3" var2="0"/>
+		<placement x="%tile_x3%" y="%tile_y3%+308"/>
+		<image resource="rp_tile_mask_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<condition var1="tile_size3" var2="1"/>
+		<placement x="%tile_x3%" y="%tile_y3%+308"/>
+		<image resource="rp_tile_mask_w"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<condition var1="tile_size3" var2="2"/>
+		<placement x="%tile_x3%" y="%tile_y3%+580"/>
+		<image resource="rp_tile_mask_t"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size3" var2="0"/>
+		<placement placement="4" x="%tile_x3%+224" y="%tile_y3%+160"/>
+		<image resource="rp_badge_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size3" var2="0"/>
+		<placement placement="4" x="%tile_x3%+224" y="%tile_y3%+160"/>
+		<image resource="rp_t_bootldr"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size3" var2="1"/>
+		<placement placement="4" x="%tile_x3%+592" y="%tile_y3%+160"/>
+		<image resource="rp_badge_w"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size3" var2="1"/>
+		<placement placement="4" x="%tile_x3%+592" y="%tile_y3%+160"/>
+		<image resource="rp_t_bootldr"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size3" var2="2"/>
+		<placement placement="4" x="%tile_x3%+224" y="%tile_y3%+276"/>
+		<image resource="rp_badge_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size3" var2="2"/>
+		<placement placement="4" x="%tile_x3%+224" y="%tile_y3%+276"/>
+		<image resource="rp_t_bootldr"/>
+	</image>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size3" var2="0"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x3%+44" y="%tile_y3%+316"/>
+		<font resource="menu" color="#FFFFFF"/>
+		<text>重启 Bootloader</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size3" var2="0"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x3%+44" y="%tile_y3%+316"/>
+		<font resource="menu" color="%text%"/>
+		<text>重启 Bootloader</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size3" var2="0"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x3%+44" y="%tile_y3%+384"/>
+		<font resource="caption" color="#E9EDF2"/>
+		<text>Reboot to Bootloader</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size3" var2="0"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x3%+44" y="%tile_y3%+384"/>
+		<font resource="caption" color="%text_secondary%"/>
+		<text>Reboot to Bootloader</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size3" var2="1"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x3%+44" y="%tile_y3%+316"/>
+		<font resource="menu" color="#FFFFFF"/>
+		<text>重启 Bootloader</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size3" var2="1"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x3%+44" y="%tile_y3%+316"/>
+		<font resource="menu" color="%text%"/>
+		<text>重启 Bootloader</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size3" var2="1"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x3%+44" y="%tile_y3%+384"/>
+		<font resource="caption" color="#E9EDF2"/>
+		<text>Reboot to Bootloader</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size3" var2="1"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x3%+44" y="%tile_y3%+384"/>
+		<font resource="caption" color="%text_secondary%"/>
+		<text>Reboot to Bootloader</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size3" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x3%+44" y="%tile_y3%+588"/>
+		<font resource="menu" color="#FFFFFF"/>
+		<text>重启 Bootloader</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size3" var2="2"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x3%+44" y="%tile_y3%+588"/>
+		<font resource="menu" color="%text%"/>
+		<text>重启 Bootloader</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size3" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x3%+44" y="%tile_y3%+656"/>
+		<font resource="caption" color="#E9EDF2"/>
+		<text>Reboot to Bootloader</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size3" var2="2"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x3%+44" y="%tile_y3%+656"/>
+		<font resource="caption" color="%text_secondary%"/>
+		<text>Reboot to Bootloader</text>
+	</text>
+	<button>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size3" var2="0"/>
+		<placement x="%tile_x3%" y="%tile_y3%" w="448" h="448"/>
+		<highlight color="%highlight_color_full%"/>
+		<fill color="%transparent%"/>
+		<action function="set">tw_back=main</action>
+		<action function="set">tw_action_param=bootloader</action>
+		<action function="page">rebootcheck</action>
+	</button>
+	<button>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size3" var2="1"/>
+		<placement x="%tile_x3%" y="%tile_y3%" w="1184" h="448"/>
+		<highlight color="%highlight_color_full%"/>
+		<fill color="%transparent%"/>
+		<action function="set">tw_back=main</action>
+		<action function="set">tw_action_param=bootloader</action>
+		<action function="page">rebootcheck</action>
+	</button>
+	<button>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size3" var2="2"/>
+		<placement x="%tile_x3%" y="%tile_y3%" w="448" h="720"/>
+		<highlight color="%highlight_color_full%"/>
+		<fill color="%transparent%"/>
+		<action function="set">tw_back=main</action>
+		<action function="set">tw_action_param=bootloader</action>
+		<action function="page">rebootcheck</action>
+	</button>
+	<!-- tile 4 · 截屏 -->
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size4" var2="0"/>
+		<placement x="%tile_x4%" y="%tile_y4%"/>
+		<image resource="rp_tile_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size4" var2="1"/>
+		<placement x="%tile_x4%" y="%tile_y4%"/>
+		<image resource="rp_tile_w"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size4" var2="2"/>
+		<placement x="%tile_x4%" y="%tile_y4%"/>
+		<image resource="rp_tile_t"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x4%" y="%tile_y4%"/>
+		<image resource="rp_tile_ph4"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="1"/>
+		<placement x="%tile_x4%" y="%tile_y4%"/>
+		<image resource="rp_tile_sp4"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<condition var1="tile_size4" var2="0"/>
+		<placement x="%tile_x4%" y="%tile_y4%+308"/>
+		<image resource="rp_tile_mask_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<condition var1="tile_size4" var2="1"/>
+		<placement x="%tile_x4%" y="%tile_y4%+308"/>
+		<image resource="rp_tile_mask_w"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<condition var1="tile_size4" var2="2"/>
+		<placement x="%tile_x4%" y="%tile_y4%+580"/>
+		<image resource="rp_tile_mask_t"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size4" var2="0"/>
+		<placement placement="4" x="%tile_x4%+224" y="%tile_y4%+160"/>
+		<image resource="rp_badge_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size4" var2="0"/>
+		<placement placement="4" x="%tile_x4%+224" y="%tile_y4%+160"/>
+		<image resource="rp_t_shot"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size4" var2="1"/>
+		<placement placement="4" x="%tile_x4%+592" y="%tile_y4%+160"/>
+		<image resource="rp_badge_w"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size4" var2="1"/>
+		<placement placement="4" x="%tile_x4%+592" y="%tile_y4%+160"/>
+		<image resource="rp_t_shot"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size4" var2="2"/>
+		<placement placement="4" x="%tile_x4%+224" y="%tile_y4%+276"/>
+		<image resource="rp_badge_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size4" var2="2"/>
+		<placement placement="4" x="%tile_x4%+224" y="%tile_y4%+276"/>
+		<image resource="rp_t_shot"/>
+	</image>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size4" var2="0"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x4%+44" y="%tile_y4%+316"/>
+		<font resource="menu" color="#FFFFFF"/>
+		<text>截屏</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size4" var2="0"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x4%+44" y="%tile_y4%+316"/>
+		<font resource="menu" color="%text%"/>
+		<text>截屏</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size4" var2="0"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x4%+44" y="%tile_y4%+384"/>
+		<font resource="caption" color="#E9EDF2"/>
+		<text>存入 Fox/screenshots</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size4" var2="0"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x4%+44" y="%tile_y4%+384"/>
+		<font resource="caption" color="%text_secondary%"/>
+		<text>存入 Fox/screenshots</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size4" var2="1"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x4%+44" y="%tile_y4%+316"/>
+		<font resource="menu" color="#FFFFFF"/>
+		<text>截屏</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size4" var2="1"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x4%+44" y="%tile_y4%+316"/>
+		<font resource="menu" color="%text%"/>
+		<text>截屏</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size4" var2="1"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x4%+44" y="%tile_y4%+384"/>
+		<font resource="caption" color="#E9EDF2"/>
+		<text>存入 Fox/screenshots</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size4" var2="1"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x4%+44" y="%tile_y4%+384"/>
+		<font resource="caption" color="%text_secondary%"/>
+		<text>存入 Fox/screenshots</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size4" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x4%+44" y="%tile_y4%+588"/>
+		<font resource="menu" color="#FFFFFF"/>
+		<text>截屏</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size4" var2="2"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x4%+44" y="%tile_y4%+588"/>
+		<font resource="menu" color="%text%"/>
+		<text>截屏</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size4" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x4%+44" y="%tile_y4%+656"/>
+		<font resource="caption" color="#E9EDF2"/>
+		<text>存入 Fox/screenshots</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size4" var2="2"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x4%+44" y="%tile_y4%+656"/>
+		<font resource="caption" color="%text_secondary%"/>
+		<text>存入 Fox/screenshots</text>
+	</text>
+	<button>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size4" var2="0"/>
+		<placement x="%tile_x4%" y="%tile_y4%" w="448" h="448"/>
+		<highlight color="%highlight_color_full%"/>
+		<fill color="%transparent%"/>
+		<action function="screenshot"/>
+	</button>
+	<button>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size4" var2="1"/>
+		<placement x="%tile_x4%" y="%tile_y4%" w="1184" h="448"/>
+		<highlight color="%highlight_color_full%"/>
+		<fill color="%transparent%"/>
+		<action function="screenshot"/>
+	</button>
+	<button>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size4" var2="2"/>
+		<placement x="%tile_x4%" y="%tile_y4%" w="448" h="720"/>
+		<highlight color="%highlight_color_full%"/>
+		<fill color="%transparent%"/>
+		<action function="screenshot"/>
+	</button>
+	<!-- tile 5 · 重载主题 -->
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size5" var2="0"/>
+		<placement x="%tile_x5%" y="%tile_y5%"/>
+		<image resource="rp_tile_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size5" var2="1"/>
+		<placement x="%tile_x5%" y="%tile_y5%"/>
+		<image resource="rp_tile_w"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size5" var2="2"/>
+		<placement x="%tile_x5%" y="%tile_y5%"/>
+		<image resource="rp_tile_t"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x5%" y="%tile_y5%"/>
+		<image resource="rp_tile_ph5"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="1"/>
+		<placement x="%tile_x5%" y="%tile_y5%"/>
+		<image resource="rp_tile_sp5"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<condition var1="tile_size5" var2="0"/>
+		<placement x="%tile_x5%" y="%tile_y5%+308"/>
+		<image resource="rp_tile_mask_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<condition var1="tile_size5" var2="1"/>
+		<placement x="%tile_x5%" y="%tile_y5%+308"/>
+		<image resource="rp_tile_mask_w"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<condition var1="tile_size5" var2="2"/>
+		<placement x="%tile_x5%" y="%tile_y5%+580"/>
+		<image resource="rp_tile_mask_t"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size5" var2="0"/>
+		<placement placement="4" x="%tile_x5%+224" y="%tile_y5%+160"/>
+		<image resource="rp_badge_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size5" var2="0"/>
+		<placement placement="4" x="%tile_x5%+224" y="%tile_y5%+160"/>
+		<image resource="rp_t_style"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size5" var2="1"/>
+		<placement placement="4" x="%tile_x5%+592" y="%tile_y5%+160"/>
+		<image resource="rp_badge_w"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size5" var2="1"/>
+		<placement placement="4" x="%tile_x5%+592" y="%tile_y5%+160"/>
+		<image resource="rp_t_style"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size5" var2="2"/>
+		<placement placement="4" x="%tile_x5%+224" y="%tile_y5%+276"/>
+		<image resource="rp_badge_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size5" var2="2"/>
+		<placement placement="4" x="%tile_x5%+224" y="%tile_y5%+276"/>
+		<image resource="rp_t_style"/>
+	</image>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size5" var2="0"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x5%+44" y="%tile_y5%+316"/>
+		<font resource="menu" color="#FFFFFF"/>
+		<text>重载主题</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size5" var2="0"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x5%+44" y="%tile_y5%+316"/>
+		<font resource="menu" color="%text%"/>
+		<text>重载主题</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size5" var2="0"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x5%+44" y="%tile_y5%+384"/>
+		<font resource="caption" color="#E9EDF2"/>
+		<text>应用当前界面设置</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size5" var2="0"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x5%+44" y="%tile_y5%+384"/>
+		<font resource="caption" color="%text_secondary%"/>
+		<text>应用当前界面设置</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size5" var2="1"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x5%+44" y="%tile_y5%+316"/>
+		<font resource="menu" color="#FFFFFF"/>
+		<text>重载主题</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size5" var2="1"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x5%+44" y="%tile_y5%+316"/>
+		<font resource="menu" color="%text%"/>
+		<text>重载主题</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size5" var2="1"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x5%+44" y="%tile_y5%+384"/>
+		<font resource="caption" color="#E9EDF2"/>
+		<text>应用当前界面设置</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size5" var2="1"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x5%+44" y="%tile_y5%+384"/>
+		<font resource="caption" color="%text_secondary%"/>
+		<text>应用当前界面设置</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size5" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x5%+44" y="%tile_y5%+588"/>
+		<font resource="menu" color="#FFFFFF"/>
+		<text>重载主题</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size5" var2="2"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x5%+44" y="%tile_y5%+588"/>
+		<font resource="menu" color="%text%"/>
+		<text>重载主题</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size5" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x5%+44" y="%tile_y5%+656"/>
+		<font resource="caption" color="#E9EDF2"/>
+		<text>应用当前界面设置</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size5" var2="2"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x5%+44" y="%tile_y5%+656"/>
+		<font resource="caption" color="%text_secondary%"/>
+		<text>应用当前界面设置</text>
+	</text>
+	<button>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size5" var2="0"/>
+		<placement x="%tile_x5%" y="%tile_y5%" w="448" h="448"/>
+		<highlight color="%highlight_color_full%"/>
+		<fill color="%transparent%"/>
+		<action function="reload"/>
+	</button>
+	<button>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size5" var2="1"/>
+		<placement x="%tile_x5%" y="%tile_y5%" w="1184" h="448"/>
+		<highlight color="%highlight_color_full%"/>
+		<fill color="%transparent%"/>
+		<action function="reload"/>
+	</button>
+	<button>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size5" var2="2"/>
+		<placement x="%tile_x5%" y="%tile_y5%" w="448" h="720"/>
+		<highlight color="%highlight_color_full%"/>
+		<fill color="%transparent%"/>
+		<action function="reload"/>
+	</button>
+	<!-- tile 6 · 控制台 -->
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size6" var2="0"/>
+		<placement x="%tile_x6%" y="%tile_y6%"/>
+		<image resource="rp_tile_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size6" var2="1"/>
+		<placement x="%tile_x6%" y="%tile_y6%"/>
+		<image resource="rp_tile_w"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size6" var2="2"/>
+		<placement x="%tile_x6%" y="%tile_y6%"/>
+		<image resource="rp_tile_t"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x6%" y="%tile_y6%"/>
+		<image resource="rp_tile_ph6"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="1"/>
+		<placement x="%tile_x6%" y="%tile_y6%"/>
+		<image resource="rp_tile_sp6"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<condition var1="tile_size6" var2="0"/>
+		<placement x="%tile_x6%" y="%tile_y6%+308"/>
+		<image resource="rp_tile_mask_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<condition var1="tile_size6" var2="1"/>
+		<placement x="%tile_x6%" y="%tile_y6%+308"/>
+		<image resource="rp_tile_mask_w"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<condition var1="tile_size6" var2="2"/>
+		<placement x="%tile_x6%" y="%tile_y6%+580"/>
+		<image resource="rp_tile_mask_t"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size6" var2="0"/>
+		<placement placement="4" x="%tile_x6%+224" y="%tile_y6%+160"/>
+		<image resource="rp_badge_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size6" var2="0"/>
+		<placement placement="4" x="%tile_x6%+224" y="%tile_y6%+160"/>
+		<image resource="rp_t_term"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size6" var2="1"/>
+		<placement placement="4" x="%tile_x6%+592" y="%tile_y6%+160"/>
+		<image resource="rp_badge_w"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size6" var2="1"/>
+		<placement placement="4" x="%tile_x6%+592" y="%tile_y6%+160"/>
+		<image resource="rp_t_term"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size6" var2="2"/>
+		<placement placement="4" x="%tile_x6%+224" y="%tile_y6%+276"/>
+		<image resource="rp_badge_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size6" var2="2"/>
+		<placement placement="4" x="%tile_x6%+224" y="%tile_y6%+276"/>
+		<image resource="rp_t_term"/>
+	</image>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size6" var2="0"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x6%+44" y="%tile_y6%+316"/>
+		<font resource="menu" color="#FFFFFF"/>
+		<text>控制台</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size6" var2="0"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x6%+44" y="%tile_y6%+316"/>
+		<font resource="menu" color="%text%"/>
+		<text>控制台</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size6" var2="0"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x6%+44" y="%tile_y6%+384"/>
+		<font resource="caption" color="#E9EDF2"/>
+		<text>查看完整运行日志</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size6" var2="0"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x6%+44" y="%tile_y6%+384"/>
+		<font resource="caption" color="%text_secondary%"/>
+		<text>查看完整运行日志</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size6" var2="1"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x6%+44" y="%tile_y6%+316"/>
+		<font resource="menu" color="#FFFFFF"/>
+		<text>控制台</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size6" var2="1"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x6%+44" y="%tile_y6%+316"/>
+		<font resource="menu" color="%text%"/>
+		<text>控制台</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size6" var2="1"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x6%+44" y="%tile_y6%+384"/>
+		<font resource="caption" color="#E9EDF2"/>
+		<text>查看完整运行日志</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size6" var2="1"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x6%+44" y="%tile_y6%+384"/>
+		<font resource="caption" color="%text_secondary%"/>
+		<text>查看完整运行日志</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size6" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x6%+44" y="%tile_y6%+588"/>
+		<font resource="menu" color="#FFFFFF"/>
+		<text>控制台</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size6" var2="2"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x6%+44" y="%tile_y6%+588"/>
+		<font resource="menu" color="%text%"/>
+		<text>控制台</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size6" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x6%+44" y="%tile_y6%+656"/>
+		<font resource="caption" color="#E9EDF2"/>
+		<text>查看完整运行日志</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size6" var2="2"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x6%+44" y="%tile_y6%+656"/>
+		<font resource="caption" color="%text_secondary%"/>
+		<text>查看完整运行日志</text>
+	</text>
+	<button>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size6" var2="0"/>
+		<placement x="%tile_x6%" y="%tile_y6%" w="448" h="448"/>
+		<highlight color="%highlight_color_full%"/>
+		<fill color="%transparent%"/>
+		<action function="page">console</action>
+	</button>
+	<button>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size6" var2="1"/>
+		<placement x="%tile_x6%" y="%tile_y6%" w="1184" h="448"/>
+		<highlight color="%highlight_color_full%"/>
+		<fill color="%transparent%"/>
+		<action function="page">console</action>
+	</button>
+	<button>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size6" var2="2"/>
+		<placement x="%tile_x6%" y="%tile_y6%" w="448" h="720"/>
+		<highlight color="%highlight_color_full%"/>
+		<fill color="%transparent%"/>
+		<action function="page">console</action>
+	</button>
+	<!-- tile 7 · 挂载管理 -->
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size7" var2="0"/>
+		<placement x="%tile_x7%" y="%tile_y7%"/>
+		<image resource="rp_tile_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size7" var2="1"/>
+		<placement x="%tile_x7%" y="%tile_y7%"/>
+		<image resource="rp_tile_w"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size7" var2="2"/>
+		<placement x="%tile_x7%" y="%tile_y7%"/>
+		<image resource="rp_tile_t"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x7%" y="%tile_y7%"/>
+		<image resource="rp_tile_ph7"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="1"/>
+		<placement x="%tile_x7%" y="%tile_y7%"/>
+		<image resource="rp_tile_sp7"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<condition var1="tile_size7" var2="0"/>
+		<placement x="%tile_x7%" y="%tile_y7%+308"/>
+		<image resource="rp_tile_mask_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<condition var1="tile_size7" var2="1"/>
+		<placement x="%tile_x7%" y="%tile_y7%+308"/>
+		<image resource="rp_tile_mask_w"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<condition var1="tile_size7" var2="2"/>
+		<placement x="%tile_x7%" y="%tile_y7%+580"/>
+		<image resource="rp_tile_mask_t"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size7" var2="0"/>
+		<placement placement="4" x="%tile_x7%+224" y="%tile_y7%+160"/>
+		<image resource="rp_badge_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size7" var2="0"/>
+		<placement placement="4" x="%tile_x7%+224" y="%tile_y7%+160"/>
+		<image resource="rp_t_mount"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size7" var2="1"/>
+		<placement placement="4" x="%tile_x7%+592" y="%tile_y7%+160"/>
+		<image resource="rp_badge_w"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size7" var2="1"/>
+		<placement placement="4" x="%tile_x7%+592" y="%tile_y7%+160"/>
+		<image resource="rp_t_mount"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size7" var2="2"/>
+		<placement placement="4" x="%tile_x7%+224" y="%tile_y7%+276"/>
+		<image resource="rp_badge_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size7" var2="2"/>
+		<placement placement="4" x="%tile_x7%+224" y="%tile_y7%+276"/>
+		<image resource="rp_t_mount"/>
+	</image>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size7" var2="0"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x7%+44" y="%tile_y7%+316"/>
+		<font resource="menu" color="#FFFFFF"/>
+		<text>挂载管理</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size7" var2="0"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x7%+44" y="%tile_y7%+316"/>
+		<font resource="menu" color="%text%"/>
+		<text>挂载管理</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size7" var2="0"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x7%+44" y="%tile_y7%+384"/>
+		<font resource="caption" color="#E9EDF2"/>
+		<text>挂载 / 卸载分区</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size7" var2="0"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x7%+44" y="%tile_y7%+384"/>
+		<font resource="caption" color="%text_secondary%"/>
+		<text>挂载 / 卸载分区</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size7" var2="1"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x7%+44" y="%tile_y7%+316"/>
+		<font resource="menu" color="#FFFFFF"/>
+		<text>挂载管理</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size7" var2="1"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x7%+44" y="%tile_y7%+316"/>
+		<font resource="menu" color="%text%"/>
+		<text>挂载管理</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size7" var2="1"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x7%+44" y="%tile_y7%+384"/>
+		<font resource="caption" color="#E9EDF2"/>
+		<text>挂载 / 卸载分区</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size7" var2="1"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x7%+44" y="%tile_y7%+384"/>
+		<font resource="caption" color="%text_secondary%"/>
+		<text>挂载 / 卸载分区</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size7" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x7%+44" y="%tile_y7%+588"/>
+		<font resource="menu" color="#FFFFFF"/>
+		<text>挂载管理</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size7" var2="2"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x7%+44" y="%tile_y7%+588"/>
+		<font resource="menu" color="%text%"/>
+		<text>挂载管理</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size7" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x7%+44" y="%tile_y7%+656"/>
+		<font resource="caption" color="#E9EDF2"/>
+		<text>挂载 / 卸载分区</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size7" var2="2"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x7%+44" y="%tile_y7%+656"/>
+		<font resource="caption" color="%text_secondary%"/>
+		<text>挂载 / 卸载分区</text>
+	</text>
+	<button>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size7" var2="0"/>
+		<placement x="%tile_x7%" y="%tile_y7%" w="448" h="448"/>
+		<highlight color="%highlight_color_full%"/>
+		<fill color="%transparent%"/>
+		<action function="page">mount</action>
+	</button>
+	<button>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size7" var2="1"/>
+		<placement x="%tile_x7%" y="%tile_y7%" w="1184" h="448"/>
+		<highlight color="%highlight_color_full%"/>
+		<fill color="%transparent%"/>
+		<action function="page">mount</action>
+	</button>
+	<button>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size7" var2="2"/>
+		<placement x="%tile_x7%" y="%tile_y7%" w="448" h="720"/>
+		<highlight color="%highlight_color_full%"/>
+		<fill color="%transparent%"/>
+		<action function="page">mount</action>
+	</button>
+	<!-- tile 8 · 清除分区 -->
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size8" var2="0"/>
+		<placement x="%tile_x8%" y="%tile_y8%"/>
+		<image resource="rp_tile_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size8" var2="1"/>
+		<placement x="%tile_x8%" y="%tile_y8%"/>
+		<image resource="rp_tile_w"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size8" var2="2"/>
+		<placement x="%tile_x8%" y="%tile_y8%"/>
+		<image resource="rp_tile_t"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x8%" y="%tile_y8%"/>
+		<image resource="rp_tile_ph8"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="1"/>
+		<placement x="%tile_x8%" y="%tile_y8%"/>
+		<image resource="rp_tile_sp8"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<condition var1="tile_size8" var2="0"/>
+		<placement x="%tile_x8%" y="%tile_y8%+308"/>
+		<image resource="rp_tile_mask_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<condition var1="tile_size8" var2="1"/>
+		<placement x="%tile_x8%" y="%tile_y8%+308"/>
+		<image resource="rp_tile_mask_w"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<condition var1="tile_size8" var2="2"/>
+		<placement x="%tile_x8%" y="%tile_y8%+580"/>
+		<image resource="rp_tile_mask_t"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size8" var2="0"/>
+		<placement placement="4" x="%tile_x8%+224" y="%tile_y8%+160"/>
+		<image resource="rp_badge_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size8" var2="0"/>
+		<placement placement="4" x="%tile_x8%+224" y="%tile_y8%+160"/>
+		<image resource="rp_t_wipe"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size8" var2="1"/>
+		<placement placement="4" x="%tile_x8%+592" y="%tile_y8%+160"/>
+		<image resource="rp_badge_w"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size8" var2="1"/>
+		<placement placement="4" x="%tile_x8%+592" y="%tile_y8%+160"/>
+		<image resource="rp_t_wipe"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size8" var2="2"/>
+		<placement placement="4" x="%tile_x8%+224" y="%tile_y8%+276"/>
+		<image resource="rp_badge_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size8" var2="2"/>
+		<placement placement="4" x="%tile_x8%+224" y="%tile_y8%+276"/>
+		<image resource="rp_t_wipe"/>
+	</image>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size8" var2="0"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x8%+44" y="%tile_y8%+316"/>
+		<font resource="menu" color="#FFFFFF"/>
+		<text>清除分区</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size8" var2="0"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x8%+44" y="%tile_y8%+316"/>
+		<font resource="menu" color="%text%"/>
+		<text>清除分区</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size8" var2="0"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x8%+44" y="%tile_y8%+384"/>
+		<font resource="caption" color="#E9EDF2"/>
+		<text>格式化 Data / Cache</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size8" var2="0"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x8%+44" y="%tile_y8%+384"/>
+		<font resource="caption" color="%text_secondary%"/>
+		<text>格式化 Data / Cache</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size8" var2="1"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x8%+44" y="%tile_y8%+316"/>
+		<font resource="menu" color="#FFFFFF"/>
+		<text>清除分区</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size8" var2="1"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x8%+44" y="%tile_y8%+316"/>
+		<font resource="menu" color="%text%"/>
+		<text>清除分区</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size8" var2="1"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x8%+44" y="%tile_y8%+384"/>
+		<font resource="caption" color="#E9EDF2"/>
+		<text>格式化 Data / Cache</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size8" var2="1"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x8%+44" y="%tile_y8%+384"/>
+		<font resource="caption" color="%text_secondary%"/>
+		<text>格式化 Data / Cache</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size8" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x8%+44" y="%tile_y8%+588"/>
+		<font resource="menu" color="#FFFFFF"/>
+		<text>清除分区</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size8" var2="2"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x8%+44" y="%tile_y8%+588"/>
+		<font resource="menu" color="%text%"/>
+		<text>清除分区</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size8" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x8%+44" y="%tile_y8%+656"/>
+		<font resource="caption" color="#E9EDF2"/>
+		<text>格式化 Data / Cache</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size8" var2="2"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x8%+44" y="%tile_y8%+656"/>
+		<font resource="caption" color="%text_secondary%"/>
+		<text>格式化 Data / Cache</text>
+	</text>
+	<button>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size8" var2="0"/>
+		<placement x="%tile_x8%" y="%tile_y8%" w="448" h="448"/>
+		<highlight color="%highlight_color_full%"/>
+		<fill color="%transparent%"/>
+		<action function="page">wipe</action>
+	</button>
+	<button>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size8" var2="1"/>
+		<placement x="%tile_x8%" y="%tile_y8%" w="1184" h="448"/>
+		<highlight color="%highlight_color_full%"/>
+		<fill color="%transparent%"/>
+		<action function="page">wipe</action>
+	</button>
+	<button>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size8" var2="2"/>
+		<placement x="%tile_x8%" y="%tile_y8%" w="448" h="720"/>
+		<highlight color="%highlight_color_full%"/>
+		<fill color="%transparent%"/>
+		<action function="page">wipe</action>
+	</button>
+	<!-- tile 9 · 高级工具 -->
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size9" var2="0"/>
+		<placement x="%tile_x9%" y="%tile_y9%"/>
+		<image resource="rp_tile_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size9" var2="1"/>
+		<placement x="%tile_x9%" y="%tile_y9%"/>
+		<image resource="rp_tile_w"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size9" var2="2"/>
+		<placement x="%tile_x9%" y="%tile_y9%"/>
+		<image resource="rp_tile_t"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x9%" y="%tile_y9%"/>
+		<image resource="rp_tile_ph9"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="1"/>
+		<placement x="%tile_x9%" y="%tile_y9%"/>
+		<image resource="rp_tile_sp9"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<condition var1="tile_size9" var2="0"/>
+		<placement x="%tile_x9%" y="%tile_y9%+308"/>
+		<image resource="rp_tile_mask_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<condition var1="tile_size9" var2="1"/>
+		<placement x="%tile_x9%" y="%tile_y9%+308"/>
+		<image resource="rp_tile_mask_w"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<condition var1="tile_size9" var2="2"/>
+		<placement x="%tile_x9%" y="%tile_y9%+580"/>
+		<image resource="rp_tile_mask_t"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size9" var2="0"/>
+		<placement placement="4" x="%tile_x9%+224" y="%tile_y9%+160"/>
+		<image resource="rp_badge_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size9" var2="0"/>
+		<placement placement="4" x="%tile_x9%+224" y="%tile_y9%+160"/>
+		<image resource="rp_t_adv"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size9" var2="1"/>
+		<placement placement="4" x="%tile_x9%+592" y="%tile_y9%+160"/>
+		<image resource="rp_badge_w"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size9" var2="1"/>
+		<placement placement="4" x="%tile_x9%+592" y="%tile_y9%+160"/>
+		<image resource="rp_t_adv"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size9" var2="2"/>
+		<placement placement="4" x="%tile_x9%+224" y="%tile_y9%+276"/>
+		<image resource="rp_badge_s"/>
+	</image>
+	<image>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_skin" var2="0"/>
+		<condition var1="tile_size9" var2="2"/>
+		<placement placement="4" x="%tile_x9%+224" y="%tile_y9%+276"/>
+		<image resource="rp_t_adv"/>
+	</image>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size9" var2="0"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x9%+44" y="%tile_y9%+316"/>
+		<font resource="menu" color="#FFFFFF"/>
+		<text>高级工具</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size9" var2="0"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x9%+44" y="%tile_y9%+316"/>
+		<font resource="menu" color="%text%"/>
+		<text>高级工具</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size9" var2="0"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x9%+44" y="%tile_y9%+384"/>
+		<font resource="caption" color="#E9EDF2"/>
+		<text>终端 / 分区 / 修复</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size9" var2="0"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x9%+44" y="%tile_y9%+384"/>
+		<font resource="caption" color="%text_secondary%"/>
+		<text>终端 / 分区 / 修复</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size9" var2="1"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x9%+44" y="%tile_y9%+316"/>
+		<font resource="menu" color="#FFFFFF"/>
+		<text>高级工具</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size9" var2="1"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x9%+44" y="%tile_y9%+316"/>
+		<font resource="menu" color="%text%"/>
+		<text>高级工具</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size9" var2="1"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x9%+44" y="%tile_y9%+384"/>
+		<font resource="caption" color="#E9EDF2"/>
+		<text>终端 / 分区 / 修复</text>
+	</text>
+	<text maxwidth="1096">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size9" var2="1"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x9%+44" y="%tile_y9%+384"/>
+		<font resource="caption" color="%text_secondary%"/>
+		<text>终端 / 分区 / 修复</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size9" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x9%+44" y="%tile_y9%+588"/>
+		<font resource="menu" color="#FFFFFF"/>
+		<text>高级工具</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size9" var2="2"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x9%+44" y="%tile_y9%+588"/>
+		<font resource="menu" color="%text%"/>
+		<text>高级工具</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size9" var2="2"/>
+		<condition var1="tile_skin" var2="2"/>
+		<placement x="%tile_x9%+44" y="%tile_y9%+656"/>
+		<font resource="caption" color="#E9EDF2"/>
+		<text>终端 / 分区 / 修复</text>
+	</text>
+	<text maxwidth="360">
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size9" var2="2"/>
+		<condition var1="tile_skin" op="!=" var2="2"/>
+		<placement x="%tile_x9%+44" y="%tile_y9%+656"/>
+		<font resource="caption" color="%text_secondary%"/>
+		<text>终端 / 分区 / 修复</text>
+	</text>
+	<button>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size9" var2="0"/>
+		<placement x="%tile_x9%" y="%tile_y9%" w="448" h="448"/>
+		<highlight color="%highlight_color_full%"/>
+		<fill color="%transparent%"/>
+		<action function="page">advanced</action>
+	</button>
+	<button>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size9" var2="1"/>
+		<placement x="%tile_x9%" y="%tile_y9%" w="1184" h="448"/>
+		<highlight color="%highlight_color_full%"/>
+		<fill color="%transparent%"/>
+		<action function="page">advanced</action>
+	</button>
+	<button>
+		<condition var1="rp_mode" var2="2"/>
+		<condition var1="tile_size9" var2="2"/>
+		<placement x="%tile_x9%" y="%tile_y9%" w="448" h="720"/>
+		<highlight color="%highlight_color_full%"/>
+		<fill color="%transparent%"/>
+		<action function="page">advanced</action>
+	</button>
         </template>
 
         <template name="rp_mon">

@@ -22,6 +22,7 @@
 				<action function="set">theme_font_weight_tmp=%theme_font_weight%</action>
 				
 				<action function="set">theme_accent_tmp=%theme_accent%</action>
+				<action function="set">theme_accent_explicit=0</action>
 				<action function="set">theme_accent_light_tmp=%theme_accent_light%</action>
 				<action function="set">theme_accent_dark_tmp=%theme_accent_dark%</action>
 				<action function="set">theme_style_tmp=%theme_style%</action>
@@ -454,6 +455,13 @@
 				<data name="theme_font_tmp"/>
 				<listitem name="Inter Display">InterDisplay</listitem>
 			</listbox>
+
+			<listbox>
+				<placement x="0" y="%row5_2a_y%" w="%screen_w%" h="%lb_l1%"/>
+				<font resource="font7" spacing="%fileselector_spacing%" color="%text%" />
+				<data name="theme_font_tmp"/>
+				<listitem name="Tsukushi A Maru">TsukushiARdGothic</listitem>
+			</listbox>
 			
 			<action>
 				<condition var1="theme_font_tmp" op="modified"/>
@@ -563,6 +571,13 @@
 				<font resource="font7" spacing="%fileselector_spacing%" color="%text%" />
 				<data name="theme_sec_font_tmp"/>
 				<listitem name="Inter Display">InterDisplay</listitem>
+			</listbox>
+
+			<listbox>
+				<placement x="0" y="%row5_2a_y%" w="%screen_w%" h="%lb_l1%"/>
+				<font resource="font7" spacing="%fileselector_spacing%" color="%text%" />
+				<data name="theme_sec_font_tmp"/>
+				<listitem name="Tsukushi A Maru">TsukushiARdGothic</listitem>
 			</listbox>
 			
 			<action>
@@ -820,6 +835,7 @@
 				<action function="set">theme_style_tmp=Cream</action>
 				<action function="set">theme_style_act_tmp=Black</action>
 				<action function="set">theme_accent_tmp=Fox</action>
+				<action function="set">theme_accent_explicit=1</action>
 				<action function="set">theme_accent_light_tmp=#D86100</action>
 				<action function="set">theme_accent_dark_tmp=#ED6F02</action>
 			</button>
@@ -843,6 +859,7 @@
 				<action function="set">theme_style_tmp=Dark</action>
 				<action function="set">theme_style_act_tmp=Gray</action>
 				<action function="set">theme_accent_tmp=Black</action>
+				<action function="set">theme_accent_explicit=1</action>
 				<action function="set">theme_accent_light_tmp=#D86100</action>
 				<action function="set">theme_accent_dark_tmp=#ED6F02</action>
 			</button>
@@ -953,6 +970,7 @@
 				<placement x="%ws_cards_x1%" y="%ws_cards_y3%" placement="4"/>
 				<image resource="accent_fox"/>
 				<action function="set">theme_accent_tmp=Fox</action>
+				<action function="set">theme_accent_explicit=1</action>
 				<action function="set">theme_accent_light_tmp=#D86100</action>
 				<action function="set">theme_accent_dark_tmp=#ED6F02</action>
 			</button>
@@ -980,6 +998,7 @@
 				<placement x="%ws_cards_x2%" y="%ws_cards_y3%" placement="4"/>
 				<image resource="accent_google"/>
 				<action function="set">theme_accent_tmp=Google</action>
+				<action function="set">theme_accent_explicit=1</action>
 				<action function="set">theme_accent_light_tmp=#1A73E8</action>
 				<action function="set">theme_accent_dark_tmp=#8AB4F8</action>
 			</button>
@@ -1007,6 +1026,7 @@
 				<placement x="%ws_cards_x3%" y="%ws_cards_y3%" placement="4"/>
 				<image resource="accent_lollipop"/>
 				<action function="set">theme_accent_tmp=Lollipop</action>
+				<action function="set">theme_accent_explicit=1</action>
 				<action function="set">theme_accent_light_tmp=#009788</action>
 				<action function="set">theme_accent_dark_tmp=#93BBBA</action>
 			</button>
@@ -1034,6 +1054,7 @@
 				<placement x="%ws_cards_x4%" y="%ws_cards_y3%" placement="4"/>
 				<image resource="accent_black"/>
 				<action function="set">theme_accent_tmp=Black</action>
+				<action function="set">theme_accent_explicit=1</action>
 				<action function="set">theme_accent_light_tmp=#202124</action>
 				<action function="set">theme_accent_dark_tmp=#D7DEE6</action>
 			</button>
@@ -1061,6 +1082,7 @@
 				<placement x="%ws_cards_x1%" y="%ws_cards_y4%" placement="4"/>
 				<image resource="accent_red"/>
 				<action function="set">theme_accent_tmp=Red</action>
+				<action function="set">theme_accent_explicit=1</action>
 				<action function="set">theme_accent_light_tmp=#E53935</action>
 				<action function="set">theme_accent_dark_tmp=#FF5252</action>
 			</button>
@@ -1088,6 +1110,7 @@
 				<placement x="%ws_cards_x2%" y="%ws_cards_y4%" placement="4"/>
 				<image resource="accent_orchid"/>
 				<action function="set">theme_accent_tmp=Orchid</action>
+				<action function="set">theme_accent_explicit=1</action>
 				<action function="set">theme_accent_light_tmp=#C42CC9</action>
 				<action function="set">theme_accent_dark_tmp=#E68AED</action>
 			</button>
@@ -1115,6 +1138,7 @@
 				<placement x="%ws_cards_x3%" y="%ws_cards_y4%" placement="4"/>
 				<image resource="accent_green"/>
 				<action function="set">theme_accent_tmp=Green</action>
+				<action function="set">theme_accent_explicit=1</action>
 				<action function="set">theme_accent_light_tmp=#1B873B</action>
 				<action function="set">theme_accent_dark_tmp=#84C188</action>
 			</button>
@@ -1142,6 +1166,7 @@
 				<placement x="%ws_cards_x4%" y="%ws_cards_y4%" placement="4"/>
 				<image resource="accent_space"/>
 				<action function="set">theme_accent_tmp=Space</action>
+				<action function="set">theme_accent_explicit=1</action>
 				<action function="set">theme_accent_light_tmp=#47618A</action>
 				<action function="set">theme_accent_dark_tmp=#99ACCC</action>
 			</button>
@@ -1169,6 +1194,7 @@
 				<placement x="%ws_cards_x1%" y="%ws_cards_y5%" placement="4"/>
 				<image resource="accent_ocean"/>
 				<action function="set">theme_accent_tmp=Ocean</action>
+				<action function="set">theme_accent_explicit=1</action>
 				<action function="set">theme_accent_light_tmp=#0C80A7</action>
 				<action function="set">theme_accent_dark_tmp=#28BDD7</action>
 			</button>
@@ -1196,6 +1222,7 @@
 				<placement x="%ws_cards_x2%" y="%ws_cards_y5%" placement="4"/>
 				<image resource="accent_purple"/>
 				<action function="set">theme_accent_tmp=Purple</action>
+				<action function="set">theme_accent_explicit=1</action>
 				<action function="set">theme_accent_light_tmp=#725AFF</action>
 				<action function="set">theme_accent_dark_tmp=#B5A9FC</action>
 			</button>
@@ -1223,6 +1250,7 @@
 				<placement x="%ws_cards_x3%" y="%ws_cards_y5%" placement="4"/>
 				<image resource="accent_yellow"/>
 				<action function="set">theme_accent_tmp=Yellow</action>
+				<action function="set">theme_accent_explicit=1</action>
 				<action function="set">theme_accent_light_tmp=#E6AF05</action>
 				<action function="set">theme_accent_dark_tmp=#E6E68C</action>
 			</button>
@@ -1250,6 +1278,7 @@
 				<placement x="%ws_cards_x4%" y="%ws_cards_y5%" placement="4"/>
 				<image resource="accent_cinnamon"/>
 				<action function="set">theme_accent_tmp=Cinnamon</action>
+				<action function="set">theme_accent_explicit=1</action>
 				<action function="set">theme_accent_light_tmp=#AF6050</action>
 				<action function="set">theme_accent_dark_tmp=#C3A6A2</action>
 			</button>
@@ -1331,6 +1360,7 @@
 				<text>应用颜色</text>
 				<action function="cmd">/system/bin/erhai-accent -hex &quot;%custom_color%&quot; &gt;/tmp/erhai-accent.log 2&gt;&amp;1</action>
 				<action function="set">theme_accent_tmp=Custom</action>
+				<action function="set">theme_accent_explicit=0</action>
 				<action function="set">of_reload_back=ext_custom_color</action>
 				<action function="reload"/>
 			</button>
@@ -1438,9 +1468,16 @@
 					fi;
 				
 					#Accent
-					if [[ '%theme_accent_tmp%' = 'Custom' ]]; then
-						/system/bin/erhai-accent -hex "%custom_color%" &gt;/tmp/erhai-accent.log 2&gt;&amp;1;
+					# A saved custom hex wins unless a preset was explicitly picked in this
+					# session; picking a preset drops the stale custom_hex so the preset sticks.
+					if [[ '%theme_accent_tmp%' = 'Custom' ]] || ( [[ '%theme_accent_explicit%' != '1' ]] &amp;&amp; [ -f "/sdcard/Fox/.theme/custom_hex" ] ); then
+						if [ -f "/sdcard/Fox/.theme/custom_hex" ]; then
+							/system/bin/erhai-accent -apply-saved -out "%fox_theme_path%" &gt;/tmp/erhai-accent.log 2&gt;&amp;1;
+						else
+							/system/bin/erhai-accent -hex "%custom_color%" -out "%fox_theme_path%" &gt;/tmp/erhai-accent.log 2&gt;&amp;1;
+						fi;
 					else
+						rm -f /sdcard/Fox/.theme/custom_hex;
 						if [[ '%update_accent%' = '1' ]] || [[ '%update_style%' = '1' ]]; then
 							if [[ '%theme_style_act_tmp%' = 'Default' ]]; then
 								cat "/twres/themes/sed/accent.xml" | sed -e "

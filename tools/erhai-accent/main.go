@@ -1,6 +1,8 @@
 // erhai-accent: apply a custom accent colour to the OrangeFox theme.
 //
 // Usage: erhai-accent -hex RRGGBB
+//        erhai-accent -apply-saved
+//        erhai-accent -clear
 //
 // It writes /sdcard/Fox/.theme/accent.xml (which is loaded after style.xml and
 // therefore can override any theme variable) with the accent itself, its
@@ -82,10 +84,23 @@ func styleIsLight(extra string) bool {
 func main() {
 	hexIn := flag.String("hex", "", "accent colour, RRGGBB or #RRGGBB")
 	applySaved := flag.Bool("apply-saved", false, "re-apply the colour stored in <out>/custom_hex (no-op when absent)")
+	clearSaved := flag.Bool("clear", false, "forget the stored custom hex so a preset accent is not overridden")
 	tplPathFlag := flag.String("template", tplPath, "accent.xml template")
 	outDir := flag.String("out", themeDir, "theme directory to write accent.xml into")
 	styleFile := flag.String("style", "", "style.xml used to detect light/dark (default: theme dir)")
 	flag.Parse()
+	if *clearSaved {
+		// A stock preset was picked: drop the stored custom hex so neither the
+		// next apply nor a reboot brings the old colour back. Missing file is
+		// fine - there is simply nothing to forget.
+		path := filepath.Join(*outDir, "custom_hex")
+		if err := os.Remove(path); err != nil && !os.IsNotExist(err) {
+			fmt.Fprintln(os.Stderr, "erhai-accent: remove custom_hex:", err)
+			os.Exit(1)
+		}
+		fmt.Println("erhai-accent: cleared custom_hex")
+		return
+	}
 	savedHex := ""
 	if *applySaved {
 		b, err := os.ReadFile(filepath.Join(*outDir, "custom_hex"))

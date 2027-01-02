@@ -1428,6 +1428,8 @@
 				<placement x="%col1_x_indent%" y="590" w="900" h="104"/>
 				<highlight color="%highlight_color%"/>
 				<fill color="%cards_bg%"/>
+				<action function="set">bg_pick_file=</action>
+				<action function="set">bg_pick_sel=</action>
 				<action function="page">bg_picker</action>
 			</button>
 			<text style="text_body1_hl">
@@ -1542,7 +1544,7 @@
 			</text>
 
 			<action>
-				<condition var1="bg_pick_file" op="modified"/>
+				<condition var1="bg_pick_file"/>
 				<action function="set">tw_bg_image=%bg_pick_file%</action>
 				<action function="set">of_reload_back=bg_settings</action>
 				<action function="reload"/>
@@ -1573,456 +1575,1212 @@
 			</text>
 
 			<text style="caption">
-				<placement x="%col1_x_indent%" y="248"/>
-				<text>每次调整 32px，位置自动保存并重载主题</text>
+				<placement x="%col1_x_indent%" y="252"/>
+				<text>移动 32px · 尺寸键改卡片并重裁图片</text>
 			</text>
 
+			<!-- tile 1 · 重启系统 -->
 			<text style="text_body1">
-				<placement x="%col1_x_indent%" y="300"/>
-				<text>磁贴 1 · 重启系统（宽）</text>
+				<placement x="%col1_x_indent%" y="296"/>
+				<text>1 · 重启系统</text>
 			</text>
 			<text style="caption">
-				<placement x="%col1_x_indent%" y="348"/>
-				<text>X %tile_x1% · Y %tile_y1%</text>
+				<condition var1="tile_size1" var2="0"/>
+				<placement x="%col1_x_indent%" y="344"/>
+				<text>方形 448x448 · X %tile_x1% · Y %tile_y1%</text>
+			</text>
+			<text style="caption">
+				<condition var1="tile_size1" var2="1"/>
+				<placement x="%col1_x_indent%" y="344"/>
+				<text>横长 1184x448 · X %tile_x1% · Y %tile_y1%</text>
+			</text>
+			<text style="caption">
+				<condition var1="tile_size1" var2="2"/>
+				<placement x="%col1_x_indent%" y="344"/>
+				<text>竖长 448x720 · X %tile_x1% · Y %tile_y1%</text>
 			</text>
 			<button>
-				<placement x="48" y="400" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="48" y="400" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>X−</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>←</text>
 				<action function="compute">tile_x1-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="216" y="400" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="188" y="400" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>X+</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>→</text>
 				<action function="compute">tile_x1+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="420" y="400" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="328" y="400" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>Y−</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>↑</text>
 				<action function="compute">tile_y1-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="588" y="400" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="468" y="400" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>Y+</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>↓</text>
 				<action function="compute">tile_y1+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
+			<button>
+				<condition var1="tile_size1" op="!=" var2="0"/>
+				<placement x="608" y="400" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>方形</text>
+				<action function="set">tile_size1=0</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 1 -size 0 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size1" var2="0"/>
+				<placement x="608" y="400" w="132" h="76"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>方形</text>
+				<action function="set">tile_size1=0</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 1 -size 0 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size1" op="!=" var2="1"/>
+				<placement x="748" y="400" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>横长</text>
+				<action function="set">tile_size1=1</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 1 -size 1 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size1" var2="1"/>
+				<placement x="748" y="400" w="132" h="76"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>横长</text>
+				<action function="set">tile_size1=1</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 1 -size 1 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size1" op="!=" var2="2"/>
+				<placement x="888" y="400" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>竖长</text>
+				<action function="set">tile_size1=2</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 1 -size 2 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size1" var2="2"/>
+				<placement x="888" y="400" w="132" h="76"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>竖长</text>
+				<action function="set">tile_size1=2</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 1 -size 2 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
 
+			<!-- tile 2 · 重启 Recovery -->
 			<text style="text_body1">
-				<placement x="%col1_x_indent%" y="500"/>
-				<text>磁贴 2 · 重启 Recovery（方）</text>
+				<placement x="%col1_x_indent%" y="492"/>
+				<text>2 · 重启 Recovery</text>
 			</text>
 			<text style="caption">
-				<placement x="%col1_x_indent%" y="548"/>
-				<text>X %tile_x2% · Y %tile_y2%</text>
+				<condition var1="tile_size2" var2="0"/>
+				<placement x="%col1_x_indent%" y="540"/>
+				<text>方形 448x448 · X %tile_x2% · Y %tile_y2%</text>
+			</text>
+			<text style="caption">
+				<condition var1="tile_size2" var2="1"/>
+				<placement x="%col1_x_indent%" y="540"/>
+				<text>横长 1184x448 · X %tile_x2% · Y %tile_y2%</text>
+			</text>
+			<text style="caption">
+				<condition var1="tile_size2" var2="2"/>
+				<placement x="%col1_x_indent%" y="540"/>
+				<text>竖长 448x720 · X %tile_x2% · Y %tile_y2%</text>
 			</text>
 			<button>
-				<placement x="48" y="600" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="48" y="596" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>X−</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>←</text>
 				<action function="compute">tile_x2-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="216" y="600" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="188" y="596" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>X+</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>→</text>
 				<action function="compute">tile_x2+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="420" y="600" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="328" y="596" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>Y−</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>↑</text>
 				<action function="compute">tile_y2-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="588" y="600" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="468" y="596" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>Y+</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>↓</text>
 				<action function="compute">tile_y2+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
+			<button>
+				<condition var1="tile_size2" op="!=" var2="0"/>
+				<placement x="608" y="596" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>方形</text>
+				<action function="set">tile_size2=0</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 2 -size 0 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size2" var2="0"/>
+				<placement x="608" y="596" w="132" h="76"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>方形</text>
+				<action function="set">tile_size2=0</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 2 -size 0 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size2" op="!=" var2="1"/>
+				<placement x="748" y="596" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>横长</text>
+				<action function="set">tile_size2=1</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 2 -size 1 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size2" var2="1"/>
+				<placement x="748" y="596" w="132" h="76"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>横长</text>
+				<action function="set">tile_size2=1</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 2 -size 1 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size2" op="!=" var2="2"/>
+				<placement x="888" y="596" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>竖长</text>
+				<action function="set">tile_size2=2</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 2 -size 2 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size2" var2="2"/>
+				<placement x="888" y="596" w="132" h="76"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>竖长</text>
+				<action function="set">tile_size2=2</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 2 -size 2 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
 
+			<!-- tile 3 · 重启 Bootloader -->
 			<text style="text_body1">
-				<placement x="%col1_x_indent%" y="700"/>
-				<text>磁贴 3 · 重启 Bootloader（方）</text>
+				<placement x="%col1_x_indent%" y="688"/>
+				<text>3 · 重启 Bootloader</text>
 			</text>
 			<text style="caption">
-				<placement x="%col1_x_indent%" y="748"/>
-				<text>X %tile_x3% · Y %tile_y3%</text>
+				<condition var1="tile_size3" var2="0"/>
+				<placement x="%col1_x_indent%" y="736"/>
+				<text>方形 448x448 · X %tile_x3% · Y %tile_y3%</text>
+			</text>
+			<text style="caption">
+				<condition var1="tile_size3" var2="1"/>
+				<placement x="%col1_x_indent%" y="736"/>
+				<text>横长 1184x448 · X %tile_x3% · Y %tile_y3%</text>
+			</text>
+			<text style="caption">
+				<condition var1="tile_size3" var2="2"/>
+				<placement x="%col1_x_indent%" y="736"/>
+				<text>竖长 448x720 · X %tile_x3% · Y %tile_y3%</text>
 			</text>
 			<button>
-				<placement x="48" y="800" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="48" y="792" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>X−</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>←</text>
 				<action function="compute">tile_x3-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="216" y="800" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="188" y="792" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>X+</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>→</text>
 				<action function="compute">tile_x3+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="420" y="800" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="328" y="792" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>Y−</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>↑</text>
 				<action function="compute">tile_y3-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="588" y="800" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="468" y="792" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>Y+</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>↓</text>
 				<action function="compute">tile_y3+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
+			<button>
+				<condition var1="tile_size3" op="!=" var2="0"/>
+				<placement x="608" y="792" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>方形</text>
+				<action function="set">tile_size3=0</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 3 -size 0 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size3" var2="0"/>
+				<placement x="608" y="792" w="132" h="76"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>方形</text>
+				<action function="set">tile_size3=0</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 3 -size 0 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size3" op="!=" var2="1"/>
+				<placement x="748" y="792" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>横长</text>
+				<action function="set">tile_size3=1</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 3 -size 1 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size3" var2="1"/>
+				<placement x="748" y="792" w="132" h="76"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>横长</text>
+				<action function="set">tile_size3=1</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 3 -size 1 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size3" op="!=" var2="2"/>
+				<placement x="888" y="792" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>竖长</text>
+				<action function="set">tile_size3=2</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 3 -size 2 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size3" var2="2"/>
+				<placement x="888" y="792" w="132" h="76"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>竖长</text>
+				<action function="set">tile_size3=2</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 3 -size 2 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
 
+			<!-- tile 4 · 截屏 -->
 			<text style="text_body1">
-				<placement x="%col1_x_indent%" y="900"/>
-				<text>磁贴 4 · 截屏（方）</text>
+				<placement x="%col1_x_indent%" y="884"/>
+				<text>4 · 截屏</text>
 			</text>
 			<text style="caption">
-				<placement x="%col1_x_indent%" y="948"/>
-				<text>X %tile_x4% · Y %tile_y4%</text>
+				<condition var1="tile_size4" var2="0"/>
+				<placement x="%col1_x_indent%" y="932"/>
+				<text>方形 448x448 · X %tile_x4% · Y %tile_y4%</text>
+			</text>
+			<text style="caption">
+				<condition var1="tile_size4" var2="1"/>
+				<placement x="%col1_x_indent%" y="932"/>
+				<text>横长 1184x448 · X %tile_x4% · Y %tile_y4%</text>
+			</text>
+			<text style="caption">
+				<condition var1="tile_size4" var2="2"/>
+				<placement x="%col1_x_indent%" y="932"/>
+				<text>竖长 448x720 · X %tile_x4% · Y %tile_y4%</text>
 			</text>
 			<button>
-				<placement x="48" y="1000" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="48" y="988" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>X−</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>←</text>
 				<action function="compute">tile_x4-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="216" y="1000" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="188" y="988" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>X+</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>→</text>
 				<action function="compute">tile_x4+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="420" y="1000" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="328" y="988" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>Y−</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>↑</text>
 				<action function="compute">tile_y4-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="588" y="1000" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="468" y="988" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>Y+</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>↓</text>
 				<action function="compute">tile_y4+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
+			<button>
+				<condition var1="tile_size4" op="!=" var2="0"/>
+				<placement x="608" y="988" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>方形</text>
+				<action function="set">tile_size4=0</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 4 -size 0 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size4" var2="0"/>
+				<placement x="608" y="988" w="132" h="76"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>方形</text>
+				<action function="set">tile_size4=0</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 4 -size 0 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size4" op="!=" var2="1"/>
+				<placement x="748" y="988" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>横长</text>
+				<action function="set">tile_size4=1</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 4 -size 1 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size4" var2="1"/>
+				<placement x="748" y="988" w="132" h="76"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>横长</text>
+				<action function="set">tile_size4=1</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 4 -size 1 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size4" op="!=" var2="2"/>
+				<placement x="888" y="988" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>竖长</text>
+				<action function="set">tile_size4=2</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 4 -size 2 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size4" var2="2"/>
+				<placement x="888" y="988" w="132" h="76"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>竖长</text>
+				<action function="set">tile_size4=2</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 4 -size 2 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
 
+			<!-- tile 5 · 重载主题 -->
 			<text style="text_body1">
-				<placement x="%col1_x_indent%" y="1100"/>
-				<text>磁贴 5 · 重载主题（方）</text>
+				<placement x="%col1_x_indent%" y="1080"/>
+				<text>5 · 重载主题</text>
 			</text>
 			<text style="caption">
-				<placement x="%col1_x_indent%" y="1148"/>
-				<text>X %tile_x5% · Y %tile_y5%</text>
+				<condition var1="tile_size5" var2="0"/>
+				<placement x="%col1_x_indent%" y="1128"/>
+				<text>方形 448x448 · X %tile_x5% · Y %tile_y5%</text>
+			</text>
+			<text style="caption">
+				<condition var1="tile_size5" var2="1"/>
+				<placement x="%col1_x_indent%" y="1128"/>
+				<text>横长 1184x448 · X %tile_x5% · Y %tile_y5%</text>
+			</text>
+			<text style="caption">
+				<condition var1="tile_size5" var2="2"/>
+				<placement x="%col1_x_indent%" y="1128"/>
+				<text>竖长 448x720 · X %tile_x5% · Y %tile_y5%</text>
 			</text>
 			<button>
-				<placement x="48" y="1200" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="48" y="1184" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>X−</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>←</text>
 				<action function="compute">tile_x5-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="216" y="1200" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="188" y="1184" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>X+</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>→</text>
 				<action function="compute">tile_x5+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="420" y="1200" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="328" y="1184" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>Y−</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>↑</text>
 				<action function="compute">tile_y5-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="588" y="1200" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="468" y="1184" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>Y+</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>↓</text>
 				<action function="compute">tile_y5+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
+			<button>
+				<condition var1="tile_size5" op="!=" var2="0"/>
+				<placement x="608" y="1184" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>方形</text>
+				<action function="set">tile_size5=0</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 5 -size 0 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size5" var2="0"/>
+				<placement x="608" y="1184" w="132" h="76"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>方形</text>
+				<action function="set">tile_size5=0</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 5 -size 0 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size5" op="!=" var2="1"/>
+				<placement x="748" y="1184" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>横长</text>
+				<action function="set">tile_size5=1</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 5 -size 1 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size5" var2="1"/>
+				<placement x="748" y="1184" w="132" h="76"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>横长</text>
+				<action function="set">tile_size5=1</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 5 -size 1 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size5" op="!=" var2="2"/>
+				<placement x="888" y="1184" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>竖长</text>
+				<action function="set">tile_size5=2</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 5 -size 2 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size5" var2="2"/>
+				<placement x="888" y="1184" w="132" h="76"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>竖长</text>
+				<action function="set">tile_size5=2</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 5 -size 2 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
 
+			<!-- tile 6 · 控制台 -->
 			<text style="text_body1">
-				<placement x="%col1_x_indent%" y="1300"/>
-				<text>磁贴 6 · 控制台（宽）</text>
+				<placement x="%col1_x_indent%" y="1276"/>
+				<text>6 · 控制台</text>
 			</text>
 			<text style="caption">
-				<placement x="%col1_x_indent%" y="1348"/>
-				<text>X %tile_x6% · Y %tile_y6%</text>
+				<condition var1="tile_size6" var2="0"/>
+				<placement x="%col1_x_indent%" y="1324"/>
+				<text>方形 448x448 · X %tile_x6% · Y %tile_y6%</text>
+			</text>
+			<text style="caption">
+				<condition var1="tile_size6" var2="1"/>
+				<placement x="%col1_x_indent%" y="1324"/>
+				<text>横长 1184x448 · X %tile_x6% · Y %tile_y6%</text>
+			</text>
+			<text style="caption">
+				<condition var1="tile_size6" var2="2"/>
+				<placement x="%col1_x_indent%" y="1324"/>
+				<text>竖长 448x720 · X %tile_x6% · Y %tile_y6%</text>
 			</text>
 			<button>
-				<placement x="48" y="1400" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="48" y="1380" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>X−</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>←</text>
 				<action function="compute">tile_x6-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="216" y="1400" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="188" y="1380" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>X+</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>→</text>
 				<action function="compute">tile_x6+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="420" y="1400" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="328" y="1380" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>Y−</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>↑</text>
 				<action function="compute">tile_y6-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="588" y="1400" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="468" y="1380" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>Y+</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>↓</text>
 				<action function="compute">tile_y6+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
+			<button>
+				<condition var1="tile_size6" op="!=" var2="0"/>
+				<placement x="608" y="1380" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>方形</text>
+				<action function="set">tile_size6=0</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 6 -size 0 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size6" var2="0"/>
+				<placement x="608" y="1380" w="132" h="76"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>方形</text>
+				<action function="set">tile_size6=0</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 6 -size 0 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size6" op="!=" var2="1"/>
+				<placement x="748" y="1380" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>横长</text>
+				<action function="set">tile_size6=1</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 6 -size 1 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size6" var2="1"/>
+				<placement x="748" y="1380" w="132" h="76"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>横长</text>
+				<action function="set">tile_size6=1</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 6 -size 1 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size6" op="!=" var2="2"/>
+				<placement x="888" y="1380" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>竖长</text>
+				<action function="set">tile_size6=2</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 6 -size 2 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size6" var2="2"/>
+				<placement x="888" y="1380" w="132" h="76"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>竖长</text>
+				<action function="set">tile_size6=2</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 6 -size 2 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
 
+			<!-- tile 7 · 挂载管理 -->
 			<text style="text_body1">
-				<placement x="%col1_x_indent%" y="1500"/>
-				<text>磁贴 7 · 挂载管理（宽）</text>
+				<placement x="%col1_x_indent%" y="1472"/>
+				<text>7 · 挂载管理</text>
 			</text>
 			<text style="caption">
-				<placement x="%col1_x_indent%" y="1548"/>
-				<text>X %tile_x7% · Y %tile_y7%</text>
+				<condition var1="tile_size7" var2="0"/>
+				<placement x="%col1_x_indent%" y="1520"/>
+				<text>方形 448x448 · X %tile_x7% · Y %tile_y7%</text>
+			</text>
+			<text style="caption">
+				<condition var1="tile_size7" var2="1"/>
+				<placement x="%col1_x_indent%" y="1520"/>
+				<text>横长 1184x448 · X %tile_x7% · Y %tile_y7%</text>
+			</text>
+			<text style="caption">
+				<condition var1="tile_size7" var2="2"/>
+				<placement x="%col1_x_indent%" y="1520"/>
+				<text>竖长 448x720 · X %tile_x7% · Y %tile_y7%</text>
 			</text>
 			<button>
-				<placement x="48" y="1600" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="48" y="1576" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>X−</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>←</text>
 				<action function="compute">tile_x7-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="216" y="1600" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="188" y="1576" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>X+</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>→</text>
 				<action function="compute">tile_x7+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="420" y="1600" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="328" y="1576" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>Y−</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>↑</text>
 				<action function="compute">tile_y7-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="588" y="1600" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="468" y="1576" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>Y+</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>↓</text>
 				<action function="compute">tile_y7+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
+			<button>
+				<condition var1="tile_size7" op="!=" var2="0"/>
+				<placement x="608" y="1576" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>方形</text>
+				<action function="set">tile_size7=0</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 7 -size 0 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size7" var2="0"/>
+				<placement x="608" y="1576" w="132" h="76"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>方形</text>
+				<action function="set">tile_size7=0</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 7 -size 0 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size7" op="!=" var2="1"/>
+				<placement x="748" y="1576" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>横长</text>
+				<action function="set">tile_size7=1</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 7 -size 1 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size7" var2="1"/>
+				<placement x="748" y="1576" w="132" h="76"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>横长</text>
+				<action function="set">tile_size7=1</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 7 -size 1 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size7" op="!=" var2="2"/>
+				<placement x="888" y="1576" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>竖长</text>
+				<action function="set">tile_size7=2</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 7 -size 2 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size7" var2="2"/>
+				<placement x="888" y="1576" w="132" h="76"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>竖长</text>
+				<action function="set">tile_size7=2</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 7 -size 2 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
 
+			<!-- tile 8 · 清除分区 -->
 			<text style="text_body1">
-				<placement x="%col1_x_indent%" y="1700"/>
-				<text>磁贴 8 · 清除分区（方）</text>
+				<placement x="%col1_x_indent%" y="1668"/>
+				<text>8 · 清除分区</text>
 			</text>
 			<text style="caption">
-				<placement x="%col1_x_indent%" y="1748"/>
-				<text>X %tile_x8% · Y %tile_y8%</text>
+				<condition var1="tile_size8" var2="0"/>
+				<placement x="%col1_x_indent%" y="1716"/>
+				<text>方形 448x448 · X %tile_x8% · Y %tile_y8%</text>
+			</text>
+			<text style="caption">
+				<condition var1="tile_size8" var2="1"/>
+				<placement x="%col1_x_indent%" y="1716"/>
+				<text>横长 1184x448 · X %tile_x8% · Y %tile_y8%</text>
+			</text>
+			<text style="caption">
+				<condition var1="tile_size8" var2="2"/>
+				<placement x="%col1_x_indent%" y="1716"/>
+				<text>竖长 448x720 · X %tile_x8% · Y %tile_y8%</text>
 			</text>
 			<button>
-				<placement x="48" y="1800" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="48" y="1772" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>X−</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>←</text>
 				<action function="compute">tile_x8-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="216" y="1800" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="188" y="1772" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>X+</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>→</text>
 				<action function="compute">tile_x8+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="420" y="1800" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="328" y="1772" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>Y−</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>↑</text>
 				<action function="compute">tile_y8-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="588" y="1800" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="468" y="1772" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>Y+</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>↓</text>
 				<action function="compute">tile_y8+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
+			<button>
+				<condition var1="tile_size8" op="!=" var2="0"/>
+				<placement x="608" y="1772" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>方形</text>
+				<action function="set">tile_size8=0</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 8 -size 0 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size8" var2="0"/>
+				<placement x="608" y="1772" w="132" h="76"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>方形</text>
+				<action function="set">tile_size8=0</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 8 -size 0 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size8" op="!=" var2="1"/>
+				<placement x="748" y="1772" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>横长</text>
+				<action function="set">tile_size8=1</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 8 -size 1 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size8" var2="1"/>
+				<placement x="748" y="1772" w="132" h="76"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>横长</text>
+				<action function="set">tile_size8=1</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 8 -size 1 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size8" op="!=" var2="2"/>
+				<placement x="888" y="1772" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>竖长</text>
+				<action function="set">tile_size8=2</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 8 -size 2 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size8" var2="2"/>
+				<placement x="888" y="1772" w="132" h="76"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>竖长</text>
+				<action function="set">tile_size8=2</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 8 -size 2 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
 
+			<!-- tile 9 · 高级工具 -->
 			<text style="text_body1">
-				<placement x="%col1_x_indent%" y="1900"/>
-				<text>磁贴 9 · 高级工具（方）</text>
+				<placement x="%col1_x_indent%" y="1864"/>
+				<text>9 · 高级工具</text>
 			</text>
 			<text style="caption">
-				<placement x="%col1_x_indent%" y="1948"/>
-				<text>X %tile_x9% · Y %tile_y9%</text>
+				<condition var1="tile_size9" var2="0"/>
+				<placement x="%col1_x_indent%" y="1912"/>
+				<text>方形 448x448 · X %tile_x9% · Y %tile_y9%</text>
+			</text>
+			<text style="caption">
+				<condition var1="tile_size9" var2="1"/>
+				<placement x="%col1_x_indent%" y="1912"/>
+				<text>横长 1184x448 · X %tile_x9% · Y %tile_y9%</text>
+			</text>
+			<text style="caption">
+				<condition var1="tile_size9" var2="2"/>
+				<placement x="%col1_x_indent%" y="1912"/>
+				<text>竖长 448x720 · X %tile_x9% · Y %tile_y9%</text>
 			</text>
 			<button>
-				<placement x="48" y="2000" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="48" y="1968" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>X−</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>←</text>
 				<action function="compute">tile_x9-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="216" y="2000" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="188" y="1968" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>X+</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>→</text>
 				<action function="compute">tile_x9+32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="420" y="2000" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="328" y="1968" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>Y−</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>↑</text>
 				<action function="compute">tile_y9-32</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="588" y="2000" w="150" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="468" y="1968" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
-				<text>Y+</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>↓</text>
 				<action function="compute">tile_y9+32</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size9" op="!=" var2="0"/>
+				<placement x="608" y="1968" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>方形</text>
+				<action function="set">tile_size9=0</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 9 -size 0 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size9" var2="0"/>
+				<placement x="608" y="1968" w="132" h="76"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>方形</text>
+				<action function="set">tile_size9=0</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 9 -size 0 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size9" op="!=" var2="1"/>
+				<placement x="748" y="1968" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>横长</text>
+				<action function="set">tile_size9=1</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 9 -size 1 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size9" var2="1"/>
+				<placement x="748" y="1968" w="132" h="76"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>横长</text>
+				<action function="set">tile_size9=1</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 9 -size 1 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size9" op="!=" var2="2"/>
+				<placement x="888" y="1968" w="132" h="76"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>竖长</text>
+				<action function="set">tile_size9=2</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 9 -size 2 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="set">of_reload_back=tile_layout</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_size9" var2="2"/>
+				<placement x="888" y="1968" w="132" h="76"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>竖长</text>
+				<action function="set">tile_size9=2</action>
+				<action function="cmd">/system/bin/erhai-tile -tile 9 -size 2 -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
 				<action function="set">of_reload_back=tile_layout</action>
 				<action function="reload"/>
 			</button>
 
 			<button>
-				<placement x="%col1_x_indent%" y="2140" w="430" h="96"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="%col1_x_indent%" y="2080" w="430" h="96"/>
+				<fill color="%accent%"/>
 				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
 				<text>返回设置</text>
 				<action function="page">settings</action>
 			</button>
@@ -2045,12 +2803,70 @@
 			<template name="actionbar_back"/>
 			<template name="statusbarinfo"/>
 
-
+			<!-- Picture build: the picker sets tile_need_build=1 and returns here;
+			     one action per tile so the crop uses that tile's own tile_sizeN. -->
 			<action>
 				<condition var1="tile_need_build" var2="1"/>
 				<condition var1="tw_action_thread_running" op="!=" var2="1"/>
+				<condition var1="tile_target" var2="1"/>
 				<action function="set">tile_need_build=0</action>
-				<action function="cmd">/system/bin/erhai-tile -src &quot;%tile_pick_file%&quot; -tile %tile_target% -skin %tile_skin% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+				<action function="cmd">/system/bin/erhai-tile -src &quot;%tile_pick_file%&quot; -tile 1 -skin %tile_skin% -size %tile_size1% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+			</action>
+			<action>
+				<condition var1="tile_need_build" var2="1"/>
+				<condition var1="tw_action_thread_running" op="!=" var2="1"/>
+				<condition var1="tile_target" var2="2"/>
+				<action function="set">tile_need_build=0</action>
+				<action function="cmd">/system/bin/erhai-tile -src &quot;%tile_pick_file%&quot; -tile 2 -skin %tile_skin% -size %tile_size2% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+			</action>
+			<action>
+				<condition var1="tile_need_build" var2="1"/>
+				<condition var1="tw_action_thread_running" op="!=" var2="1"/>
+				<condition var1="tile_target" var2="3"/>
+				<action function="set">tile_need_build=0</action>
+				<action function="cmd">/system/bin/erhai-tile -src &quot;%tile_pick_file%&quot; -tile 3 -skin %tile_skin% -size %tile_size3% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+			</action>
+			<action>
+				<condition var1="tile_need_build" var2="1"/>
+				<condition var1="tw_action_thread_running" op="!=" var2="1"/>
+				<condition var1="tile_target" var2="4"/>
+				<action function="set">tile_need_build=0</action>
+				<action function="cmd">/system/bin/erhai-tile -src &quot;%tile_pick_file%&quot; -tile 4 -skin %tile_skin% -size %tile_size4% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+			</action>
+			<action>
+				<condition var1="tile_need_build" var2="1"/>
+				<condition var1="tw_action_thread_running" op="!=" var2="1"/>
+				<condition var1="tile_target" var2="5"/>
+				<action function="set">tile_need_build=0</action>
+				<action function="cmd">/system/bin/erhai-tile -src &quot;%tile_pick_file%&quot; -tile 5 -skin %tile_skin% -size %tile_size5% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+			</action>
+			<action>
+				<condition var1="tile_need_build" var2="1"/>
+				<condition var1="tw_action_thread_running" op="!=" var2="1"/>
+				<condition var1="tile_target" var2="6"/>
+				<action function="set">tile_need_build=0</action>
+				<action function="cmd">/system/bin/erhai-tile -src &quot;%tile_pick_file%&quot; -tile 6 -skin %tile_skin% -size %tile_size6% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+			</action>
+			<action>
+				<condition var1="tile_need_build" var2="1"/>
+				<condition var1="tw_action_thread_running" op="!=" var2="1"/>
+				<condition var1="tile_target" var2="7"/>
+				<action function="set">tile_need_build=0</action>
+				<action function="cmd">/system/bin/erhai-tile -src &quot;%tile_pick_file%&quot; -tile 7 -skin %tile_skin% -size %tile_size7% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+			</action>
+			<action>
+				<condition var1="tile_need_build" var2="1"/>
+				<condition var1="tw_action_thread_running" op="!=" var2="1"/>
+				<condition var1="tile_target" var2="8"/>
+				<action function="set">tile_need_build=0</action>
+				<action function="cmd">/system/bin/erhai-tile -src &quot;%tile_pick_file%&quot; -tile 8 -skin %tile_skin% -size %tile_size8% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
+			</action>
+			<action>
+				<condition var1="tile_need_build" var2="1"/>
+				<condition var1="tw_action_thread_running" op="!=" var2="1"/>
+				<condition var1="tile_target" var2="9"/>
+				<action function="set">tile_need_build=0</action>
+				<action function="cmd">/system/bin/erhai-tile -src &quot;%tile_pick_file%&quot; -tile 9 -skin %tile_skin% -size %tile_size9% &gt;/tmp/erhai-tile.log 2&gt;&amp;1</action>
 			</action>
 
 			<text style="text_ab_title">
@@ -2060,7 +2876,7 @@
 
 			<text style="caption">
 				<placement x="%col1_x_indent%" y="248"/>
-				<text>选一张图，自动裁切并保存到 /sdcard/Fox/tiles/</text>
+				<text>选图后按当前尺寸裁切并保存（Fox/tiles）</text>
 			</text>
 
 			<text style="text_body1">
@@ -2068,170 +2884,218 @@
 				<text>磁贴皮肤</text>
 			</text>
 			<text style="caption">
+				<condition var1="tile_skin" var2="0"/>
 				<placement x="%col1_x_indent%" y="384"/>
-				<text>当前：%tile_skin%</text>
+				<text>当前：纯色</text>
+			</text>
+			<text style="caption">
+				<condition var1="tile_skin" var2="1"/>
+				<placement x="%col1_x_indent%" y="384"/>
+				<text>当前：上图下文</text>
+			</text>
+			<text style="caption">
+				<condition var1="tile_skin" var2="2"/>
+				<placement x="%col1_x_indent%" y="384"/>
+				<text>当前：整张图片</text>
 			</text>
 
 			<button>
-				<placement x="%col1_x_indent%" y="440" w="300" h="96"/>
-				<fill color="%accent%"/>
-				<font resource="Secondary" color="%text_hl_btn%"/>
+				<condition var1="tile_skin" op="!=" var2="0"/>
+				<placement x="216" y="440" w="264" h="96"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
 				<text>纯色</text>
 				<action function="set">tile_skin=0</action>
 				<action function="set">of_reload_back=tile_settings</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="546" y="440" w="300" h="96"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<condition var1="tile_skin" var2="0"/>
+				<placement x="216" y="440" w="264" h="96"/>
+				<fill color="%accent%"/>
 				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>纯色</text>
+				<action function="set">tile_skin=0</action>
+				<action function="set">of_reload_back=tile_settings</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_skin" op="!=" var2="1"/>
+				<placement x="510" y="440" w="264" h="96"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
 				<text>上图下文</text>
 				<action function="set">tile_skin=1</action>
 				<action function="set">of_reload_back=tile_settings</action>
 				<action function="reload"/>
 			</button>
 			<button>
-				<placement x="876" y="440" w="300" h="96"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<condition var1="tile_skin" var2="1"/>
+				<placement x="510" y="440" w="264" h="96"/>
+				<fill color="%accent%"/>
 				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
+				<text>上图下文</text>
+				<action function="set">tile_skin=1</action>
+				<action function="set">of_reload_back=tile_settings</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_skin" op="!=" var2="2"/>
+				<placement x="804" y="440" w="264" h="96"/>
+				<fill color="%disabled_bg%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
+				<text>整张图片</text>
+				<action function="set">tile_skin=2</action>
+				<action function="set">of_reload_back=tile_settings</action>
+				<action function="reload"/>
+			</button>
+			<button>
+				<condition var1="tile_skin" var2="2"/>
+				<placement x="804" y="440" w="264" h="96"/>
+				<fill color="%accent%"/>
+				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
 				<text>整张图片</text>
 				<action function="set">tile_skin=2</action>
 				<action function="set">of_reload_back=tile_settings</action>
 				<action function="reload"/>
 			</button>
 
-			<text style="text_body1">
+			<text>
 				<placement x="%col1_x_indent%" y="590"/>
-				<text>磁贴 1 · 重启系统（宽）</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>1 · 重启系统</text>
 			</text>
 			<button>
-				<placement x="720" y="570" w="300" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="760" y="576" w="300" h="80"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
 				<text>选择图片</text>
 				<action function="set">tile_target=1</action>
 				<action function="set">tile_pick_file=</action>
 				<action function="page">tile_picker</action>
 			</button>
-
-			<text style="text_body1">
+			<text>
 				<placement x="%col1_x_indent%" y="690"/>
-				<text>磁贴 2 · 重启 Recovery（方）</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>2 · 重启 Recovery</text>
 			</text>
 			<button>
-				<placement x="720" y="670" w="300" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="760" y="676" w="300" h="80"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
 				<text>选择图片</text>
 				<action function="set">tile_target=2</action>
 				<action function="set">tile_pick_file=</action>
 				<action function="page">tile_picker</action>
 			</button>
-
-			<text style="text_body1">
+			<text>
 				<placement x="%col1_x_indent%" y="790"/>
-				<text>磁贴 3 · 重启 Bootloader（方）</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>3 · 重启 Bootloader</text>
 			</text>
 			<button>
-				<placement x="720" y="770" w="300" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="760" y="776" w="300" h="80"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
 				<text>选择图片</text>
 				<action function="set">tile_target=3</action>
 				<action function="set">tile_pick_file=</action>
 				<action function="page">tile_picker</action>
 			</button>
-
-			<text style="text_body1">
+			<text>
 				<placement x="%col1_x_indent%" y="890"/>
-				<text>磁贴 4 · 截屏（方）</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>4 · 截屏</text>
 			</text>
 			<button>
-				<placement x="720" y="870" w="300" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="760" y="876" w="300" h="80"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
 				<text>选择图片</text>
 				<action function="set">tile_target=4</action>
 				<action function="set">tile_pick_file=</action>
 				<action function="page">tile_picker</action>
 			</button>
-
-			<text style="text_body1">
+			<text>
 				<placement x="%col1_x_indent%" y="990"/>
-				<text>磁贴 5 · 重载主题（方）</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>5 · 重载主题</text>
 			</text>
 			<button>
-				<placement x="720" y="970" w="300" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="760" y="976" w="300" h="80"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
 				<text>选择图片</text>
 				<action function="set">tile_target=5</action>
 				<action function="set">tile_pick_file=</action>
 				<action function="page">tile_picker</action>
 			</button>
-
-			<text style="text_body1">
+			<text>
 				<placement x="%col1_x_indent%" y="1090"/>
-				<text>磁贴 6 · 控制台（宽）</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>6 · 控制台</text>
 			</text>
 			<button>
-				<placement x="720" y="1070" w="300" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="760" y="1076" w="300" h="80"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
 				<text>选择图片</text>
 				<action function="set">tile_target=6</action>
 				<action function="set">tile_pick_file=</action>
 				<action function="page">tile_picker</action>
 			</button>
-
-			<text style="text_body1">
+			<text>
 				<placement x="%col1_x_indent%" y="1190"/>
-				<text>磁贴 7 · 挂载管理（宽）</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>7 · 挂载管理</text>
 			</text>
 			<button>
-				<placement x="720" y="1170" w="300" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="760" y="1176" w="300" h="80"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
 				<text>选择图片</text>
 				<action function="set">tile_target=7</action>
 				<action function="set">tile_pick_file=</action>
 				<action function="page">tile_picker</action>
 			</button>
-
-			<text style="text_body1">
+			<text>
 				<placement x="%col1_x_indent%" y="1290"/>
-				<text>磁贴 8 · 清除分区（方）</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>8 · 清除分区</text>
 			</text>
 			<button>
-				<placement x="720" y="1270" w="300" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="760" y="1276" w="300" h="80"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
 				<text>选择图片</text>
 				<action function="set">tile_target=8</action>
 				<action function="set">tile_pick_file=</action>
 				<action function="page">tile_picker</action>
 			</button>
-
-			<text style="text_body1">
+			<text>
 				<placement x="%col1_x_indent%" y="1390"/>
-				<text>磁贴 9 · 高级工具（方）</text>
+				<font resource="Secondary" color="%text%"/>
+				<text>9 · 高级工具</text>
 			</text>
 			<button>
-				<placement x="720" y="1370" w="300" h="80"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<placement x="760" y="1376" w="300" h="80"/>
+				<fill color="%disabled_bg%"/>
 				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text%"/>
 				<text>选择图片</text>
 				<action function="set">tile_target=9</action>
 				<action function="set">tile_pick_file=</action>
@@ -2240,9 +3104,9 @@
 
 			<button>
 				<placement x="%col1_x_indent%" y="1500" w="430" h="100"/>
-				<fill color="%cards_bg%"/>
-				<font resource="Secondary" color="%text%"/>
+				<fill color="%accent%"/>
 				<highlight color="%highlight_color%"/>
+				<font resource="Secondary" color="%text_hl_btn%"/>
 				<text>返回设置</text>
 				<action function="page">settings</action>
 			</button>

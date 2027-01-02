@@ -16,18 +16,33 @@
 		<image name="rp_ic_bolt" filename="SVG/Custom/rp_bolt.svg" retainaspect="1" scale="1.40" tint="%accent%"/>
 		<shape name="rp_card_full" color="%cards_bg%" radius="36" w="2176" h="2028"/>
 		<shape name="rp_tile" color="%cards_bg%" radius="32" w="672" h="420"/>
-		<shape name="rp_tile_w" color="%cards_bg%" radius="32" w="1184" h="448"/>
-		<shape name="rp_tile_s" color="%cards_bg%" radius="32" w="448" h="448"/>
+		<!-- Card surfaces: continuous curvature corners (smooth=1, same
+		     outline as erhai-tile's picture corners), 448 square, 1184 wide,
+		     448x720 tall. -->
+		<shape name="rp_tile_w" color="%cards_bg%" radius="32" w="1184" h="448" corners="all" smooth="1"/>
+		<shape name="rp_tile_s" color="%cards_bg%" radius="32" w="448" h="448" corners="all" smooth="1"/>
+		<shape name="rp_tile_t" color="%cards_bg%" radius="32" w="448" h="720" corners="all" smooth="1"/>
+		<!-- Caption scrims for the full-bleed skin: only the two bottom
+		     corners are rounded so the picture's own rounded bottom corners
+		     stay visible (a square fill used to bury them). -->
+		<shape name="rp_tile_mask_s" color="#00000099" radius="32" w="448" h="140" corners="bottom" smooth="1"/>
+		<shape name="rp_tile_mask_w" color="#00000099" radius="32" w="1184" h="140" corners="bottom" smooth="1"/>
+		<shape name="rp_tile_mask_t" color="#00000099" radius="32" w="448" h="140" corners="bottom" smooth="1"/>
+		<!-- Icon badges behind the solid-skin icons (linecolour reads as a
+		     subtle tile against the card in every style: grey on white,
+		     lifted on black/brown, tan on cream). -->
+		<shape name="rp_badge_s" color="%linecolor%" radius="36" w="128" h="128" corners="all" smooth="1"/>
+		<shape name="rp_badge_w" color="%linecolor%" radius="40" w="144" h="144" corners="all" smooth="1"/>
 
-		<image name="rp_t_psystem" filename="SVG/Custom/rp_system.svg" retainaspect="1" scale="2.20" tint="%accent%"/>
-		<image name="rp_t_restart" filename="SVG/Custom/rp_recovery.svg" retainaspect="1" scale="2.20" tint="%accent%"/>
-		<image name="rp_t_bootldr" filename="SVG/Custom/rp_bootloader.svg" retainaspect="1" scale="2.20" tint="%accent%"/>
-		<image name="rp_t_shot" filename="SVG/Custom/rp_screenshot.svg" retainaspect="1" scale="2.20" tint="%accent%"/>
-		<image name="rp_t_style" filename="SVG/Custom/rp_theme.svg" retainaspect="1" scale="2.20" tint="%accent%"/>
-		<image name="rp_t_mount" filename="SVG/Custom/rp_mount.svg" retainaspect="1" scale="2.20" tint="%accent%"/>
-		<image name="rp_t_wipe" filename="SVG/Custom/rp_wipe.svg" retainaspect="1" scale="2.20" tint="%accent%"/>
-		<image name="rp_t_term" filename="SVG/Custom/rp_console.svg" retainaspect="1" scale="2.20" tint="%accent%"/>
-		<image name="rp_t_adv" filename="SVG/Custom/rp_advanced.svg" retainaspect="1" scale="2.20" tint="%accent%"/>
+		<image name="rp_t_psystem" filename="SVG/Custom/rp_system.svg" retainaspect="1" scale="4.20" tint="%accent%"/>
+		<image name="rp_t_restart" filename="SVG/Custom/rp_recovery.svg" retainaspect="1" scale="4.20" tint="%accent%"/>
+		<image name="rp_t_bootldr" filename="SVG/Custom/rp_bootloader.svg" retainaspect="1" scale="4.20" tint="%accent%"/>
+		<image name="rp_t_shot" filename="SVG/Custom/rp_screenshot.svg" retainaspect="1" scale="4.20" tint="%accent%"/>
+		<image name="rp_t_style" filename="SVG/Custom/rp_theme.svg" retainaspect="1" scale="4.20" tint="%accent%"/>
+		<image name="rp_t_mount" filename="SVG/Custom/rp_mount.svg" retainaspect="1" scale="4.20" tint="%accent%"/>
+		<image name="rp_t_wipe" filename="SVG/Custom/rp_wipe.svg" retainaspect="1" scale="4.20" tint="%accent%"/>
+		<image name="rp_t_term" filename="SVG/Custom/rp_console.svg" retainaspect="1" scale="4.20" tint="%accent%"/>
+		<image name="rp_t_adv" filename="SVG/Custom/rp_advanced.svg" retainaspect="1" scale="4.20" tint="%accent%"/>
 		<!-- user photos for tiles 1..9: tileN.png = full bleed (skin 2),
 		     tileN_s.png = top strip (skin 1); erhai-tile writes both -->
 		<image name="rp_tile_ph1" filename="/sdcard/Fox/tiles/tile1.png"/>

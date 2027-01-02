@@ -1,77 +1,323 @@
+diff --git a/twrp.cpp b/twrp.cpp
+index 5579974..de262ce 100644
 --- a/twrp.cpp
 +++ b/twrp.cpp
-@@ -21,6 +21,7 @@
+@@ -21,6 +21,10 @@
  
  #include <stdio.h>
  #include <stdlib.h>
 +#include <dirent.h>
++#include <errno.h>
++#include <string.h>
++#include <strings.h>
  #include <string>
  #include <sys/stat.h>
  #include <sys/types.h>
-@@ -565,6 +566,66 @@
- 				if (lastVal > 100)	lastVal = 101;
- 				if (lastVal < 0)	lastVal = 0;
- 			}
-+			// oplus_chg_v2 on erhai often publishes capacity=0 (or no capacity at
-+			// all) for the first seconds after the health service starts. Treat
-+			// 0 as "no reading yet": walk /sys/class/power_supply for a usable
-+			// value, and only fall back to 0 when nothing else reports one.
-+			if (lastVal <= 0) {
-+				static const char *kSupplyDirs[] = {"/sys/class/power_supply", "/sys/class/power_supply/battery"};
-+				(void)kSupplyDirs;
-+				DIR *psdir = opendir("/sys/class/power_supply");
-+				if (psdir) {
-+					struct dirent *de;
-+					int best = -1;
-+					while ((de = readdir(psdir)) != NULL) {
-+						if (de->d_name[0] == '.') continue;
-+						// prefer nodes whose name mentions battery/bms
-+						bool preferred = strstr(de->d_name, "batt") != NULL || strstr(de->d_name, "bms") != NULL;
-+						static const char *kFiles[] = {"capacity", "capacity_level", "charge_counter", "charge_full", "energy_counter", "energy_full"};
-+						for (size_t fi = 0; fi < sizeof(kFiles) / sizeof(kFiles[0]); fi++) {
-+							string probe = string("/sys/class/power_supply/") + de->d_name + "/" + kFiles[fi];
-+							FILE *f = fopen(probe.c_str(), "rt");
-+							if (!f) continue;
-+							char buf[32] = {0};
-+							bool ok = fgets(buf, sizeof(buf), f) != NULL;
-+							fclose(f);
-+							if (!ok) continue;
-+							int v = -1;
-+							if (strcmp(kFiles[fi], "capacity_level") == 0) {
-+								if (strncmp(buf, "Full", 4) == 0) v = 100;
-+								else if (strncmp(buf, "Good", 4) == 0) v = 80;
-+								else if (strncmp(buf, "Normal", 6) == 0) v = 50;
-+								else if (strncmp(buf, "Unknown", 7) == 0) v = 0;
-+							} else if (strcmp(kFiles[fi], "charge_counter") == 0 || strcmp(kFiles[fi], "energy_counter") == 0) {
-+								// counters are in uAh/uWh: convert with the matching full value
-+								const char *fullname = (kFiles[fi][0] == 'c') ? "/sys/class/power_supply/" : "/sys/class/power_supply/";
-+								string fullpath = string(fullname) + de->d_name + "/" + ((kFiles[fi][0] == 'c') ? "charge_full" : "energy_full");
-+								FILE *ff = fopen(fullpath.c_str(), "rt");
-+								if (ff) {
-+									char fbuf[32] = {0};
-+									long long counter = atoll(buf);
-+									long long full = 0;
-+									if (fgets(fbuf, sizeof(fbuf), ff)) full = atoll(fbuf);
-+									fclose(ff);
-+									if (full > 0 && counter >= 0) v = (int)(counter * 100 / full);
-+								}
-+							} else {
-+								v = atoi(buf);
-+							}
-+							if (v >= 0 && v <= 100) {
-+								if (preferred || best < 0) best = v;
-+								if (preferred) break;
-+							}
-+						}
-+						if (best > 0) break;
-+					}
-+					closedir(psdir);
-+					if (best >= 0) {
-+						lastVal = best;
-+						LOGINFO("battery: capacity fallback read %d%% from /sys/class/power_supply\n", best);
+@@ -410,6 +414,232 @@ static bool Fox_CheckReload_Themes() {
+ #endif
+ }
+ 
++// --- Battery capacity fallback ------------------------------------------
++//
++// oplus_chg_v2 on erhai publishes /sys/class/power_supply/battery/capacity as
++// 0 (or nothing at all, or a negative number) for the first seconds after the
++// health service starts, and can drop back to 0 while the charger settles.
++// None of those is a usable percentage, so every 0 / negative / missing reading
++// re-runs the walk over /sys/class/power_supply below; the last real value is
++// kept while nothing better is available, so the status bar never shows -1%.
++
++static bool Fox_BatteryReadNumber(const string& path, long long *out)
++{
++	FILE *f = fopen(path.c_str(), "rt");
++	if (!f)
++		return false;
++	char buf[64] = {0};
++	bool ok = fgets(buf, sizeof(buf), f) != NULL;
++	fclose(f);
++	if (!ok || buf[0] == '\0')
++		return false;
++	char *end = NULL;
++	errno = 0;
++	long long v = strtoll(buf, &end, 10);
++	if (end == buf || errno != 0)
++		return false;
++	*out = v;
++	return true;
++}
++
++// Returns true when the file exists and holds text; sets out to "<missing>"
++// when it cannot be read, so the one-shot dump below stays readable.
++static bool Fox_BatteryReadText(const string& path, char *out, size_t len)
++{
++	FILE *f = fopen(path.c_str(), "rt");
++	if (!f) {
++		snprintf(out, len, "<missing>");
++		return false;
++	}
++	bool ok = fgets(out, len, f) != NULL;
++	fclose(f);
++	if (!ok) {
++		snprintf(out, len, "<empty>");
++		return false;
++	}
++	size_t n = strlen(out);
++	while (n > 0 && (out[n - 1] == '\n' || out[n - 1] == '\r' || out[n - 1] == ' '))
++		out[--n] = '\0';
++	if (n == 0)
++		snprintf(out, len, "<empty>");
++	return true;
++}
++
++// Dump every supply node once when the fallback starts, so recovery.log shows
++// what sysfs actually offers on this device. A second dump is allowed when the
++// first scan found nothing usable (the vendor node may have shown up later);
++// after that it stays quiet and never logs every second.
++static void Fox_BatteryLogSupplies(int scan_result)
++{
++	static int dumps = 0;
++	if (dumps > 0 && (dumps >= 2 || scan_result >= 0))
++		return;
++	dumps++;
++
++	static const char *kFields[] = {"capacity", "real_capacity", "status", "capacity_level",
++					"charge_counter", "charge_full", "energy_counter", "energy_full"};
++	DIR *psdir = opendir("/sys/class/power_supply");
++	if (!psdir) {
++		LOGINFO("battery fallback: opendir(/sys/class/power_supply) failed: %s (scan=%d)\n",
++			strerror(errno), scan_result);
++		return;
++	}
++	struct dirent *de;
++	while ((de = readdir(psdir)) != NULL) {
++		if (de->d_name[0] == '.')
++			continue;
++		string line;
++		for (size_t i = 0; i < sizeof(kFields) / sizeof(kFields[0]); i++) {
++			char val[64];
++			char *p = val;
++			Fox_BatteryReadText(string("/sys/class/power_supply/") + de->d_name + "/" + kFields[i],
++					    val, sizeof(val));
++			line += " ";
++			line += kFields[i];
++			line += "=";
++			line += p;
++		}
++		LOGINFO("battery fallback: supply %s:%s\n", de->d_name, line.c_str());
++	}
++	closedir(psdir);
++	LOGINFO("battery fallback: scan result %d\n", scan_result);
++}
++
++// Percentage from one supply node. >0 usable value, 0 only zero readings were
++// found (still valid, but other nodes are asked first), -1 nothing usable.
++// *quality ranks how trustworthy the number is: 3 direct capacity file,
++// 2 counter/full ratio, 1 coarse capacity_level string.
++static int Fox_BatteryNodePercent(const string& dir, int *quality)
++{
++	int result = -1;
++	*quality = 0;
++
++	// Direct percentage files.
++	static const char *kPercentFiles[] = {"capacity", "real_capacity"};
++	for (size_t i = 0; i < sizeof(kPercentFiles) / sizeof(kPercentFiles[0]); i++) {
++		long long v = 0;
++		if (!Fox_BatteryReadNumber(dir + "/" + kPercentFiles[i], &v))
++			continue;
++		if (v < 0)
++			continue;
++		if (v > 100)
++			v = 100;
++		if (v > 0) {
++			*quality = 3;
++			return (int)v;
++		}
++		result = 0;
++	}
++
++	// Counters, converted with their matching "full" value; guard div by zero.
++	struct { const char *counter; const char *full; } kRatioFiles[] = {
++		{"charge_counter", "charge_full"},
++		{"energy_counter", "energy_full"},
++	};
++	for (size_t i = 0; i < sizeof(kRatioFiles) / sizeof(kRatioFiles[0]); i++) {
++		long long counter = 0, full = 0;
++		if (!Fox_BatteryReadNumber(dir + "/" + kRatioFiles[i].counter, &counter))
++			continue;
++		if (counter < 0)
++			continue;
++		if (!Fox_BatteryReadNumber(dir + "/" + kRatioFiles[i].full, &full))
++			continue;
++		if (full <= 0)
++			continue;
++		long long pct = counter * 100 / full;
++		if (pct > 100)
++			pct = 100;
++		if (pct > 0) {
++			*quality = 2;
++			return (int)pct;
++		}
++		result = 0;
++	}
++
++	// Last resort: the coarse capacity_level string.
++	char lvl[32];
++	if (Fox_BatteryReadText(dir + "/capacity_level", lvl, sizeof(lvl))) {
++		int pct = -1;
++		if (strcasecmp(lvl, "Full") == 0)
++			pct = 100;
++		else if (strcasecmp(lvl, "Good") == 0)
++			pct = 80;
++		else if (strcasecmp(lvl, "Normal") == 0)
++			pct = 50;
++		else if (strcasecmp(lvl, "Low") == 0)
++			pct = 20;
++		else if (strcasecmp(lvl, "Critical") == 0)
++			pct = 5;
++		else if (strcasecmp(lvl, "Unknown") == 0)
++			pct = 0;
++		if (pct > 0) {
++			*quality = 1;
++			return pct;
++		}
++		if (pct == 0)
++			result = 0;
++	}
++
++	return result;
++}
++
++// Walk /sys/class/power_supply for a usable percentage. Nodes named like the
++// battery itself (battery/batt/bms) are probed first, USB/charger/wireless
++// nodes are skipped unless they carry a battery-ish name, and the most
++// trustworthy reading wins: a direct capacity file beats a counter ratio, which
++// beats the coarse capacity_level string. Returns 0..100, or -1 when nothing
++// usable exists.
++static int Fox_BatteryScanSupplies(void)
++{
++	DIR *psdir = opendir("/sys/class/power_supply");
++	if (!psdir)
++		return -1;
++
++	static const char *kSkip[] = {"usb", "otg", "wireless", "wifi", "main", "pc_port",
++				      "charger", "parallel"};
++	int best = -1, best_quality = 0;
++	struct dirent *de;
++	// Pass 0 probes battery-ish nodes only (battery/batt/bms); if one of them
++	// reports a real value we never let a charger-ish node override it.
++	for (int pass = 0; pass < 2; pass++) {
++		rewinddir(psdir);
++		while ((de = readdir(psdir)) != NULL) {
++			if (de->d_name[0] == '.')
++				continue;
++			bool preferred = strstr(de->d_name, "battery") != NULL ||
++					 strstr(de->d_name, "batt") != NULL ||
++					 strstr(de->d_name, "bms") != NULL;
++			if ((pass == 0) != preferred)
++				continue;
++			if (!preferred) {
++				bool skip = false;
++				for (size_t i = 0; i < sizeof(kSkip) / sizeof(kSkip[0]); i++) {
++					if (strstr(de->d_name, kSkip[i]) != NULL) {
++						skip = true;
++						break;
 +					}
 +				}
++				if (skip)
++					continue;
 +			}
++			int quality = 0;
++			int pct = Fox_BatteryNodePercent(string("/sys/class/power_supply/") + de->d_name, &quality);
++			if (pct > 0) {
++				if (quality > best_quality) {
++					best = pct;
++					best_quality = quality;
++				}
++			} else if (pct == 0 && best < 0) {
++				best = 0; // valid zero, still keep looking for a positive value
++			}
++		}
++		if (best_quality > 0)
++			break;
++	}
++	closedir(psdir);
++	return best;
++}
++
+ // main()
+ int main(int argc, char **argv) {
+ 	// Recovery needs to install world-readable files, so clear umask
+@@ -544,13 +774,16 @@ int main(int argc, char **argv) {
+ 
+ 	std::string value;
+ 	static char charging = ' ';
+-	static int lastVal = -1;
++	// Starts at 0, never -1: GUIBattery renders "-1%" straight onto the status
++	// bar before the first successful read.
++	static int lastVal = 0;
+ 
+ 	// Function to monitor battery in the background
+ 	auto monitorBatteryInBackground = [&]() {
+ 		while (true) {
+ #ifdef TW_USE_LEGACY_BATTERY_SERVICES
+-			char cap_s[4];
++			char cap_s[32];
++			int capacity = -1;
+ #ifdef TW_CUSTOM_BATTERY_PATH
+ 			string capacity_file = EXPAND(TW_CUSTOM_BATTERY_PATH);
+ 			capacity_file += "/capacity";
+@@ -559,12 +792,29 @@ int main(int argc, char **argv) {
+ 			FILE * cap = fopen("/sys/class/power_supply/battery/capacity","rt");
+ #endif
+ 			if (cap) {
+-				fgets(cap_s, 4, cap);
++				cap_s[0] = '\0';
++				if (fgets(cap_s, sizeof(cap_s), cap)) {
++					char *end = NULL;
++					long parsed = strtol(cap_s, &end, 10);
++					if (end != cap_s)
++						capacity = (int)parsed;
++				}
+ 				fclose(cap);
+-				lastVal = atoi(cap_s);
+-				if (lastVal > 100)	lastVal = 101;
+-				if (lastVal < 0)	lastVal = 0;
+ 			}
++			if (capacity > 100)
++				capacity = 100;
++			if (capacity <= 0) {
++				// 0, a negative value, junk or a missing file: all mean "no
++				// usable percentage right now", so keep looking in sysfs on
++				// every round until a real reading shows up. The last good
++				// value is kept while nothing better exists.
++				int fallback = Fox_BatteryScanSupplies();
++				Fox_BatteryLogSupplies(fallback);
++				if (fallback > 0)
++					capacity = fallback;
++			}
++			if (capacity > 0)
++				lastVal = capacity;
  #ifdef TW_CUSTOM_BATTERY_PATH
  			string status_file = EXPAND(TW_CUSTOM_BATTERY_PATH);
  			status_file += "/status";
+@@ -587,7 +837,20 @@ int main(int argc, char **argv) {
+ 			} else {
+ 				charging = ' ';
+ 			}
+-			lastVal = battery_info.capacity;
++			int capacity = battery_info.capacity;
++			if (capacity > 100)
++				capacity = 100;
++			if (capacity <= 0) {
++				// Health HAL reports INT32_MIN/negative or a 0 placeholder
++				// when the vendor battery node is not up yet; fall back to
++				// sysfs the same way the legacy path does.
++				int fallback = Fox_BatteryScanSupplies();
++				Fox_BatteryLogSupplies(fallback);
++				if (fallback > 0)
++					capacity = fallback;
++			}
++			if (capacity > 0)
++				lastVal = capacity;
+ #endif // TW_USE_LEGACY_BATTERY_SERVICES
+ 			// Format the value based on the background updates
+ 			value = std::to_string(lastVal);

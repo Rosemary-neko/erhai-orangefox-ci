@@ -2,41 +2,92 @@
 <recovery>
 	<templates>
 		<template name="statusbarinfo">
-			<!-- Left: CPU temp | RAM usage / total RAM -->
+			<!-- ================= Left ================= -->
+			<!-- center_clock != 2: CPU temp | RAM usage / total RAM -->
 			<text style="text_status">
 				<condition var1="show_cpu_temp" var2="0"/>
+				<condition var1="center_clock" op="!=" var2="2"/>
 				<placement x="%status_indent_left%" y="25"/>
 				<text>RAM: %tw_ram_usage%</text>
 			</text>
 			<text style="text_status">
 				<condition var1="show_cpu_temp" var2="1"/>
+				<condition var1="center_clock" op="!=" var2="2"/>
 				<placement x="%status_indent_left%" y="25"/>
 				<text>{@cpu_temp} | RAM: %tw_ram_usage%</text>
 			</text>
+			<!-- center_clock == 2: clock takes the left slot instead -->
+			<text style="text_status">
+				<condition var1="center_clock" var2="2"/>
+				<placement x="%status_indent_left%" y="25"/>
+				<text>%tw_time_full%</text>
+			</text>
 
-			<!-- Middle: 12hr clock with seconds, full day, date, full month, year -->
+			<!-- ================= Middle ================= -->
+			<!-- Simulating overlay always wins over the clock -->
 			<text style="text_status">
 				<condition var1="tw_simulate_actions" var2="1"/>
 				<placement x="1696" y="25" placement="5"/>
 				<text>{@simulating}</text>
 			</text>
+			<!-- center_clock == 1: centered 12hr clock with seconds, full day/date -->
 			<text style="text_status">
+				<condition var1="center_clock" var2="1"/>
 				<condition var1="tw_simulate_actions" op="!=" var2="1"/>
 				<placement x="1696" y="25" placement="5"/>
 				<text>%tw_time_full%</text>
 			</text>
 
-			<!-- Right: Active A/B slot | Codename, then battery icon + percent
-			     at the far right (stock battery_style_2 widget, icon left of
-			     the percent text, bolt overlaid while charging). -->
-			<!-- Left of the battery widget: leave room for icon (63px) plus
-			     the percent text that the battery widget right-aligns at x
-			     3331, so the two never overlap. -->
+			<!-- ================= Right ================= -->
+			<!-- center_clock == 0: clock right-aligned, left of the battery widget -->
 			<text style="text_status">
-				<placement x="3160" y="25" placement="1"/>
+				<condition var1="center_clock" var2="0"/>
+				<placement x="3130" y="25" placement="1"/>
+				<text>%tw_time_full%</text>
+			</text>
+			<!-- Active A/B slot | Codename. Right-aligned at x = 3130 when the
+			     clock is elsewhere; when the clock itself sits on the right
+			     (center_clock == 0) it moves to x = 2230, just left of the
+			     ~875px wide full date/time string, so the two never overlap. -->
+			<text style="text_status">
+				<condition var1="center_clock" op="!=" var2="0"/>
+				<placement x="3130" y="25" placement="1"/>
 				<text>槽位 %tw_active_slot% | %property.ro.product.device%</text>
 			</text>
+			<text style="text_status">
+				<condition var1="center_clock" var2="0"/>
+				<placement x="2230" y="25" placement="1"/>
+				<text>槽位 %tw_active_slot% | %property.ro.product.device%</text>
+			</text>
+
+			<!-- Battery widget: always pinned to the far right (its placement X is
+			     the right edge of the percent text), only the icon style changes.
+			     GUIBattery hides the icon and shows tw_battery_charge ("88%+ ")
+			     itself when enable_battery == 0, so all three widgets stay here.
+
+			     x = 3331 is the right edge of the percent text. The widest
+			     variant is style 2 at 100%: 63px icon + 10px padding + a 103px
+			     "100%" text, so the icon's left edge sits near x = 3155. The
+			     right-aligned texts above end at x = 3130, keeping a ~25px gap
+			     at worst in every style; when enable_battery == 0 no icon is
+			     drawn and only tw_battery_charge (e.g. "88%+ ") is shown. -->
+			<!-- All three are vertically centred on the same line as the
+			     original style 2 widget (centre y = 46):
+			     y + h / 2 = 24 + 22 = 22 + 24 = 30 + 16 = 46. -->
+			<!-- style_battery == 0: pie battery (battery_p 26x44) -->
+			<battery>
+				<condition var1="style_battery" op="!=" var2="1"/>
+				<condition var1="style_battery" op="!=" var2="2"/>
+				<placement x="3331" y="24" w="26" h="44"/>
+			</battery>
+			<!-- style_battery == 1: circular states battery (48x48) -->
+			<battery style="battery_circle">
+				<condition var1="style_battery" var2="1"/>
+				<placement x="3331" y="22" w="48" h="48"/>
+			</battery>
+			<!-- style_battery == 2: Material You states battery (63x32) -->
 			<battery style="battery_style_2">
+				<condition var1="style_battery" var2="2"/>
 				<placement x="3331" y="30" w="63" h="32"/>
 			</battery>
 		</template>

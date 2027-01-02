@@ -1,0 +1,655 @@
+--- a/gui/resources.cpp
++++ b/gui/resources.cpp
+@@ -274,165 +274,469 @@
+ // [f/d] draw antialiased circles, rectangles, rounded rectangles
+ // radius == -1 - fully rounded sides
+ // stroke == 0 - filled shape
++// corners_to_round selects which corners are rounded (default: all of them)
++// smooth == true draws continuous curvature (squircle) corners, not arcs
+ // It's here because modifying minuitwrp requires full project rebuild
++namespace {
++
++enum {
++	kShapeAA = 4,             // subsamples per pixel along the curved outline
++	kShapeAA2 = kShapeAA * kShapeAA,
++	kShapeCurveSegs = 16,     // outline segments per bezier piece of a corner
++	kShapeCurveMax = 3 * kShapeCurveSegs + 1
++};
++
++// Edge coefficients of a continuous curvature corner (same construction as
++// OpenRenderBox's RoundedRect.cpp): a corner is three cubic beziers whose
++// tangent points slide along the straight edges, from `radius` (when two
++// corners meet) up to 1.528665 * radius (when the edge is long enough).
++struct ShapeEdge {
++	float start, control1, control2;
++};
++
++static ShapeEdge shapeEdgeCoefficients(float length, float a, float b)
++{
++	float sum = a + b;
++	float len = length < 0.0f ? -length : length;
++	if (sum <= 0.0f)
++		return { 1.528665f, 1.08849f, 0.868407f };
++	float ratio = (len - sum) / (sum * 0.528664947f);
++	if (ratio >= 1.0f)
++		return { 1.528665f, 1.08849f, 0.868407f };
++	float t = ratio > 0.0f ? ratio : 0.0f;
++	return {
++		1.0f + t * 0.528664947f,
++		0.96f + t * 0.128490031f,
++		0.82f + t * 0.0484070182f
++	};
++}
++
++// One corner of a rounded rectangle. Corner local coordinates are (tu, tv) in
++// units of the corner radius: the outline runs from (umax, 0) on the incoming
++// edge to (0, vmax) on the outgoing edge and the interior is at larger tv.
++struct ShapeCorner {
++	bool rounded;
++	float ox, oy;            // corner origin
++	float inx, iny;          // incoming edge direction (towards the corner)
++	float outx, outy;        // outgoing edge direction (away from the corner)
++	float a, b;              // radius along the incoming / outgoing edge
++	float umax, vmax;        // outline extent in normalized coordinates
++	int x0, y0, x1, y1;      // pixel box of the corner region (inclusive)
++	int count;               // outline samples, sorted by increasing u
++	float pu[kShapeCurveMax], pv[kShapeCurveMax];
++};
++
++static void shapeCubicAt(float t, const float c[8], float *u, float *v)
++{
++	float mt = 1.0f - t;
++	float w0 = mt * mt * mt;
++	float w1 = 3.0f * mt * mt * t;
++	float w2 = 3.0f * mt * t * t;
++	float w3 = t * t * t;
++	*u = w0 * c[0] + w1 * c[2] + w2 * c[4] + w3 * c[6];
++	*v = w0 * c[1] + w1 * c[3] + w2 * c[5] + w3 * c[7];
++}
++
++static int shapeFloor(float v)
++{
++	int i = (int)v;
++	return (float)i > v ? i - 1 : i;
++}
++
++static int shapeCeil(float v)
++{
++	int i = (int)v;
++	return (float)i < v ? i + 1 : i;
++}
++
++static void shapeInitCorner(ShapeCorner &k, bool rounded, float ox, float oy,
++	float inx, float iny, float outx, float outy, float rx, float ry,
++	const ShapeEdge &before, const ShapeEdge &after, bool smooth)
++{
++	k.rounded = rounded;
++	k.ox = ox; k.oy = oy;
++	k.inx = inx; k.iny = iny;
++	k.outx = outx; k.outy = outy;
++	k.a = inx == 0.0f ? ry : rx;
++	k.b = outx == 0.0f ? ry : rx;
++	k.umax = 0.0f; k.vmax = 0.0f;
++	k.count = 0;
++	k.x0 = 0; k.y0 = 0; k.x1 = -1; k.y1 = -1;
++	if (!rounded || k.a <= 0.0f || k.b <= 0.0f)
++		return;
++
++	float cu[kShapeCurveMax], cv[kShapeCurveMax];
++	int n = 0;
++	if (smooth) {
++		const float small = 0.0749114f, large = 0.631494f;
++		const float middle1 = 0.16906f, middle2 = 0.372824f;
++		const float seg[3][8] = {
++			{ before.start, 0.0f, before.control1, 0.0f, before.control2, 0.0f, large, small },
++			{ large, small, middle2, middle1, middle1, middle2, small, large },
++			{ small, large, 0.0f, after.control2, 0.0f, after.control1, 0.0f, after.start }
++		};
++		k.umax = before.start;
++		k.vmax = after.start;
++		for (int s = 0; s < 3; ++s) {
++			for (int i = (s == 0 ? 0 : 1); i <= kShapeCurveSegs && n < kShapeCurveMax; ++i) {
++				float t = (float)i / (float)kShapeCurveSegs;
++				shapeCubicAt(t, seg[s], &cu[n], &cv[n]);
++				n++;
++			}
++		}
++	} else {
++		const float kk = 1.0f - 0.5522847498f;
++		const float seg[8] = { 1.0f, 0.0f, kk, 0.0f, 0.0f, kk, 0.0f, 1.0f };
++		k.umax = 1.0f;
++		k.vmax = 1.0f;
++		for (int i = 0; i <= kShapeCurveSegs && n < kShapeCurveMax; ++i) {
++			float t = (float)i / (float)kShapeCurveSegs;
++			shapeCubicAt(t, seg, &cu[n], &cv[n]);
++			n++;
++		}
++	}
++	// The outline is generated from (umax, 0) towards (0, vmax): store it
++	// sorted by increasing u so the boundary v can be looked up for any u.
++	k.count = n;
++	for (int i = 0; i < n; ++i) {
++		k.pu[i] = cu[n - 1 - i];
++		k.pv[i] = cv[n - 1 - i];
++	}
++
++	float bx[4], by[4];
++	const float us[4] = { 0.0f, k.umax, 0.0f, k.umax };
++	const float vs[4] = { 0.0f, 0.0f, k.vmax, k.vmax };
++	for (int i = 0; i < 4; ++i) {
++		bx[i] = k.ox + k.inx * us[i] * k.a + k.outx * vs[i] * k.b;
++		by[i] = k.oy + k.iny * us[i] * k.a + k.outy * vs[i] * k.b;
++	}
++	float minx = bx[0], maxx = bx[0], miny = by[0], maxy = by[0];
++	for (int i = 1; i < 4; ++i) {
++		minx = std::min(minx, bx[i]); maxx = std::max(maxx, bx[i]);
++		miny = std::min(miny, by[i]); maxy = std::max(maxy, by[i]);
++	}
++	k.x0 = shapeFloor(minx);
++	k.y0 = shapeFloor(miny);
++	k.x1 = shapeCeil(maxx) - 1;
++	k.y1 = shapeCeil(maxy) - 1;
++}
++
++// Boundary v of the corner outline at tu (tu in [0, umax]).
++static float shapeCornerVAt(const ShapeCorner &k, float tu)
++{
++	int hi = k.count - 1;
++	if (tu <= k.pu[0])
++		return k.pv[0];
++	if (tu >= k.pu[hi])
++		return k.pv[hi];
++	int lo = 0;
++	while (hi - lo > 1) {
++		int mid = (lo + hi) >> 1;
++		if (k.pu[mid] <= tu)
++			lo = mid;
++		else
++			hi = mid;
++	}
++	float du = k.pu[hi] - k.pu[lo];
++	float f = du > 0.0f ? (tu - k.pu[lo]) / du : 0.0f;
++	return k.pv[lo] + (k.pv[hi] - k.pv[lo]) * f;
++}
++
++struct ShapeGeometry {
++	float x0, y0, x1, y1;
++	ShapeCorner corner[4];
++	bool contains(float px, float py) const;
++};
++
++// True when the point is inside the (rounded) rectangle, corners included.
++bool ShapeGeometry::contains(float px, float py) const
++{
++	if (px < x0 || py < y0 || px > x1 || py > y1)
++		return false;
++	for (int i = 0; i < 4; ++i) {
++		const ShapeCorner &k = corner[i];
++		if (k.count <= 0)
++			continue;
++		float dx = px - k.ox;
++		float dy = py - k.oy;
++		float tu = (dx * k.inx + dy * k.iny) / k.a;
++		float tv = (dx * k.outx + dy * k.outy) / k.b;
++		if (tu >= k.umax || tv >= k.vmax)
++			continue; // straight part of the edge, never cut by this corner
++		if (tv < shapeCornerVAt(k, tu))
++			return false; // outside the rounded corner
++	}
++	return true;
++}
++
++static void shapeInitGeometry(ShapeGeometry &g, int w, int h,
++	float left, float top, float width, float height, float rx, float ry,
++	RoundedCornerFlags flags, bool smooth)
++{
++	g.x0 = left; g.y0 = top;
++	g.x1 = left + width; g.y1 = top + height;
++	for (int i = 0; i < 4; ++i) {
++		g.corner[i].count = 0;
++		g.corner[i].x1 = -1;
++	}
++	if (width <= 0.0f || height <= 0.0f) {
++		g.x1 = g.x0 - 1.0f; // empty: contains() is always false
++		g.y1 = g.y0 - 1.0f;
++		return;
++	}
++
++	bool on[4];
++	on[0] = flags & RoundedCornerFlags::TOP_LEFT;
++	on[1] = flags & RoundedCornerFlags::TOP_RIGHT;
++	on[2] = flags & RoundedCornerFlags::BOTTOM_RIGHT;
++	on[3] = flags & RoundedCornerFlags::BOTTOM_LEFT;
++	float crx[4], cry[4];
++	for (int i = 0; i < 4; ++i) {
++		crx[i] = on[i] ? rx : 0.0f;
++		cry[i] = on[i] ? ry : 0.0f;
++	}
++
++	ShapeEdge e0 = shapeEdgeCoefficients(width, crx[0], crx[1]);
++	ShapeEdge e1 = shapeEdgeCoefficients(height, cry[1], cry[2]);
++	ShapeEdge e2 = shapeEdgeCoefficients(width, crx[2], crx[3]);
++	ShapeEdge e3 = shapeEdgeCoefficients(height, cry[3], cry[0]);
++
++	shapeInitCorner(g.corner[0], on[0], left, top, 0.0f, 1.0f, 1.0f, 0.0f,
++		crx[0], cry[0], e3, e0, smooth);
++	shapeInitCorner(g.corner[1], on[1], left + width, top, -1.0f, 0.0f, 0.0f, 1.0f,
++		crx[1], cry[1], e0, e1, smooth);
++	shapeInitCorner(g.corner[2], on[2], left + width, top + height, 0.0f, -1.0f, -1.0f, 0.0f,
++		crx[2], cry[2], e1, e2, smooth);
++	shapeInitCorner(g.corner[3], on[3], left, top + height, 1.0f, 0.0f, 0.0f, -1.0f,
++		crx[3], cry[3], e2, e3, smooth);
++
++	for (int i = 0; i < 4; ++i) {
++		ShapeCorner &k = g.corner[i];
++		if (k.x0 < 0) k.x0 = 0;
++		if (k.y0 < 0) k.y0 = 0;
++		if (k.x1 > w - 1) k.x1 = w - 1;
++		if (k.y1 > h - 1) k.y1 = h - 1;
++	}
++}
++
++} // namespace
++
++static uint32_t* createShapeInternal(int w, int h, int radius, int stroke, COLOR color,
++	RoundedCornerFlags corners_to_round, bool smooth)
++{
++	if (w <= 0 || h <= 0)
++		return nullptr;
++	const int malloc_size = w * h * 4;
++	uint32_t *data = (uint32_t *)malloc(malloc_size);
++	if (!data) return nullptr; // Handle allocation failure
++	memset(data, 0, malloc_size);
++
++	const uint32_t px = (color.alpha << 24) | (color.blue << 16) | (color.green << 8) | color.red;
++
++	// --- Simplification for non-rounded, filled rectangle ---
++	if (radius == 0 && stroke == 0 && corners_to_round == RoundedCornerFlags::NONE) {
++		if (color.alpha != 0) {
++			for (int i = 0; i < w * h; i++) {
++				*(data + i) = px;
++			}
++		}
++		return data;
++	}
++	// --- --- --- --- --- --- --- --- --- --- --- --- --- ---
++
++	int min_side = std::min(w, h) / 2;
++	if (radius < 0 || radius > min_side) radius = min_side; // Fully rounded if radius is invalid or too large
++	if (stroke < 0 || stroke > min_side) stroke = 0;      // Treat invalid stroke as fill
++
++	// Optimization: if no corners need rounding, behave as if radius is 0
++	if (corners_to_round == RoundedCornerFlags::NONE && radius > 0) {
++		radius = 0;
++	}
++
++	// Handle the completely non-rounded case (either radius 0 or no corners selected)
++	if (radius == 0) {
++		if (stroke == 0) { // Filled rectangle
++			if (color.alpha != 0) {
++				for (int i = 0; i < w * h; i++) {
++					*(data + i) = px;
++				}
++			}
++		} else { // Stroked rectangle
++			const uint32_t px_aa = ((color.alpha / 2) << 24) | (color.blue << 16) | (color.green << 8) | color.red; // Simple AA for stroke
++			// Top & Bottom lines
++			for (int x = 0; x < w; ++x) {
++				for (int s = 0; s < stroke; ++s) {
++					if (color.alpha != 0) {
++						*(data + x + s * w) = px; // Top
++						*(data + x + (h - 1 - s) * w) = px; // Bottom
++					}
++					// Add very basic AA on the inner edge
++					if (s == stroke - 1 && stroke > 0 && h > stroke * 2) {
++						*(data + x + (s + 1) * w) = px_aa; // Below top
++						*(data + x + (h - 1 - s - 1) * w) = px_aa; // Above bottom
++					}
++				}
++			}
++			// Left & Right lines
++			for (int y = stroke; y < h - stroke; ++y) {
++				for (int s = 0; s < stroke; ++s) {
++					if (color.alpha != 0) {
++						*(data + y * w + s) = px; // Left
++						*(data + y * w + (w - 1 - s)) = px; // Right
++					}
++					// Add very basic AA on the inner edge
++					if (s == stroke - 1 && stroke > 0 && w > stroke * 2) {
++						*(data + y * w + s + 1) = px_aa; // Right of Left
++						*(data + y * w + (w - 1 - s - 1)) = px_aa; // Left of Right
++					}
++				}
++			}
++		}
++		return data; // Return the non-rounded shape
++	}
++
++	if (color.alpha == 0)
++		return data;
++
++	// --- Rounded corners ---
++	// Straight edges and the interior keep the fast path below; only the
++	// pixels around the curved outline get per pixel coverage sampling.
++	ShapeGeometry outer, hole;
++	shapeInitGeometry(outer, w, h, 0.0f, 0.0f, (float)w, (float)h,
++		(float)radius, (float)radius, corners_to_round, smooth);
++	const bool is_stroking = stroke > 0;
++	if (is_stroking) {
++		int inner_r = radius > stroke ? radius - stroke : 0;
++		shapeInitGeometry(hole, w, h, (float)stroke, (float)stroke,
++			(float)(w - 2 * stroke), (float)(h - 2 * stroke),
++			(float)inner_r, (float)inner_r, corners_to_round, smooth);
++	}
++
++	// Fast path: straight edges and the interior keep the original pixel
++	// logic (stroke bands with the same simple inner edge AA); only the corner
++	// boxes below are refined with coverage sampling.
++	const uint32_t px_aa = ((color.alpha / 2) << 24) | (color.blue << 16) | (color.green << 8) | color.red;
++	for (int y = 0; y < h; ++y) {
++		uint32_t *row = data + y * w;
++		if (!is_stroking) {
++			for (int x = 0; x < w; ++x)
++				row[x] = px;
++		} else {
++			for (int x = 0; x < w; ++x) {
++				if (x < stroke || x >= w - stroke || y < stroke || y >= h - stroke) {
++					if (x == stroke || x == w - stroke - 1 || y == stroke || y == h - stroke - 1)
++						row[x] = px_aa;
++					else
++						row[x] = px;
++				}
++			}
++		}
++	}
++
++	// Coverage based anti-aliasing around each rounded corner: every pixel of
++	// the corner's bounding box is sampled kShapeAA x kShapeAA times and the
++	// hit ratio becomes the alpha of the outline colour.
++	const float step = 1.0f / (float)kShapeAA;
++	for (int c = 0; c < 4; ++c) {
++		int x0 = w, x1 = -1, y0 = h, y1 = -1;
++		const ShapeCorner &oc = outer.corner[c];
++		if (oc.count > 0) {
++			x0 = std::min(x0, oc.x0); x1 = std::max(x1, oc.x1);
++			y0 = std::min(y0, oc.y0); y1 = std::max(y1, oc.y1);
++		}
++		if (is_stroking) {
++			const ShapeCorner &hc = hole.corner[c];
++			if (hc.count > 0) {
++				x0 = std::min(x0, hc.x0); x1 = std::max(x1, hc.x1);
++				y0 = std::min(y0, hc.y0); y1 = std::max(y1, hc.y1);
++			}
++		}
++		if (x1 < x0 || y1 < y0)
++			continue;
++		for (int y = y0; y <= y1; ++y) {
++			for (int x = x0; x <= x1; ++x) {
++				int hits = 0;
++				for (int sy = 0; sy < kShapeAA; ++sy) {
++					float fy = (float)y + ((float)sy + 0.5f) * step;
++					for (int sx = 0; sx < kShapeAA; ++sx) {
++						float fx = (float)x + ((float)sx + 0.5f) * step;
++						if (!outer.contains(fx, fy))
++							continue;
++						if (is_stroking && hole.contains(fx, fy))
++							continue;
++						hits++;
++					}
++				}
++				if (hits == 0) {
++					data[y * w + x] = 0;
++					continue;
++				}
++				uint32_t alpha = ((uint32_t)color.alpha * (uint32_t)hits + (uint32_t)(kShapeAA2 / 2)) / (uint32_t)kShapeAA2;
++				data[y * w + x] = alpha
++					? ((alpha << 24) | ((uint32_t)color.blue << 16) | ((uint32_t)color.green << 8) | (uint32_t)color.red)
++					: 0;
++			}
++		}
++	}
++
++	return data;
++}
++
+ uint32_t* createShape(int w, int h, int radius, int stroke, COLOR color, RoundedCornerFlags corners_to_round) {
+-    const int malloc_size = w * h * 4;
+-    uint32_t *data = (uint32_t *)malloc(malloc_size);
+-    if (!data) return nullptr; // Handle allocation failure
+-    memset(data, 0, malloc_size);
+-
+-    const uint32_t px = (color.alpha << 24) | (color.blue << 16) | (color.green << 8) | color.red;
+-
+-    // --- Simplification for non-rounded, filled rectangle ---
+-    if (radius == 0 && stroke == 0 && corners_to_round == RoundedCornerFlags::NONE) {
+-        if (color.alpha != 0) {
+-            for (int i = 0; i < w * h; i++) {
+-                *(data + i) = px;
+-            }
+-        }
+-        return data;
+-    }
+-    // --- --- --- --- --- --- --- --- --- --- --- --- --- ---
+-
+-    int min_side = std::min(w, h) / 2;
+-    if (radius < 0 || radius > min_side) radius = min_side; // Fully rounded if radius is invalid or too large
+-    if (stroke < 0 || stroke > min_side) stroke = 0;      // Treat invalid stroke as fill
+-
+-    // Optimization: if no corners need rounding, behave as if radius is 0
+-    if (corners_to_round == RoundedCornerFlags::NONE && radius > 0) {
+-        radius = 0;
+-    }
+-
+-    // Handle the completely non-rounded case (either radius 0 or no corners selected)
+-    if (radius == 0) {
+-        if (stroke == 0) { // Filled rectangle
+-             if (color.alpha != 0) {
+-                for (int i = 0; i < w * h; i++) {
+-                    *(data + i) = px;
+-                }
+-            }
+-        } else { // Stroked rectangle
+-             const uint32_t px_aa = ((color.alpha / 2) << 24) | (color.blue << 16) | (color.green << 8) | color.red; // Simple AA for stroke
+-             // Top & Bottom lines
+-            for (int x = 0; x < w; ++x) {
+-                for(int s=0; s<stroke; ++s){
+-                    if(color.alpha != 0) {
+-                        *(data + x + s * w) = px; // Top
+-                        *(data + x + (h - 1 - s) * w) = px; // Bottom
+-                    }
+-                    // Add very basic AA on the inner edge
+-                    if(s == stroke-1 && stroke > 0 && h > stroke*2) {
+-                        *(data + x + (s+1) * w) = px_aa; // Below top
+-                        *(data + x + (h - 1 - s - 1) * w) = px_aa; // Above bottom
+-                    }
+-                }
+-            }
+-            // Left & Right lines
+-            for (int y = stroke; y < h - stroke; ++y) {
+-                 for(int s=0; s<stroke; ++s){
+-                     if(color.alpha != 0) {
+-                        *(data + y * w + s) = px; // Left
+-                        *(data + y * w + (w - 1 -s)) = px; // Right
+-                     }
+-                     // Add very basic AA on the inner edge
+-                     if(s == stroke-1 && stroke > 0 && w > stroke*2) {
+-                         *(data + y * w + s + 1) = px_aa; // Right of Left
+-                         *(data + y * w + (w - 1 - s - 1)) = px_aa; // Left of Right
+-                     }
+-                 }
+-            }
+-        }
+-        return data; // Return the non-rounded shape
+-    }
+-
+-
+-    // --- Rounded corner logic proceeds if radius > 0 and at least one corner needs rounding ---
+-    const int diameter = radius * 2;
+-    const float radius2 = radius - 0.5f; // For centering circle calculations
+-
+-    const float radius_sq_outer = radius2 * radius2; // Base radius squared
+-    // Adjusted checks for smoother anti-aliasing
+-    const float radius_check = radius_sq_outer + radius2 * 0.6f;
+-    const float radius_check_aa = radius_sq_outer + radius2 * 1.4f;
+-
+-    const uint32_t px_aa = ((color.alpha / 2) << 24) | (color.blue << 16) | (color.green << 8) | color.red;
+-
+-    // Calculate inner radius checks only if stroking
+-    float radius_check_hollow = 0;
+-    float radius_check_hollow_aa = 0;
+-    bool is_stroking = (stroke > 0);
+-    if (is_stroking) {
+-        // Subtract squared stroke effect from outer radius squared
+-        float inner_radius = std::max(0.0f, radius2 - stroke);
+-        float inner_radius_sq = inner_radius * inner_radius;
+-        radius_check_hollow = inner_radius_sq - inner_radius * 0.4f;
+-         radius_check_hollow_aa = inner_radius_sq - inner_radius * 1.0f;
+-    }
+-
+-
+-    // Iterate through the entire potential shape buffer
+-    for (int y = 0; y < h; ++y) {
+-        for (int x = 0; x < w; ++x) {
+-            uint32_t final_px = 0; // Pixel color for this position, start with transparent
+-
+-            // Determine relative coordinates to the nearest rounded corner center (if applicable)
+-            float rx = x - radius2;          // Relative to left edge circle center X
+-            float ry = y - radius2;          // Relative to top edge circle center Y
+-            float rx_right = x - (w - radius2 - 1); // Relative to right edge circle center X
+-            float ry_bottom = y - (h - radius2 - 1); // Relative to bottom edge circle center Y
+-
+-            bool in_top_left_corner = (x < radius && y < radius && (corners_to_round & RoundedCornerFlags::TOP_LEFT));
+-            bool in_top_right_corner = (x >= w - radius && y < radius && (corners_to_round & RoundedCornerFlags::TOP_RIGHT));
+-            bool in_bottom_left_corner = (x < radius && y >= h - radius && (corners_to_round & RoundedCornerFlags::BOTTOM_LEFT));
+-            bool in_bottom_right_corner = (x >= w - radius && y >= h - radius && (corners_to_round & RoundedCornerFlags::BOTTOM_RIGHT));
+-
+-            float dist_sq = -1.0f; // Negative indicates not in a rounded corner check area
+-
+-            // Calculate squared distance only if inside a potential corner area
+-            if (in_top_left_corner) {
+-                dist_sq = rx * rx + ry * ry;
+-            } else if (in_top_right_corner) {
+-                dist_sq = rx_right * rx_right + ry * ry;
+-            } else if (in_bottom_left_corner) {
+-                dist_sq = rx * rx + ry_bottom * ry_bottom;
+-            } else if (in_bottom_right_corner) {
+-                dist_sq = rx_right * rx_right + ry_bottom * ry_bottom;
+-            }
+-
+-            // --- Determine pixel color based on fill/stroke and position ---
+-
+-            if (dist_sq >= 0) { // Pixel is inside a rounded corner's quadrant
+-                 if (!is_stroking) { // --- Filled Shape ---
+-                    if (dist_sq <= radius_check) final_px = px;
+-                    else if (dist_sq <= radius_check_aa) final_px = px_aa;
+-                    // else final_px remains 0 (transparent)
+-                } else { // --- Stroked Shape ---
+-                    if (dist_sq <= radius_check && dist_sq > radius_check_hollow) final_px = px;
+-                    else if (dist_sq <= radius_check_aa && dist_sq > radius_check_hollow_aa) final_px = px_aa; // Anti-alias edges
+-                    // else final_px remains 0 (transparent outside stroke or inside hole)
+-                }
+-            } else { // Pixel is in the straight part of the rectangle
+-                 if (!is_stroking) { // --- Filled Shape ---
+-                    final_px = px;
+-                 } else { // --- Stroked Shape ---
+-                     // Check if pixel falls within the stroke thickness on any straight edge
+-                    if (x < stroke || x >= w - stroke || y < stroke || y >= h - stroke) {
+-                         // Basic check, add AA possibility near inner edge
+-                         final_px = px;
+-                        // Very basic AA attempt on inner edge of straight stroke (can be improved)
+-                        if (x == stroke || x == w - stroke - 1 || y == stroke || y == h - stroke-1) {
+-                           final_px = px_aa;
+-                        }
+-                    }
+-                    // else final_px remains 0 (transparent center for stroke)
+-                 }
+-            }
+-
+-            *(data + y * w + x) = final_px;
+-        }
+-    }
++    return createShapeInternal(w, h, radius, stroke, color, corners_to_round, false);
++}
++
++// Parse a <shape corners="..."> value: comma or space separated keywords
++// combined (or'd): all, none, top, bottom, left, right, tl, tr, bl, br.
++// No attribute (or no known keyword) keeps the old all-corners-rounded shape.
++static RoundedCornerFlags parseShapeCorners(const std::string& value)
++{
++	if (value.empty())
++		return RoundedCornerFlags::ALL;
+ 
+-    return data;
++	RoundedCornerFlags flags = RoundedCornerFlags::NONE;
++	bool known = false;
++	size_t i = 0;
++	while (i < value.size()) {
++		size_t sep = value.find_first_of(", \t", i);
++		std::string key = value.substr(i, sep == std::string::npos ? std::string::npos : sep - i);
++		i = sep == std::string::npos ? value.size() : sep + 1;
++		for (size_t c = 0; c < key.size(); ++c) {
++			char ch = key[c];
++			if (ch >= 'A' && ch <= 'Z')
++				key[c] = (char)(ch - 'A' + 'a');
++		}
++		if (key.empty())
++			continue;
++		bool matched = true;
++		if (key == "all")
++			flags = RoundedCornerFlags::ALL;
++		else if (key == "none")
++			flags = RoundedCornerFlags::NONE;
++		else if (key == "top")
++			flags = flags | RoundedCornerFlags::TOP_LEFT | RoundedCornerFlags::TOP_RIGHT;
++		else if (key == "bottom")
++			flags = flags | RoundedCornerFlags::BOTTOM_LEFT | RoundedCornerFlags::BOTTOM_RIGHT;
++		else if (key == "left")
++			flags = flags | RoundedCornerFlags::TOP_LEFT | RoundedCornerFlags::BOTTOM_LEFT;
++		else if (key == "right")
++			flags = flags | RoundedCornerFlags::TOP_RIGHT | RoundedCornerFlags::BOTTOM_RIGHT;
++		else if (key == "tl")
++			flags = flags | RoundedCornerFlags::TOP_LEFT;
++		else if (key == "tr")
++			flags = flags | RoundedCornerFlags::TOP_RIGHT;
++		else if (key == "bl")
++			flags = flags | RoundedCornerFlags::BOTTOM_LEFT;
++		else if (key == "br")
++			flags = flags | RoundedCornerFlags::BOTTOM_RIGHT;
++		else
++			matched = false;
++		if (matched)
++			known = true;
++		else
++			LOGERR("Shape: unknown corners keyword '%s'\n", key.c_str());
++	}
++	return known ? flags : RoundedCornerFlags::ALL;
+ }
+ 
+ // [f/d] constructor for fake images that are actually shapes
+@@ -452,7 +756,16 @@
+ 		s = LoadAttrIntScaleY(node, "stroke", 0);
+ 
+ 	COLOR color = LoadAttrColor(node, "color", COLOR(0,0,0));
+-	
++	// Optional per-corner rounding (corners="bottom", "top,bl", ...) and
++	// continuous curvature corners (smooth="1"). Without these attributes the
++	// shape is the same all-corners rounded rectangle as before.
++	RoundedCornerFlags corners = parseShapeCorners(LoadAttrString(node, "corners", ""));
++	bool smooth = LoadAttrInt(node, "smooth", 0) != 0;
++
++	uint32_t *shape_data = createShapeInternal(w, h, r, s, color, corners, smooth);
++	if (!shape_data)
++		return;
++
+ 	GGLSurface *surface;
+ 	surface = (GGLSurface *)malloc(sizeof(GGLSurface));
+ 	memset(surface, 0, sizeof(GGLSurface));
+@@ -461,7 +774,7 @@
+ 	surface->width = w;
+ 	surface->height = h;
+ 	surface->stride = w;
+-	surface->data = (GGLubyte*)createShape(w, h, r, s, color);
++	surface->data = (GGLubyte*)shape_data;
+ 	surface->format = res_get_pixel_format();
+ 
+ 	mSurface = (gr_surface)surface;
